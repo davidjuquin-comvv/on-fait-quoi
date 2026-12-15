@@ -288,10 +288,10 @@ function lobby() {
     : `<p class="muted" style="text-align:center">Partie ${esc(S.duree)} · ${esc(lieux[S.lieu] || '')}</p><p class="muted" style="text-align:center">${esc(AIDE_LIEU[S.lieu] || '')}</p><p class="muted" style="text-align:center">En attente du lancement par l'organisateur…</p>`}`;
 }
 const AIDE_LIEU = {
-  piece: 'On se voit et on s\'entend : mimes, fredonnes et blind test sur le téléphone de l\'organisateur.',
-  vocal: 'Appelez-vous (téléphone, WhatsApp…) et mettez le haut-parleur : l\'appel continue pendant que vous revenez sur le jeu. Pas de mime : on fait deviner avec des mots. Le blind test joue sur chaque téléphone.',
-  appel: 'Lancez un appel vidéo (WhatsApp, FaceTime, Meet…), puis revenez sur le jeu : l\'appel continue en fond. Les mimes se font devant la caméra. Le blind test joue sur chaque téléphone.',
-  ecrit: 'Pas d\'appel : les mimes, les mots et les chansons se font deviner par écrit. Le blind test joue sur chaque téléphone.',
+  piece: 'On se voit et on s\'entend : avec les mimes, et le blind test sur le téléphone de l\'organisateur.',
+  vocal: 'Appelez-vous (téléphone, WhatsApp…) et mettez le haut-parleur : l\'appel continue pendant que vous revenez sur le jeu. Pas de mime à distance : on fait deviner avec des mots. Le blind test joue sur chaque téléphone.',
+  appel: 'Lancez un appel vidéo (WhatsApp, FaceTime, Meet…), puis revenez sur le jeu : l\'appel continue en fond. Pas de mime à distance. Le blind test joue sur chaque téléphone.',
+  ecrit: 'Pas d\'appel : pas de mime, les mots et les chansons se font deviner par écrit. Le blind test joue sur chaque téléphone.',
 };
 // À distance, chaque téléphone joue l'extrait du blind test.
 const sonIci = () => isHost || (S && S.lieu && S.lieu !== 'piece');
@@ -345,7 +345,7 @@ function soloActif(m) {
 }
 
 function soloAutres(m) {
-  const verbe = { mime: S.lieu === 'vocal' ? 'fait deviner quelque chose' : 'mime', fais: 'fait deviner un mot', fredonne: 'fredonne une chanson', raconte: 'raconte une chanson' }[m.type];
+  const verbe = { mime: 'mime', fais: 'fait deviner un mot', fredonne: 'fredonne une chanson', raconte: 'raconte une chanson' }[m.type];
   if (m.ecrit) {
     const quoi = { mime: 'Qu\'est-ce que ça mime ?', fais: 'Quel est le mot ?', raconte: 'Quel est le titre de la chanson ?' }[m.type];
     return `${entete()}

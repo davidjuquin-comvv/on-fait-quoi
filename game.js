@@ -73,24 +73,21 @@
   };
   const SOLO = ['mime', 'fais', 'fredonne', 'raconte'];
   // Où sont les joueurs : même pièce, à distance en appel téléphonique, en appel vidéo, ou sans appel.
-  // Au téléphone, pas de mime : on fait deviner avec des mots. Sans appel, les missions chacun
+  // Le mime ne sort que si tout le monde est dans la même pièce. Sans appel, les missions chacun
   // son tour se jouent par écrit (indices et propositions tapés).
   const LIEUX = ['piece', 'vocal', 'appel', 'ecrit'];
-  const SOLO_ECRIT = ['mime', 'fais', 'raconte'];
+  const SOLO_DISTANCE = ['fais', 'fredonne', 'raconte'];
+  const SOLO_ECRIT = ['fais', 'raconte'];
   const ECRIT = {
-    mime:    { nom: 'Décris par écrit', temps: 90,
-               consigne: 'Pas de mime : écris des indices pour faire deviner. Les mots de la carte sont bloqués.' },
     fais:    { nom: 'Fais deviner par écrit', temps: 90,
                consigne: 'Écris des indices, un par un. Les mots interdits sont bloqués.' },
     raconte: { nom: 'Raconte la chanson par écrit', temps: 90,
                consigne: 'Écris des indices sur la chanson : histoire, époque, clip. Ni titre, ni artiste, ni paroles.' },
   };
   const VOCAL = {
-    mime: { nom: 'Fais deviner à l\'oral', consigne: 'Pas de mime : décris avec des mots, sans dire ceux écrits sur la carte.' },
     fredonne: { consigne: 'Fredonne l\'air au téléphone, sans chanter les paroles.' },
   };
   const APPEL = {
-    mime: 'Mime devant la caméra, sans parler ni faire de bruit.',
     fredonne: 'Fredonne l\'air au micro, sans chanter les paroles.',
   };
   // Le blind test compte double : il sort environ deux fois par partie normale.
@@ -231,7 +228,7 @@
       if (this.seul) {
         type = this.ordreSeul[this.round - 1];
       } else if (solo && players.length >= 2) {
-        const liste = this.lieu === 'ecrit' ? SOLO_ECRIT : SOLO;
+        const liste = this.lieu === 'ecrit' ? SOLO_ECRIT : this.lieu === 'piece' ? SOLO : SOLO_DISTANCE;
         type = liste[Math.floor(this.rng() * liste.length)];
         active = players[this.soloIndex % players.length];
         this.soloIndex++;
