@@ -1,9 +1,6 @@
-Enregistrements d'instruments utilisés par sons.js (trompette, trombone, tuba, grosse caisse,
-caisse claire, cymbales).
-
-Source : VS Chamber Orchestra: Community Edition (VSCO-2-CE), Versilian Studios
-https://github.com/sgossner/VSCO-2-CE
-Licence : CC0 1.0 Universel (domaine public). Aucune attribution obligatoire, citée par courtoisie.
-
-Les fichiers ont été coupés, normalisés et convertis en MP3 mono. Les mélodies et rythmes
-joués avec ces sons sont originaux.
+fanfare.mp3 : morceau de brass band choisi par David sur Pixabay
+(« Latino Senses – Uplifting Brass Band (ver. 2) », par Sonican, fichier pixabay 346798).
+Licence Pixabay (Content License) : utilisation gratuite, y compris commerciale, sans
+attribution obligatoire. Interdit : revendre ou diffuser le morceau seul, tel quel.
+Ici il sert uniquement de jingles et de musique de chrono à l'intérieur du jeu.
+Fichier coupé à 70,2 s et réencodé (MP3 32 kHz, 112 kb/s).
