@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffd23f">
+<title>On fait quoi !</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#17140f);--ink:light-dark(#1d1a16,#fff6d8);--card:light-dark(#fffdf5,#262119);--acc:#ff4b3e;--sup:light-dark(#0b8f8f,#3fd0c9);--soft:light-dark(#00000014,#ffffff1c)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+main{max-width:520px;margin:0 auto;min-height:100%;padding:calc(18px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px}
+h1,h2,.big{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:52px;font-weight:800}
+h2{font-size:34px;font-weight:800}
+.big{font-size:40px;font-weight:800;text-align:center;overflow-wrap:anywhere}
+p{margin:0}
+.muted{opacity:.72;font-size:15px}
+.card{background:var(--card);border-radius:22px;padding:18px;box-shadow:0 4px 0 #0000001f}
+label{font-weight:800;font-size:15px;display:block;margin-bottom:6px}
+input{width:100%;font:inherit;font-size:20px;padding:12px 14px;border-radius:14px;border:3px solid var(--ink);background:var(--card);color:var(--ink)}
+input.code{text-transform:uppercase;letter-spacing:.3em;text-align:center;font-weight:800}
+button{font:inherit;font-weight:800;font-size:19px;min-height:54px;padding:10px 16px;border-radius:16px;border:3px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;width:100%;box-shadow:0 4px 0 var(--ink);transition:transform .05s}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+button.go{background:var(--acc);color:#fff}
+button.alt{background:var(--sup);color:#fff}
+button.sel{background:var(--ink);color:var(--bg)}
+button:disabled{opacity:.45}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stack{display:grid;gap:10px}
+.logo{display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 0 4px;text-align:center}
+.logo svg{width:min(62vw,240px);height:auto}
+.code-big{font-family:"Baloo 2";font-weight:800;font-size:64px;letter-spacing:.18em;text-align:center;line-height:1}
+.players{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.players li{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);border-radius:14px;padding:10px 14px;font-weight:700}
+.players li.off{opacity:.45}
+.tag{font-size:13px;font-weight:800;background:var(--soft);border-radius:99px;padding:2px 10px;white-space:nowrap}
+.tag.ok{background:var(--sup);color:#fff}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800}
+.timer{font-family:"Baloo 2";font-weight:800;font-size:30px;min-width:3ch;text-align:right}
+.timer.low{color:var(--acc)}
+.mission{background:var(--ink);color:var(--bg);border-radius:26px;padding:26px 20px;text-align:center;display:grid;gap:10px}
+.mission .kind{font-weight:800;text-transform:none;font-size:16px;opacity:.85}
+.secret{background:var(--acc);color:#fff;border-radius:26px;padding:26px 18px;text-align:center;display:grid;gap:10px}
+.interdits{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.interdits span{background:#ffffff33;border-radius:99px;padding:4px 12px;font-weight:800;text-decoration:line-through}
+.emojis{font-size:64px;text-align:center;line-height:1.2}
+.reflexe{flex:1;min-height:60vh;border-radius:28px;display:grid;place-items:center;font-family:"Baloo 2";font-weight:800;font-size:40px;color:#fff;background:#d7263d;border:0;box-shadow:none;text-align:center;padding:20px}
+.reflexe.vert{background:#18a558}
+.score{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}
+.podium{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;gap:8px;text-align:center;font-weight:800}
+.podium div{background:var(--card);border-radius:16px 16px 6px 6px;padding:10px 6px;overflow-wrap:anywhere}
+.podium .p1{background:var(--acc);color:#fff;padding-top:34px}
+.podium .p2{padding-top:20px}
+.err{background:var(--acc);color:#fff;border-radius:14px;padding:10px 14px;font-weight:700}
+.gain{font-family:"Baloo 2";font-weight:800;font-size:28px;text-align:center}
+@media (prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+</head>
+<body>
+<main id="app"><div class="logo"><h1>On fait quoi !</h1><p class="muted">Chargement…</p></div></main>
+<script src="peerjs.min.js"></script>
+<script src="game.js"></script>
+<script>
+{
+const $app = document.getElementById('app');
+const PREFIX = 'onfaitquoi-v1-';
+const LETTRES = 'ABCDEFGHJKMNPQRSTUVWXYZ';
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {
+  get(k){ try { return localStorage.getItem('ofq-' + k) || ''; } catch(e){ return ''; } },
+  set(k,v){ try { localStorage.setItem('ofq-' + k, v); } catch(e){} }
+};
+
+let S = null;          // dernier état reçu
+let offset = 0;        // horloge de l'hôte moins la nôtre
+let goSeenAt = 0;      // moment où l'écran Réflexe est passé au vert
+let peer = null, conn = null, engine = null, isHost = false, code = '';
+let erreur = '';
+let wake = null;
+
+const LOGO = `<svg viewBox="0 0 240 120" role="img" aria-label="Trois téléphones qui jouent ensemble">
+  <g stroke="currentColor" stroke-width="5" stroke-linejoin="round">
+    <rect x="18" y="28" width="56" height="86" rx="12" fill="#ff4b3e" transform="rotate(-12 46 71)"/>
+    <rect x="92" y="10" width="56" height="94" rx="12" fill="#fffdf5"/>
+    <rect x="166" y="28" width="56" height="86" rx="12" fill="#0b8f8f" transform="rotate(12 194 71)"/>
+  </g>
+  <text x="120" y="70" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="46" fill="#1d1a16">?</text>
+  <circle cx="42" cy="66" r="9" fill="#fff"/><circle cx="198" cy="66" r="9" fill="#fff"/>
+</svg>`;
+
+// ---------- écrans ----------
+function accueil() {
+  const nom = store.get('nom');
+  $app.innerHTML = `
+    <div class="logo">${LOGO}<h1>On fait quoi !</h1><p class="muted">Le jeu de soirée où chacun joue sur son téléphone.</p></div>
+    ${erreur ? `<div class="err" role="alert">${esc(erreur)}</div>` : ''}
+    <div class="card stack">
+      <div><label for="nom">Ton prénom</label><input id="nom" maxlength="16" autocomplete="given-name" value="${esc(nom)}"></div>
+      <button class="go" id="creer">Créer une partie</button>
+    </div>
+    <div class="card stack">
+      <div><label for="code">Code de la salle</label><input id="code" class="code" maxlength="4" inputmode="text" autocapitalize="characters" value="${esc(store.get('code'))}"></div>
+      <button class="alt" id="rejoindre">Rejoindre</button>
+    </div>
+    <p class="muted">Prototype : tous les joueurs doivent avoir Internet. Le téléphone qui crée la salle doit rester allumé pendant la partie.</p>`;
+  const getNom = () => {
+    const n = document.getElementById('nom').value.trim();
+    if (!n) { erreur = 'Écris ton prénom pour jouer.'; accueil(); return null; }
+    store.set('nom', n); return n;
+  };
+  document.getElementById('creer').onclick = () => { const n = getNom(); if (n) creer(n); };
+  document.getElementById('rejoindre').onclick = () => {
+    const n = getNom(); if (!n) return;
+    const c = document.getElementById('code').value.trim().toUpperCase();
+    if (c.length !== 4) { erreur = 'Le code fait 4 lettres.'; accueil(); return; }
+    rejoindre(n, c);
+  };
+}
+
+function attente(msg) {
+  $app.innerHTML = `<div class="logo">${LOGO}<h2>${esc(msg)}</h2></div>
+    <button id="annuler">Annuler</button>`;
+  document.getElementById('annuler').onclick = reset;
+}
+
+function reset() {
+  try { peer && peer.destroy(); } catch(e){}
+  peer = conn = engine = null; isHost = false; S = null;
+  accueil();
+}
+
+function moi() { return S && S.players.find((p) => p.id === S.me); }
+function nom(id) { const p = S.players.find((x) => x.id === id); return p ? p.name : '?'; }
+
+function render() {
+  if (!S) return;
+  // garder la saisie en cours (Même longueur d'onde)
+  const inp = document.getElementById('mot');
+  const saisie = inp ? inp.value : null, focus = inp && document.activeElement === inp;
+  const f = ({ lobby, intro, play, result, end })[S.phase];
+  $app.innerHTML = f ? f() : '';
+  const inp2 = document.getElementById('mot');
+  if (inp2 && saisie !== null) { inp2.value = saisie; if (focus) inp2.focus(); }
+  bind();
+  tick();
+}
+
+function entete() {
+  return `<div class="top"><span>Mission ${S.round} / ${S.total}</span><span class="timer" id="timer"></span></div>`;
+}
+
+function lobby() {
+  const dur = ['courte','normale','longue'];
+  const lib = { courte:'Courte · 12 missions', normale:'Normale · 24 missions', longue:'Longue · 36 missions' };
+  return `
+    <div class="card" style="text-align:center"><p class="muted">Code de la salle</p><div class="code-big">${esc(code)}</div>
+      <p class="muted">Les autres joueurs tapent ce code sur leur téléphone.</p></div>
+    <h2>${S.players.length} joueur${S.players.length > 1 ? 's' : ''}</h2>
+    <ul class="players">${S.players.map((p) => `<li class="${p.online ? '' : 'off'}"><span>${esc(p.name)}${p.id === S.me ? ' (toi)' : ''}</span>${p.host ? '<span class="tag">organise</span>' : ''}</li>`).join('')}</ul>
+    ${S.host ? `
+      <div class="stack" role="group" aria-label="Durée">${dur.map((d) => `<button data-duree="${d}" class="${S.duree === d ? 'sel' : ''}">${lib[d]}</button>`).join('')}</div>
+      <button class="go" data-act="start" ${S.players.length < 2 ? 'disabled' : ''}>Lancer la partie</button>
+      ${S.players.length < 2 ? '<p class="muted">Il faut au moins 2 joueurs (3 ou plus, c\'est mieux).</p>' : ''}`
+    : `<p class="muted" style="text-align:center">Partie ${esc(S.duree)}. En attente du lancement par l'organisateur…</p>`}`;
+}
+
+function intro() {
+  const m = S.mission;
+  const qui = m.solo ? (m.active === S.me ? 'C\'est à toi !' : 'À ' + esc(nom(m.active)) + ' de jouer !') : 'Tous ensemble !';
+  return `${entete()}
+    <div class="mission"><span class="kind">${qui}</span><div class="big">${esc(m.nom)}</div><p>${esc(m.consigne)}</p></div>
+    <p class="muted" style="text-align:center">${m.solo && m.active === S.me ? 'Cache ton écran : ta mission arrive…' : 'Prépare-toi…'}</p>`;
+}
+
+function play() {
+  const m = S.mission;
+  if (m.solo) return m.active === S.me ? soloActif(m) : soloAutres(m);
+  return entete() + ({ quiz: choix, vf: choix, emoji: choix, quidenous: vote, onde, reflexe })[m.type](m);
+}
+
+function soloActif(m) {
+  const c = m.card || {};
+  let secret = '';
+  if (m.type === 'mime') secret = `<div class="big">${esc(c.texte)}</div>`;
+  if (m.type === 'fais') secret = `<div class="big">${esc(c.mot)}</div><p>Mots interdits :</p><div class="interdits">${(c.interdits || []).map((x) => `<span>${esc(x)}</span>`).join('')}</div>`;
+  if (m.type === 'fredonne' || m.type === 'raconte') secret = `<div class="big">${esc(c.titre)}</div><p>${esc(c.artiste)}</p>`;
+  const autres = S.players.filter((p) => p.id !== S.me && p.online);
+  return `${entete()}
+    <div class="secret"><span>${esc(m.nom)} · ne montre pas ton écran</span>${secret}</div>
+    <p style="font-weight:800">Qui a trouvé ?</p>
+    <div class="row">${autres.map((p) => `<button class="alt" data-trouve="${esc(p.id)}">${esc(p.name)}</button>`).join('')}</div>
+    <button data-trouve="">Personne</button>
+    ${m.type === 'fais' ? '<button class="go" data-act="interdit">J\'ai dit un mot interdit</button>' : ''}`;
+}
+
+function soloAutres(m) {
+  const verbe = { mime: 'mime', fais: 'fait deviner un mot', fredonne: 'fredonne une chanson', raconte: 'raconte une chanson' }[m.type];
+  return `${entete()}
+    <div class="mission"><span class="kind">${esc(m.nom)}</span><div class="big">${esc(nom(m.active))} ${verbe} !</div><p>Criez vos propositions. ${esc(nom(m.active))} dira qui a trouvé.</p></div>`;
+}
+
+function enCours() {
+  const ok = S.players.filter((p) => p.online && p.answered).length, tot = S.players.filter((p) => p.online).length;
+  return `<p class="muted" style="text-align:center">${ok} / ${tot} ont répondu</p>`;
+}
+
+function choix(m) {
+  const c = m.card || {};
+  const q = m.type === 'emoji' ? `<div class="emojis" aria-label="Emojis">${esc(c.emojis)}</div>`
+    : `<div class="big" style="font-size:28px">${esc(c.question || c.affirmation)}</div>`;
+  const deja = m.myAnswer !== undefined;
+  return `<div class="card stack">${q}</div>
+    <div class="stack">${m.options.map((o) => `<button data-rep="${esc(o)}" class="${m.myAnswer === o ? 'sel' : ''}" ${deja ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>
+    ${enCours()}`;
+}
+
+function vote(m) {
+  const deja = m.myAnswer !== undefined;
+  return `<div class="mission"><div class="big" style="font-size:30px">${esc(m.card.question)}</div></div>
+    <div class="row">${S.players.filter((p) => p.online).map((p) => `<button data-rep="${esc(p.id)}" class="${m.myAnswer === p.id ? 'sel' : ''}" ${deja ? 'disabled' : ''}>${esc(p.name)}</button>`).join('')}</div>
+    ${enCours()}`;
+}
+
+function onde(m) {
+  const deja = m.myAnswer !== undefined;
+  return `<div class="mission"><span class="kind">Même longueur d'onde</span><div class="big">${esc(m.card.theme)}</div></div>
+    ${deja ? `<div class="card" style="text-align:center">Tu as écrit : <strong>${esc(m.myAnswer)}</strong></div>`
+      : `<form id="fonde" class="stack"><label for="mot">Ton mot</label><input id="mot" maxlength="30" autocomplete="off" enterkeyhint="send"><button class="go">Valider</button></form>`}
+    ${enCours()}`;
+}
+
+function reflexe(m) {
+  const deja = m.myAnswer !== undefined;
+  if (deja) return `<div class="card big" style="font-size:30px">${m.myAnswer.faux ? 'Trop tôt !' : 'Bravo, attends les autres'}</div>${enCours()}`;
+  return `<button class="reflexe ${m.go ? 'vert' : ''}" id="reflexe">${m.go ? 'TOUCHE !' : 'Attends le vert…'}</button>`;
+}
+
+function result() {
+  const r = S.result, me = moi();
+  const g = r.gains[S.me] || 0;
+  const classement = [...S.players].sort((a, b) => b.score - a.score);
+  return `${entete()}
+    <div class="mission"><span class="kind">${esc(S.mission.nom)}</span><div class="big" style="font-size:32px">${esc(r.titre)}</div>
+      ${r.reponse && r.reponse !== r.titre.replace('Réponse : ','') ? `<p>C'était : <strong>${esc(r.reponse)}</strong></p>` : ''}
+      ${r.lignes.map((l) => `<p>${esc(l)}</p>`).join('')}</div>
+    <div class="gain">${g > 0 ? '+' + g + ' pour toi !' : g < 0 ? g + ' pour toi' : 'Pas de point pour toi'}</div>
+    <ul class="players">${classement.map((p, i) => `<li class="${p.online ? '' : 'off'}"><span>${i + 1}. ${esc(p.name)}</span><span class="tag ${r.gains[p.id] > 0 ? 'ok' : ''}">${p.score} pt${r.gains[p.id] ? ' (' + (r.gains[p.id] > 0 ? '+' : '') + r.gains[p.id] + ')' : ''}</span></li>`).join('')}</ul>
+    ${S.host ? '<button class="go" data-act="suivant">Mission suivante</button>' : '<p class="muted" style="text-align:center">La mission suivante arrive…</p>'}`;
+}
+
+function end() {
+  const c = [...S.players].sort((a, b) => b.score - a.score);
+  const pod = (p, k) => p ? `<div class="${k}">${esc(p.name)}<br>${p.score} pt</div>` : '<div style="visibility:hidden"></div>';
+  return `<div class="logo"><h1>Fin de partie !</h1><p class="muted">${c[0] && c[1] && c[0].score === c[1].score ? 'Égalité en tête !' : esc(c[0] ? c[0].name : '') + ' gagne !'}</p></div>
+    <div class="podium">${pod(c[1], 'p2')}${pod(c[0], 'p1')}${pod(c[2], 'p3')}</div>
+    <ul class="players">${c.map((p, i) => `<li><span>${i + 1}. ${esc(p.name)}</span><span class="tag">${p.score} pt</span></li>`).join('')}</ul>
+    ${S.host ? '<button class="go" data-act="rejouer">Revanche avec les mêmes joueurs</button>' : '<p class="muted" style="text-align:center">L\'organisateur peut lancer une revanche.</p>'}
+    <button id="quitter">Quitter</button>`;
+}
+
+// ---------- interactions ----------
+function act(a) {
+  if (isHost) engine.action('local', a);
+  else if (conn && conn.open) conn.send({ type: 'action', action: a });
+}
+
+function bind() {
+  $app.querySelectorAll('[data-duree]').forEach((b) => b.onclick = () => act({ type: 'duree', value: b.dataset.duree }));
+  $app.querySelectorAll('[data-act]').forEach((b) => b.onclick = () => { act({ type: b.dataset.act }); if (b.dataset.act === 'start') garderEveille(); });
+  $app.querySelectorAll('[data-trouve]').forEach((b) => b.onclick = () => act({ type: 'trouve', par: b.dataset.trouve || null }));
+  $app.querySelectorAll('[data-rep]').forEach((b) => b.onclick = () => act({ type: 'reponse', value: b.dataset.rep }));
+  const fo = document.getElementById('fonde');
+  if (fo) fo.onsubmit = (e) => { e.preventDefault(); const v = document.getElementById('mot').value.trim(); if (v) act({ type: 'reponse', value: v }); };
+  const rf = document.getElementById('reflexe');
+  if (rf) rf.onpointerdown = () => {
+    if (S.mission.go) act({ type: 'reponse', ms: Math.round(performance.now() - goSeenAt) });
+    else act({ type: 'reponse', faux: true });
+  };
+  const q = document.getElementById('quitter');
+  if (q) q.onclick = reset;
+}
+
+function tick() {
+  const t = document.getElementById('timer');
+  if (!t || !S || !S.mission) return;
+  if (S.phase !== 'play' || !S.mission.endsAt || S.mission.type === 'reflexe') { t.textContent = ''; return; }
+  const s = Math.max(0, Math.ceil((S.mission.endsAt - (Date.now() + offset)) / 1000));
+  t.textContent = s + ' s';
+  t.classList.toggle('low', s <= 10);
+}
+setInterval(tick, 250);
+
+function recevoir(state) {
+  const avant = S;
+  offset = state.now - Date.now();
+  if (state.mission && state.mission.go && !(avant && avant.mission && avant.mission.go && avant.round === state.round)) goSeenAt = performance.now();
+  S = state;
+  render();
+}
+
+async function garderEveille() {
+  try { if ('wakeLock' in navigator && !wake) { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => wake = null); } } catch (e) {}
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && S && S.phase !== 'lobby') garderEveille(); });
+
+// ---------- réseau ----------
+let cartes = null;
+async function chargerCartes() {
+  if (!cartes) cartes = await (await fetch('cartes.json')).json();
+  return cartes;
+}
+
+function nouveauCode() { let c = ''; for (let i = 0; i < 4; i++) c += LETTRES[Math.floor(Math.random() * LETTRES.length)]; return c; }
+
+async function creer(n, essai = 0) {
+  erreur = ''; attente('Création de la salle…');
+  let cards;
+  try { cards = await chargerCartes(); } catch (e) { erreur = 'Impossible de charger les cartes.'; return accueil(); }
+  code = nouveauCode();
+  try { peer && peer.destroy(); } catch(e){}
+  peer = new Peer(PREFIX + code);
+  peer.on('open', () => {
+    isHost = true;
+    const conns = {};
+    engine = new OFQ.Engine({ cards, send: (pid, msg) => {
+      if (pid === 'local') recevoir(msg.state);
+      else if (conns[pid] && conns[pid].open) conns[pid].send(msg);
+    }});
+    peer.on('connection', (c) => {
+      c.on('data', (d) => {
+        if (!d || typeof d !== 'object') return;
+        if (d.type === 'join') {
+          conns[c.peer] = c;
+          const r = engine.join(c.peer, d.name);
+          if (r.error) { c.send({ type: 'error', message: r.error }); setTimeout(() => c.close(), 500); }
+        } else if (d.type === 'action') engine.action(c.peer, d.action);
+      });
+      c.on('close', () => { delete conns[c.peer]; engine.leave(c.peer); });
+    });
+    engine.join('local', n);
+    store.set('code', code);
+  });
+  peer.on('error', (e) => {
+    if (e.type === 'unavailable-id' && essai < 3) return creer(n, essai + 1);
+    if (!isHost) { erreur = 'Connexion impossible. Vérifie ta connexion Internet.'; accueil(); }
+  });
+  peer.on('disconnected', () => { try { peer.reconnect(); } catch(e){} });
+}
+
+function rejoindre(n, c) {
+  erreur = ''; code = c; store.set('code', c);
+  attente('Connexion à la salle ' + c + '…');
+  try { peer && peer.destroy(); } catch(e){}
+  peer = new Peer();
+  peer.on('open', () => {
+    conn = peer.connect(PREFIX + c, { reliable: true });
+    conn.on('open', () => conn.send({ type: 'join', name: n }));
+    conn.on('data', (d) => {
+      if (d && d.type === 'state') recevoir(d.state);
+      if (d && d.type === 'error') { erreur = d.message; S = null; accueil(); }
+    });
+    conn.on('close', () => { if (S) perdu(n, c); });
+  });
+  peer.on('error', (e) => {
+    erreur = e.type === 'peer-unavailable' ? 'Salle ' + c + ' introuvable. Vérifie le code.' : 'Connexion impossible. Vérifie ta connexion Internet.';
+    S = null; accueil();
+  });
+}
+
+function perdu(n, c) {
+  $app.innerHTML = `<div class="logo">${LOGO}<h2>Connexion perdue</h2><p class="muted">Tu peux revenir dans la partie, tes points sont gardés.</p></div>
+    <button class="go" id="revenir">Revenir dans la salle ${esc(c)}</button><button id="quitter">Quitter</button>`;
+  document.getElementById('revenir').onclick = () => rejoindre(n, c);
+  document.getElementById('quitter').onclick = reset;
+}
+
+if (typeof Peer === 'undefined' || typeof OFQ === 'undefined') {
+  $app.innerHTML = '<div class="logo"><h1>On fait quoi !</h1><div class="err">Le jeu n\'a pas pu se charger. Recharge la page.</div></div>';
+} else accueil();
+}
+</script>
+</body>
+</html>

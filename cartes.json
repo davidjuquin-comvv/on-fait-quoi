@@ -1,0 +1,1704 @@
+{
+ "version": 1,
+ "langue": "fr",
+ "public": "tout public",
+ "mime": [
+  {
+   "id": "mi01",
+   "texte": "Un pingouin"
+  },
+  {
+   "id": "mi02",
+   "texte": "Se brosser les dents"
+  },
+  {
+   "id": "mi03",
+   "texte": "Faire du ski"
+  },
+  {
+   "id": "mi04",
+   "texte": "Un chef d'orchestre"
+  },
+  {
+   "id": "mi05",
+   "texte": "Un astronaute"
+  },
+  {
+   "id": "mi06",
+   "texte": "Changer une couche"
+  },
+  {
+   "id": "mi07",
+   "texte": "Un serveur maladroit"
+  },
+  {
+   "id": "mi08",
+   "texte": "Aller à la pêche"
+  },
+  {
+   "id": "mi09",
+   "texte": "Un dentiste"
+  },
+  {
+   "id": "mi10",
+   "texte": "Un super-héros"
+  },
+  {
+   "id": "mi11",
+   "texte": "Un kangourou"
+  },
+  {
+   "id": "mi12",
+   "texte": "Monter une tente"
+  },
+  {
+   "id": "mi13",
+   "texte": "Un magicien"
+  },
+  {
+   "id": "mi14",
+   "texte": "Faire un selfie"
+  },
+  {
+   "id": "mi15",
+   "texte": "Un gorille"
+  },
+  {
+   "id": "mi16",
+   "texte": "Jouer au bowling"
+  },
+  {
+   "id": "mi17",
+   "texte": "Un pompier"
+  },
+  {
+   "id": "mi18",
+   "texte": "Faire des crêpes"
+  },
+  {
+   "id": "mi19",
+   "texte": "Un robot"
+  },
+  {
+   "id": "mi20",
+   "texte": "Passer l'aspirateur"
+  },
+  {
+   "id": "mi21",
+   "texte": "Un surfeur"
+  },
+  {
+   "id": "mi22",
+   "texte": "Un éléphant"
+  },
+  {
+   "id": "mi23",
+   "texte": "Faire du yoga"
+  },
+  {
+   "id": "mi24",
+   "texte": "Un photographe"
+  },
+  {
+   "id": "mi25",
+   "texte": "Un coiffeur"
+  },
+  {
+   "id": "mi26",
+   "texte": "Jouer de la batterie"
+  },
+  {
+   "id": "mi27",
+   "texte": "Un fantôme"
+  },
+  {
+   "id": "mi28",
+   "texte": "Faire ses lacets"
+  },
+  {
+   "id": "mi29",
+   "texte": "Un boxeur"
+  },
+  {
+   "id": "mi30",
+   "texte": "Un serpent"
+  },
+  {
+   "id": "mi31",
+   "texte": "Peindre un mur"
+  },
+  {
+   "id": "mi32",
+   "texte": "Un chat qui se lave"
+  },
+  {
+   "id": "mi33",
+   "texte": "Faire du vélo"
+  },
+  {
+   "id": "mi34",
+   "texte": "Un cow-boy"
+  },
+  {
+   "id": "mi35",
+   "texte": "Un mannequin qui défile"
+  },
+  {
+   "id": "mi36",
+   "texte": "Éplucher un oignon"
+  },
+  {
+   "id": "mi37",
+   "texte": "Un zombie"
+  },
+  {
+   "id": "mi38",
+   "texte": "Jouer au tennis"
+  },
+  {
+   "id": "mi39",
+   "texte": "Un plongeur"
+  },
+  {
+   "id": "mi40",
+   "texte": "Un pirate"
+  }
+ ],
+ "fais_deviner": [
+  {
+   "id": "fd01",
+   "mot": "Plage",
+   "interdits": [
+    "sable",
+    "mer",
+    "soleil"
+   ]
+  },
+  {
+   "id": "fd02",
+   "mot": "Anniversaire",
+   "interdits": [
+    "gâteau",
+    "bougies",
+    "cadeau"
+   ]
+  },
+  {
+   "id": "fd03",
+   "mot": "Téléphone",
+   "interdits": [
+    "appeler",
+    "portable",
+    "écran"
+   ]
+  },
+  {
+   "id": "fd04",
+   "mot": "Pizza",
+   "interdits": [
+    "Italie",
+    "fromage",
+    "four"
+   ]
+  },
+  {
+   "id": "fd05",
+   "mot": "Neige",
+   "interdits": [
+    "froid",
+    "blanc",
+    "hiver"
+   ]
+  },
+  {
+   "id": "fd06",
+   "mot": "Football",
+   "interdits": [
+    "ballon",
+    "but",
+    "équipe"
+   ]
+  },
+  {
+   "id": "fd07",
+   "mot": "Vampire",
+   "interdits": [
+    "sang",
+    "dents",
+    "Dracula"
+   ]
+  },
+  {
+   "id": "fd08",
+   "mot": "Bibliothèque",
+   "interdits": [
+    "livres",
+    "lire",
+    "silence"
+   ]
+  },
+  {
+   "id": "fd09",
+   "mot": "Cinéma",
+   "interdits": [
+    "film",
+    "écran",
+    "pop-corn"
+   ]
+  },
+  {
+   "id": "fd10",
+   "mot": "Avion",
+   "interdits": [
+    "voler",
+    "aéroport",
+    "pilote"
+   ]
+  },
+  {
+   "id": "fd11",
+   "mot": "Chocolat",
+   "interdits": [
+    "cacao",
+    "sucré",
+    "marron"
+   ]
+  },
+  {
+   "id": "fd12",
+   "mot": "Dentiste",
+   "interdits": [
+    "dents",
+    "carie",
+    "docteur"
+   ]
+  },
+  {
+   "id": "fd13",
+   "mot": "Noël",
+   "interdits": [
+    "sapin",
+    "cadeaux",
+    "décembre"
+   ]
+  },
+  {
+   "id": "fd14",
+   "mot": "Piscine",
+   "interdits": [
+    "nager",
+    "eau",
+    "maillot"
+   ]
+  },
+  {
+   "id": "fd15",
+   "mot": "Pluie",
+   "interdits": [
+    "eau",
+    "nuage",
+    "parapluie"
+   ]
+  },
+  {
+   "id": "fd16",
+   "mot": "Guitare",
+   "interdits": [
+    "cordes",
+    "musique",
+    "jouer"
+   ]
+  },
+  {
+   "id": "fd17",
+   "mot": "Lune",
+   "interdits": [
+    "nuit",
+    "ciel",
+    "croissant"
+   ]
+  },
+  {
+   "id": "fd18",
+   "mot": "École",
+   "interdits": [
+    "élève",
+    "maître",
+    "classe"
+   ]
+  },
+  {
+   "id": "fd19",
+   "mot": "Boulangerie",
+   "interdits": [
+    "pain",
+    "croissant",
+    "baguette"
+   ]
+  },
+  {
+   "id": "fd20",
+   "mot": "Pompier",
+   "interdits": [
+    "feu",
+    "camion",
+    "sirène"
+   ]
+  },
+  {
+   "id": "fd21",
+   "mot": "Mariage",
+   "interdits": [
+    "époux",
+    "bague",
+    "robe"
+   ]
+  },
+  {
+   "id": "fd22",
+   "mot": "Vacances",
+   "interdits": [
+    "partir",
+    "été",
+    "repos"
+   ]
+  },
+  {
+   "id": "fd23",
+   "mot": "Chien",
+   "interdits": [
+    "aboyer",
+    "animal",
+    "os"
+   ]
+  },
+  {
+   "id": "fd24",
+   "mot": "Montagne",
+   "interdits": [
+    "sommet",
+    "ski",
+    "haut"
+   ]
+  },
+  {
+   "id": "fd25",
+   "mot": "Réveil",
+   "interdits": [
+    "matin",
+    "sonner",
+    "dormir"
+   ]
+  },
+  {
+   "id": "fd26",
+   "mot": "Pirate",
+   "interdits": [
+    "bateau",
+    "trésor",
+    "œil"
+   ]
+  },
+  {
+   "id": "fd27",
+   "mot": "Fromage",
+   "interdits": [
+    "lait",
+    "vache",
+    "camembert"
+   ]
+  },
+  {
+   "id": "fd28",
+   "mot": "Cirque",
+   "interdits": [
+    "clown",
+    "chapiteau",
+    "acrobate"
+   ]
+  },
+  {
+   "id": "fd29",
+   "mot": "Hôpital",
+   "interdits": [
+    "malade",
+    "médecin",
+    "soigner"
+   ]
+  },
+  {
+   "id": "fd30",
+   "mot": "Train",
+   "interdits": [
+    "gare",
+    "rails",
+    "wagon"
+   ]
+  },
+  {
+   "id": "fd31",
+   "mot": "Abeille",
+   "interdits": [
+    "miel",
+    "piquer",
+    "ruche"
+   ]
+  },
+  {
+   "id": "fd32",
+   "mot": "Château",
+   "interdits": [
+    "roi",
+    "tour",
+    "princesse"
+   ]
+  },
+  {
+   "id": "fd33",
+   "mot": "Ordinateur",
+   "interdits": [
+    "clavier",
+    "écran",
+    "souris"
+   ]
+  },
+  {
+   "id": "fd34",
+   "mot": "Arc-en-ciel",
+   "interdits": [
+    "couleurs",
+    "pluie",
+    "ciel"
+   ]
+  },
+  {
+   "id": "fd35",
+   "mot": "Supermarché",
+   "interdits": [
+    "courses",
+    "caddie",
+    "caisse"
+   ]
+  },
+  {
+   "id": "fd36",
+   "mot": "Dinosaure",
+   "interdits": [
+    "préhistoire",
+    "fossile",
+    "disparu"
+   ]
+  },
+  {
+   "id": "fd37",
+   "mot": "Escargot",
+   "interdits": [
+    "lent",
+    "coquille",
+    "bave"
+   ]
+  },
+  {
+   "id": "fd38",
+   "mot": "Parapluie",
+   "interdits": [
+    "pluie",
+    "ouvrir",
+    "mouillé"
+   ]
+  },
+  {
+   "id": "fd39",
+   "mot": "Volcan",
+   "interdits": [
+    "lave",
+    "éruption",
+    "montagne"
+   ]
+  },
+  {
+   "id": "fd40",
+   "mot": "Bébé",
+   "interdits": [
+    "pleurer",
+    "couche",
+    "biberon"
+   ]
+  }
+ ],
+ "chanson": [
+  {
+   "id": "ch01",
+   "titre": "La Bohème",
+   "artiste": "Charles Aznavour"
+  },
+  {
+   "id": "ch02",
+   "titre": "Les Champs-Élysées",
+   "artiste": "Joe Dassin"
+  },
+  {
+   "id": "ch03",
+   "titre": "Alors on danse",
+   "artiste": "Stromae"
+  },
+  {
+   "id": "ch04",
+   "titre": "Je veux",
+   "artiste": "Zaz"
+  },
+  {
+   "id": "ch05",
+   "titre": "L'Aventurier",
+   "artiste": "Indochine"
+  },
+  {
+   "id": "ch06",
+   "titre": "Ne me quitte pas",
+   "artiste": "Jacques Brel"
+  },
+  {
+   "id": "ch07",
+   "titre": "Djadja",
+   "artiste": "Aya Nakamura"
+  },
+  {
+   "id": "ch08",
+   "titre": "Bohemian Rhapsody",
+   "artiste": "Queen"
+  },
+  {
+   "id": "ch09",
+   "titre": "Thriller",
+   "artiste": "Michael Jackson"
+  },
+  {
+   "id": "ch10",
+   "titre": "Let It Be",
+   "artiste": "The Beatles"
+  },
+  {
+   "id": "ch11",
+   "titre": "La Vie en rose",
+   "artiste": "Édith Piaf"
+  },
+  {
+   "id": "ch12",
+   "titre": "Formidable",
+   "artiste": "Stromae"
+  },
+  {
+   "id": "ch13",
+   "titre": "Les lacs du Connemara",
+   "artiste": "Michel Sardou"
+  },
+  {
+   "id": "ch14",
+   "titre": "Femme like U",
+   "artiste": "K-Maro"
+  },
+  {
+   "id": "ch15",
+   "titre": "Dernière danse",
+   "artiste": "Indila"
+  },
+  {
+   "id": "ch16",
+   "titre": "Papaoutai",
+   "artiste": "Stromae"
+  },
+  {
+   "id": "ch17",
+   "titre": "Le Sud",
+   "artiste": "Nino Ferrer"
+  },
+  {
+   "id": "ch18",
+   "titre": "Alexandrie Alexandra",
+   "artiste": "Claude François"
+  },
+  {
+   "id": "ch19",
+   "titre": "Comme d'habitude",
+   "artiste": "Claude François"
+  },
+  {
+   "id": "ch20",
+   "titre": "Foule sentimentale",
+   "artiste": "Alain Souchon"
+  },
+  {
+   "id": "ch21",
+   "titre": "Mistral gagnant",
+   "artiste": "Renaud"
+  },
+  {
+   "id": "ch22",
+   "titre": "Allumer le feu",
+   "artiste": "Johnny Hallyday"
+  },
+  {
+   "id": "ch23",
+   "titre": "Joe le taxi",
+   "artiste": "Vanessa Paradis"
+  },
+  {
+   "id": "ch24",
+   "titre": "Ella, elle l'a",
+   "artiste": "France Gall"
+  },
+  {
+   "id": "ch25",
+   "titre": "Billie Jean",
+   "artiste": "Michael Jackson"
+  },
+  {
+   "id": "ch26",
+   "titre": "Imagine",
+   "artiste": "John Lennon"
+  },
+  {
+   "id": "ch27",
+   "titre": "Hey Jude",
+   "artiste": "The Beatles"
+  },
+  {
+   "id": "ch28",
+   "titre": "Wonderwall",
+   "artiste": "Oasis"
+  },
+  {
+   "id": "ch29",
+   "titre": "Happy",
+   "artiste": "Pharrell Williams"
+  },
+  {
+   "id": "ch30",
+   "titre": "Shape of You",
+   "artiste": "Ed Sheeran"
+  },
+  {
+   "id": "ch31",
+   "titre": "Rolling in the Deep",
+   "artiste": "Adele"
+  },
+  {
+   "id": "ch32",
+   "titre": "Africa",
+   "artiste": "Toto"
+  },
+  {
+   "id": "ch33",
+   "titre": "Dancing Queen",
+   "artiste": "ABBA"
+  },
+  {
+   "id": "ch34",
+   "titre": "Toxic",
+   "artiste": "Britney Spears"
+  },
+  {
+   "id": "ch35",
+   "titre": "We Will Rock You",
+   "artiste": "Queen"
+  },
+  {
+   "id": "ch36",
+   "titre": "I Will Survive",
+   "artiste": "Gloria Gaynor"
+  },
+  {
+   "id": "ch37",
+   "titre": "Despacito",
+   "artiste": "Luis Fonsi"
+  },
+  {
+   "id": "ch38",
+   "titre": "Macarena",
+   "artiste": "Los del Río"
+  },
+  {
+   "id": "ch39",
+   "titre": "Tous les mêmes",
+   "artiste": "Stromae"
+  },
+  {
+   "id": "ch40",
+   "titre": "La Grenade",
+   "artiste": "Clara Luciani"
+  }
+ ],
+ "quiz": [
+  {
+   "id": "qz01",
+   "question": "Quelle est la capitale de l'Australie ?",
+   "reponse": "Canberra",
+   "leurres": [
+    "Sydney",
+    "Melbourne",
+    "Perth"
+   ]
+  },
+  {
+   "id": "qz02",
+   "question": "Combien de cœurs a une pieuvre ?",
+   "reponse": "3",
+   "leurres": [
+    "1",
+    "2",
+    "8"
+   ]
+  },
+  {
+   "id": "qz03",
+   "question": "Quel est le plus grand océan du monde ?",
+   "reponse": "Pacifique",
+   "leurres": [
+    "Atlantique",
+    "Indien",
+    "Arctique"
+   ]
+  },
+  {
+   "id": "qz04",
+   "question": "En quelle année l'homme a-t-il marché sur la Lune pour la première fois ?",
+   "reponse": "1969",
+   "leurres": [
+    "1965",
+    "1972",
+    "1959"
+   ]
+  },
+  {
+   "id": "qz05",
+   "question": "Qui a peint La Joconde ?",
+   "reponse": "Léonard de Vinci",
+   "leurres": [
+    "Michel-Ange",
+    "Raphaël",
+    "Botticelli"
+   ]
+  },
+  {
+   "id": "qz06",
+   "question": "Quel est le symbole chimique de l'or ?",
+   "reponse": "Au",
+   "leurres": [
+    "Or",
+    "Ag",
+    "Go"
+   ]
+  },
+  {
+   "id": "qz07",
+   "question": "Quelle planète est la plus proche du Soleil ?",
+   "reponse": "Mercure",
+   "leurres": [
+    "Vénus",
+    "Mars",
+    "Terre"
+   ]
+  },
+  {
+   "id": "qz08",
+   "question": "Quel pays a la forme d'une botte ?",
+   "reponse": "Italie",
+   "leurres": [
+    "Espagne",
+    "Grèce",
+    "Portugal"
+   ]
+  },
+  {
+   "id": "qz09",
+   "question": "Combien de joueurs une équipe de rugby à XV aligne-t-elle sur le terrain ?",
+   "reponse": "15",
+   "leurres": [
+    "11",
+    "13",
+    "18"
+   ]
+  },
+  {
+   "id": "qz10",
+   "question": "Quel est le plus long fleuve de France ?",
+   "reponse": "La Loire",
+   "leurres": [
+    "La Seine",
+    "Le Rhône",
+    "La Garonne"
+   ]
+  },
+  {
+   "id": "qz11",
+   "question": "Combien de pattes a une araignée ?",
+   "reponse": "8",
+   "leurres": [
+    "6",
+    "10",
+    "12"
+   ]
+  },
+  {
+   "id": "qz12",
+   "question": "Quelle est la capitale du Canada ?",
+   "reponse": "Ottawa",
+   "leurres": [
+    "Toronto",
+    "Montréal",
+    "Vancouver"
+   ]
+  },
+  {
+   "id": "qz13",
+   "question": "Qui a écrit Les Misérables ?",
+   "reponse": "Victor Hugo",
+   "leurres": [
+    "Émile Zola",
+    "Honoré de Balzac",
+    "Alexandre Dumas"
+   ]
+  },
+  {
+   "id": "qz14",
+   "question": "Quel est le plus grand animal du monde ?",
+   "reponse": "La baleine bleue",
+   "leurres": [
+    "L'éléphant d'Afrique",
+    "Le requin-baleine",
+    "La girafe"
+   ]
+  },
+  {
+   "id": "qz15",
+   "question": "En quelle année a eu lieu la prise de la Bastille ?",
+   "reponse": "1789",
+   "leurres": [
+    "1792",
+    "1776",
+    "1815"
+   ]
+  },
+  {
+   "id": "qz16",
+   "question": "Quelle est la monnaie du Japon ?",
+   "reponse": "Le yen",
+   "leurres": [
+    "Le yuan",
+    "Le won",
+    "Le baht"
+   ]
+  },
+  {
+   "id": "qz17",
+   "question": "Quel gaz les plantes absorbent-elles pour la photosynthèse ?",
+   "reponse": "Le dioxyde de carbone",
+   "leurres": [
+    "L'oxygène",
+    "L'azote",
+    "L'hélium"
+   ]
+  },
+  {
+   "id": "qz18",
+   "question": "Quelle est la plus haute montagne du monde ?",
+   "reponse": "L'Everest",
+   "leurres": [
+    "Le K2",
+    "Le mont Blanc",
+    "Le Kilimandjaro"
+   ]
+  },
+  {
+   "id": "qz19",
+   "question": "Dans quel pays se trouve le Machu Picchu ?",
+   "reponse": "Pérou",
+   "leurres": [
+    "Mexique",
+    "Bolivie",
+    "Chili"
+   ]
+  },
+  {
+   "id": "qz20",
+   "question": "Combien de minutes dure une mi-temps de football ?",
+   "reponse": "45",
+   "leurres": [
+    "30",
+    "40",
+    "50"
+   ]
+  },
+  {
+   "id": "qz21",
+   "question": "Quel est le plus petit pays du monde ?",
+   "reponse": "Le Vatican",
+   "leurres": [
+    "Monaco",
+    "Saint-Marin",
+    "Malte"
+   ]
+  },
+  {
+   "id": "qz22",
+   "question": "Qui a composé La Flûte enchantée ?",
+   "reponse": "Mozart",
+   "leurres": [
+    "Beethoven",
+    "Bach",
+    "Chopin"
+   ]
+  },
+  {
+   "id": "qz23",
+   "question": "Quelle est la capitale de l'Espagne ?",
+   "reponse": "Madrid",
+   "leurres": [
+    "Barcelone",
+    "Séville",
+    "Valence"
+   ]
+  },
+  {
+   "id": "qz24",
+   "question": "Combien de côtés a un hexagone ?",
+   "reponse": "6",
+   "leurres": [
+    "5",
+    "7",
+    "8"
+   ]
+  },
+  {
+   "id": "qz25",
+   "question": "Quel organe pompe le sang dans le corps ?",
+   "reponse": "Le cœur",
+   "leurres": [
+    "Le foie",
+    "Les poumons",
+    "Les reins"
+   ]
+  },
+  {
+   "id": "qz26",
+   "question": "Quel est l'aliment préféré des pandas ?",
+   "reponse": "Le bambou",
+   "leurres": [
+    "L'eucalyptus",
+    "Les fruits rouges",
+    "Le poisson"
+   ]
+  },
+  {
+   "id": "qz27",
+   "question": "Quel pays a offert la statue de la Liberté aux États-Unis ?",
+   "reponse": "La France",
+   "leurres": [
+    "Le Royaume-Uni",
+    "L'Espagne",
+    "L'Italie"
+   ]
+  },
+  {
+   "id": "qz28",
+   "question": "Combien de joueurs y a-t-il dans une équipe de basket sur le terrain ?",
+   "reponse": "5",
+   "leurres": [
+    "6",
+    "7",
+    "4"
+   ]
+  },
+  {
+   "id": "qz29",
+   "question": "Quel est le plus grand désert chaud du monde ?",
+   "reponse": "Le Sahara",
+   "leurres": [
+    "Le Gobi",
+    "Le Kalahari",
+    "L'Atacama"
+   ]
+  },
+  {
+   "id": "qz30",
+   "question": "Quelle langue parle-t-on au Brésil ?",
+   "reponse": "Le portugais",
+   "leurres": [
+    "L'espagnol",
+    "Le brésilien",
+    "Le français"
+   ]
+  },
+  {
+   "id": "qz31",
+   "question": "Quel est le point d'ébullition de l'eau au niveau de la mer ?",
+   "reponse": "100 °C",
+   "leurres": [
+    "90 °C",
+    "80 °C",
+    "120 °C"
+   ]
+  },
+  {
+   "id": "qz32",
+   "question": "Combien de jours compte une année bissextile ?",
+   "reponse": "366",
+   "leurres": [
+    "365",
+    "364",
+    "367"
+   ]
+  },
+  {
+   "id": "qz33",
+   "question": "Quel est le personnage principal de la série de livres écrite par J. K. Rowling ?",
+   "reponse": "Harry Potter",
+   "leurres": [
+    "Frodon",
+    "Percy Jackson",
+    "Eragon"
+   ]
+  },
+  {
+   "id": "qz34",
+   "question": "Quelle ville est surnommée la Ville Lumière ?",
+   "reponse": "Paris",
+   "leurres": [
+    "Lyon",
+    "New York",
+    "Rome"
+   ]
+  },
+  {
+   "id": "qz35",
+   "question": "Quel est le plus grand pays du monde par la superficie ?",
+   "reponse": "La Russie",
+   "leurres": [
+    "Le Canada",
+    "La Chine",
+    "Les États-Unis"
+   ]
+  },
+  {
+   "id": "qz36",
+   "question": "Combien de cordes a une guitare classique ?",
+   "reponse": "6",
+   "leurres": [
+    "4",
+    "5",
+    "7"
+   ]
+  },
+  {
+   "id": "qz37",
+   "question": "Quel fruit est à l'origine du cidre ?",
+   "reponse": "La pomme",
+   "leurres": [
+    "La poire",
+    "Le raisin",
+    "La cerise"
+   ]
+  },
+  {
+   "id": "qz38",
+   "question": "Dans quelle ville se trouve le Colisée ?",
+   "reponse": "Rome",
+   "leurres": [
+    "Athènes",
+    "Naples",
+    "Milan"
+   ]
+  },
+  {
+   "id": "qz39",
+   "question": "Quelle est la planète surnommée la planète rouge ?",
+   "reponse": "Mars",
+   "leurres": [
+    "Jupiter",
+    "Vénus",
+    "Saturne"
+   ]
+  },
+  {
+   "id": "qz40",
+   "question": "Combien d'os compte le corps humain adulte ?",
+   "reponse": "206",
+   "leurres": [
+    "186",
+    "226",
+    "250"
+   ]
+  },
+  {
+   "id": "qz41",
+   "question": "Qui est l'auteur du Petit Prince ?",
+   "reponse": "Antoine de Saint-Exupéry",
+   "leurres": [
+    "Jules Verne",
+    "Albert Camus",
+    "Marcel Pagnol"
+   ]
+  },
+  {
+   "id": "qz42",
+   "question": "Quel est l'animal terrestre le plus rapide ?",
+   "reponse": "Le guépard",
+   "leurres": [
+    "Le lion",
+    "L'antilope",
+    "Le lévrier"
+   ]
+  },
+  {
+   "id": "qz43",
+   "question": "Quel instrument mesure la température ?",
+   "reponse": "Le thermomètre",
+   "leurres": [
+    "Le baromètre",
+    "L'anémomètre",
+    "Le sismographe"
+   ]
+  },
+  {
+   "id": "qz44",
+   "question": "Dans quel sport utilise-t-on un volant ?",
+   "reponse": "Le badminton",
+   "leurres": [
+    "Le tennis",
+    "Le squash",
+    "Le ping-pong"
+   ]
+  },
+  {
+   "id": "qz45",
+   "question": "Quelle est la capitale du Maroc ?",
+   "reponse": "Rabat",
+   "leurres": [
+    "Casablanca",
+    "Marrakech",
+    "Fès"
+   ]
+  },
+  {
+   "id": "qz46",
+   "question": "Combien d'étoiles compte le drapeau de l'Union européenne ?",
+   "reponse": "12",
+   "leurres": [
+    "10",
+    "15",
+    "27"
+   ]
+  },
+  {
+   "id": "qz47",
+   "question": "Quel est le plus long fleuve d'Afrique ?",
+   "reponse": "Le Nil",
+   "leurres": [
+    "Le Congo",
+    "Le Niger",
+    "Le Zambèze"
+   ]
+  }
+ ],
+ "emoji_chanson": [
+  {
+   "id": "em01",
+   "emojis": "🟡 🚢 🌊",
+   "titre": "Yellow Submarine",
+   "artiste": "The Beatles"
+  },
+  {
+   "id": "em02",
+   "emojis": "🟣 🌧️",
+   "titre": "Purple Rain",
+   "artiste": "Prince"
+  },
+  {
+   "id": "em03",
+   "emojis": "❤️ 🌹 👓",
+   "titre": "La Vie en rose",
+   "artiste": "Édith Piaf"
+  },
+  {
+   "id": "em04",
+   "emojis": "🛣️ 🔥 😈",
+   "titre": "Highway to Hell",
+   "artiste": "AC/DC"
+  },
+  {
+   "id": "em05",
+   "emojis": "🏨 🌴 ☀️",
+   "titre": "Hotel California",
+   "artiste": "Eagles"
+  },
+  {
+   "id": "em06",
+   "emojis": "💃 👑 🪩",
+   "titre": "Dancing Queen",
+   "artiste": "ABBA"
+  },
+  {
+   "id": "em07",
+   "emojis": "🎅 🔔 🔔",
+   "titre": "Jingle Bells",
+   "artiste": "Chant traditionnel"
+  },
+  {
+   "id": "em08",
+   "emojis": "🌈 🏠 🎵",
+   "titre": "Over the Rainbow",
+   "artiste": "Judy Garland"
+  },
+  {
+   "id": "em09",
+   "emojis": "❄️ 👸 🚪",
+   "titre": "Libérée, délivrée",
+   "artiste": "La Reine des neiges"
+  },
+  {
+   "id": "em10",
+   "emojis": "🌙 🚶 🕺",
+   "titre": "Billie Jean",
+   "artiste": "Michael Jackson"
+  },
+  {
+   "id": "em11",
+   "emojis": "🙂 👏",
+   "titre": "Happy",
+   "artiste": "Pharrell Williams"
+  },
+  {
+   "id": "em12",
+   "emojis": "💪 🧍 🎤",
+   "titre": "I Will Survive",
+   "artiste": "Gloria Gaynor"
+  },
+  {
+   "id": "em13",
+   "emojis": "🪨 👊 🫵",
+   "titre": "We Will Rock You",
+   "artiste": "Queen"
+  },
+  {
+   "id": "em14",
+   "emojis": "☀️ 🧭 ⬇️",
+   "titre": "Le Sud",
+   "artiste": "Nino Ferrer"
+  },
+  {
+   "id": "em15",
+   "emojis": "🔥 🧨 🎸",
+   "titre": "Allumer le feu",
+   "artiste": "Johnny Hallyday"
+  },
+  {
+   "id": "em16",
+   "emojis": "🚕 👨",
+   "titre": "Joe le taxi",
+   "artiste": "Vanessa Paradis"
+  },
+  {
+   "id": "em17",
+   "emojis": "💣 💃",
+   "titre": "La Grenade",
+   "artiste": "Clara Luciani"
+  },
+  {
+   "id": "em18",
+   "emojis": "🧑‍🦱 👨‍👧 ❓",
+   "titre": "Papaoutai",
+   "artiste": "Stromae"
+  },
+  {
+   "id": "em19",
+   "emojis": "🏞️ 💧 🇮🇪",
+   "titre": "Les lacs du Connemara",
+   "artiste": "Michel Sardou"
+  },
+  {
+   "id": "em20",
+   "emojis": "👠 💃 🌃 🔚",
+   "titre": "Dernière danse",
+   "artiste": "Indila"
+  },
+  {
+   "id": "em21",
+   "emojis": "💨 🏆 🍬",
+   "titre": "Mistral gagnant",
+   "artiste": "Renaud"
+  },
+  {
+   "id": "em22",
+   "emojis": "🧠 👫 💭 ☮️",
+   "titre": "Imagine",
+   "artiste": "John Lennon"
+  },
+  {
+   "id": "em23",
+   "emojis": "🧱 🖼️ 🧱",
+   "titre": "Wonderwall",
+   "artiste": "Oasis"
+  },
+  {
+   "id": "em24",
+   "emojis": "☠️ 💊 💋",
+   "titre": "Toxic",
+   "artiste": "Britney Spears"
+  },
+  {
+   "id": "em25",
+   "emojis": "🌍 🦁 🥁",
+   "titre": "Africa",
+   "artiste": "Toto"
+  },
+  {
+   "id": "em26",
+   "emojis": "🐢 💨 🎶",
+   "titre": "Despacito",
+   "artiste": "Luis Fonsi"
+  },
+  {
+   "id": "em27",
+   "emojis": "🙋 👋 🕺",
+   "titre": "Macarena",
+   "artiste": "Los del Río"
+  },
+  {
+   "id": "em28",
+   "emojis": "🔄 👨‍👩‍👧 🗓️",
+   "titre": "Comme d'habitude",
+   "artiste": "Claude François"
+  }
+ ],
+ "vrai_faux": [
+  {
+   "id": "vf01",
+   "affirmation": "Le mont Blanc se trouve entièrement en Suisse.",
+   "reponse": false
+  },
+  {
+   "id": "vf02",
+   "affirmation": "Les dauphins sont des mammifères.",
+   "reponse": true
+  },
+  {
+   "id": "vf03",
+   "affirmation": "La Grande Muraille de Chine est visible à l'œil nu depuis la Lune.",
+   "reponse": false
+  },
+  {
+   "id": "vf04",
+   "affirmation": "Un kilo de plumes pèse autant qu'un kilo de plomb.",
+   "reponse": true
+  },
+  {
+   "id": "vf05",
+   "affirmation": "Les tomates sont des fruits au sens botanique.",
+   "reponse": true
+  },
+  {
+   "id": "vf06",
+   "affirmation": "Napoléon Bonaparte est né en Corse.",
+   "reponse": true
+  },
+  {
+   "id": "vf07",
+   "affirmation": "Le soleil est une étoile.",
+   "reponse": true
+  },
+  {
+   "id": "vf08",
+   "affirmation": "Les chauves-souris sont aveugles.",
+   "reponse": false
+  },
+  {
+   "id": "vf09",
+   "affirmation": "L'eau de mer gèle à la même température que l'eau douce.",
+   "reponse": false
+  },
+  {
+   "id": "vf10",
+   "affirmation": "Le français est une langue officielle au Canada.",
+   "reponse": true
+  },
+  {
+   "id": "vf11",
+   "affirmation": "Les autruches enfouissent leur tête dans le sable quand elles ont peur.",
+   "reponse": false
+  },
+  {
+   "id": "vf12",
+   "affirmation": "La tour Eiffel a été construite pour l'Exposition universelle de 1889.",
+   "reponse": true
+  },
+  {
+   "id": "vf13",
+   "affirmation": "Le koala est un ours.",
+   "reponse": false
+  },
+  {
+   "id": "vf14",
+   "affirmation": "Il y a plus de 20 régions en France métropolitaine.",
+   "reponse": false
+  },
+  {
+   "id": "vf15",
+   "affirmation": "Le cœur humain a quatre cavités.",
+   "reponse": true
+  },
+  {
+   "id": "vf16",
+   "affirmation": "Le diamant est fait de carbone.",
+   "reponse": true
+  },
+  {
+   "id": "vf17",
+   "affirmation": "Venise est construite sur des îles.",
+   "reponse": true
+  },
+  {
+   "id": "vf18",
+   "affirmation": "Les escargots ont des dents.",
+   "reponse": true
+  },
+  {
+   "id": "vf19",
+   "affirmation": "Le piano est un instrument à cordes frappées.",
+   "reponse": true
+  },
+  {
+   "id": "vf20",
+   "affirmation": "Le Brésil a gagné la Coupe du monde de football 5 fois.",
+   "reponse": true
+  },
+  {
+   "id": "vf21",
+   "affirmation": "Les pingouins et les manchots sont le même animal.",
+   "reponse": false
+  },
+  {
+   "id": "vf22",
+   "affirmation": "La Lune n'a pas de gravité.",
+   "reponse": false
+  },
+  {
+   "id": "vf23",
+   "affirmation": "Le lion est surnommé le roi de la jungle mais vit surtout dans la savane.",
+   "reponse": true
+  },
+  {
+   "id": "vf24",
+   "affirmation": "Mercure est la planète la plus chaude du système solaire.",
+   "reponse": false
+  },
+  {
+   "id": "vf25",
+   "affirmation": "Le sang dans les veines est bleu.",
+   "reponse": false
+  }
+ ],
+ "qui_de_nous": [
+  {
+   "id": "qn01",
+   "question": "Qui de nous partirait en vacances sans valise ?"
+  },
+  {
+   "id": "qn02",
+   "question": "Qui de nous rirait le plus fort au cinéma ?"
+  },
+  {
+   "id": "qn03",
+   "question": "Qui de nous survivrait le plus longtemps sur une île déserte ?"
+  },
+  {
+   "id": "qn04",
+   "question": "Qui de nous deviendrait célèbre un jour ?"
+  },
+  {
+   "id": "qn05",
+   "question": "Qui de nous arrive toujours en retard ?"
+  },
+  {
+   "id": "qn06",
+   "question": "Qui de nous mangerait la dernière part de gâteau ?"
+  },
+  {
+   "id": "qn07",
+   "question": "Qui de nous chanterait sous la douche le plus fort ?"
+  },
+  {
+   "id": "qn08",
+   "question": "Qui de nous adopterait dix chats ?"
+  },
+  {
+   "id": "qn09",
+   "question": "Qui de nous gagnerait un concours de danse ?"
+  },
+  {
+   "id": "qn10",
+   "question": "Qui de nous se perdrait avec un GPS ?"
+  },
+  {
+   "id": "qn11",
+   "question": "Qui de nous ferait le meilleur président ou la meilleure présidente ?"
+  },
+  {
+   "id": "qn12",
+   "question": "Qui de nous oublie toujours où sont ses clés ?"
+  },
+  {
+   "id": "qn13",
+   "question": "Qui de nous pleure devant les dessins animés ?"
+  },
+  {
+   "id": "qn14",
+   "question": "Qui de nous partirait vivre à l'autre bout du monde ?"
+  },
+  {
+   "id": "qn15",
+   "question": "Qui de nous serait le meilleur cuisinier ou la meilleure cuisinière ?"
+  },
+  {
+   "id": "qn16",
+   "question": "Qui de nous dormirait jusqu'à midi ?"
+  },
+  {
+   "id": "qn17",
+   "question": "Qui de nous raconte les meilleures blagues ?"
+  },
+  {
+   "id": "qn18",
+   "question": "Qui de nous aurait peur dans une maison hantée ?"
+  },
+  {
+   "id": "qn19",
+   "question": "Qui de nous gagnerait à un jeu télévisé ?"
+  },
+  {
+   "id": "qn20",
+   "question": "Qui de nous parle à ses plantes ?"
+  },
+  {
+   "id": "qn21",
+   "question": "Qui de nous organiserait la meilleure fête ?"
+  },
+  {
+   "id": "qn22",
+   "question": "Qui de nous ferait le tour du monde à vélo ?"
+  },
+  {
+   "id": "qn23",
+   "question": "Qui de nous garderait un secret le plus longtemps ?"
+  },
+  {
+   "id": "qn24",
+   "question": "Qui de nous serait le premier à essayer un nouveau sport extrême ?"
+  },
+  {
+   "id": "qn25",
+   "question": "Qui de nous enverrait le plus de messages par jour ?"
+  }
+ ],
+ "meme_longueur_onde": [
+  {
+   "id": "lo01",
+   "theme": "Un fruit rouge"
+  },
+  {
+   "id": "lo02",
+   "theme": "Un animal de la ferme"
+  },
+  {
+   "id": "lo03",
+   "theme": "Une couleur"
+  },
+  {
+   "id": "lo04",
+   "theme": "Un sport d'hiver"
+  },
+  {
+   "id": "lo05",
+   "theme": "Un pays d'Europe"
+  },
+  {
+   "id": "lo06",
+   "theme": "Un légume vert"
+  },
+  {
+   "id": "lo07",
+   "theme": "Un super-héros"
+  },
+  {
+   "id": "lo08",
+   "theme": "Un instrument de musique"
+  },
+  {
+   "id": "lo09",
+   "theme": "Un métier en uniforme"
+  },
+  {
+   "id": "lo10",
+   "theme": "Un dessert"
+  },
+  {
+   "id": "lo11",
+   "theme": "Un objet dans une trousse"
+  },
+  {
+   "id": "lo12",
+   "theme": "Une ville de France"
+  },
+  {
+   "id": "lo13",
+   "theme": "Un animal de la savane"
+  },
+  {
+   "id": "lo14",
+   "theme": "Une boisson chaude"
+  },
+  {
+   "id": "lo15",
+   "theme": "Un mot qui rime avec chat"
+  },
+  {
+   "id": "lo16",
+   "theme": "Quelque chose de froid"
+  },
+  {
+   "id": "lo17",
+   "theme": "Un jeu de société"
+  },
+  {
+   "id": "lo18",
+   "theme": "Une fleur"
+  },
+  {
+   "id": "lo19",
+   "theme": "Un moyen de transport"
+  },
+  {
+   "id": "lo20",
+   "theme": "Un fromage"
+  },
+  {
+   "id": "lo21",
+   "theme": "Quelque chose qu'on emporte à la plage"
+  },
+  {
+   "id": "lo22",
+   "theme": "Un personnage de conte"
+  },
+  {
+   "id": "lo23",
+   "theme": "Un mois de l'année"
+  },
+  {
+   "id": "lo24",
+   "theme": "Une matière à l'école"
+  },
+  {
+   "id": "lo25",
+   "theme": "Un oiseau"
+  }
+ ]
+}

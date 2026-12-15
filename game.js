@@ -1,0 +1,323 @@
+// Moteur du jeu « On fait quoi ! ». Tourne uniquement sur le téléphone qui a créé la salle.
+// Il garde l'état complet et envoie à chaque joueur la vue qui le concerne.
+(function (root) {
+  'use strict';
+
+  const MISSIONS = {
+    mime:     { nom: 'Mime', solo: true, temps: 60, deck: 'mime',
+                consigne: 'Mime sans parler ni faire de bruit.' },
+    fais:     { nom: 'Fais deviner', solo: true, temps: 60, deck: 'fais_deviner',
+                consigne: 'Fais deviner le mot sans dire les mots interdits.' },
+    fredonne: { nom: 'Fredonne', solo: true, temps: 45, deck: 'chanson',
+                consigne: 'Fredonne l\'air, sans chanter les paroles.' },
+    raconte:  { nom: 'Raconte la chanson', solo: true, temps: 60, deck: 'chanson',
+                consigne: 'Fais deviner le titre avec des indices : histoire, époque, clip. Ni paroles ni titre.' },
+    quiz:     { nom: 'Quiz', solo: false, temps: 20, deck: 'quiz',
+                consigne: 'Touche la bonne réponse, le plus vite possible.' },
+    vf:       { nom: 'Vrai ou faux', solo: false, temps: 10, deck: 'vrai_faux',
+                consigne: 'Vrai ou faux ? Réponds vite.' },
+    emoji:    { nom: 'Emoji chanson', solo: false, temps: 20, deck: 'emoji_chanson',
+                consigne: 'Quelle chanson se cache derrière ces emojis ?' },
+    quidenous:{ nom: 'Qui de nous…', solo: false, temps: 15, deck: 'qui_de_nous',
+                consigne: 'Vote pour un joueur. Tu marques si tu votes comme la majorité.' },
+    onde:     { nom: 'Même longueur d\'onde', solo: false, temps: 20, deck: 'meme_longueur_onde',
+                consigne: 'Écris le premier mot qui te vient. Tu marques pour chaque joueur qui a écrit le même.' },
+    reflexe:  { nom: 'Réflexe', solo: false, temps: 12, deck: null,
+                consigne: 'Touche l\'écran dès qu\'il passe au vert. Pas avant !' },
+  };
+  const SOLO = ['mime', 'fais', 'fredonne', 'raconte'];
+  const GROUPE = ['quiz', 'vf', 'emoji', 'quidenous', 'onde', 'reflexe'];
+  const DUREES = { courte: 12, normale: 24, longue: 36 };
+
+  function shuffle(a, rng) {
+    a = a.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  // Normalise un mot pour « Même longueur d'onde » : minuscules, sans accents, sans article.
+  function normaliser(mot) {
+    let s = String(mot || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    s = s.replace(/[^a-z0-9' -]/g, ' ').replace(/\s+/g, ' ').trim();
+    s = s.replace(/^(le|la|les|un|une|des|du|de la|l')\s*/, '').trim();
+    if (s.length > 3 && s.endsWith('s')) s = s.slice(0, -1);
+    return s;
+  }
+
+  class Engine {
+    constructor(opts) {
+      this.cards = opts.cards;
+      this.rng = opts.rng || Math.random;
+      this.now = opts.now || (() => Date.now());
+      this.later = opts.later || ((fn, ms) => setTimeout(fn, ms));
+      this.cancel = opts.cancel || ((t) => clearTimeout(t));
+      this.send = opts.send; // send(playerId, message)
+      this.players = [];
+      this.phase = 'lobby';
+      this.duree = 'normale';
+      this.round = 0;
+      this.total = DUREES.normale;
+      this.mission = null;
+      this.result = null;
+      this.decks = {};
+      this.timer = null;
+      this.soloIndex = 0;
+      this.seq = 0;
+    }
+
+    // ---------- joueurs ----------
+    join(peerId, name) {
+      name = String(name || '').trim().slice(0, 16) || 'Joueur';
+      let p = this.players.find((x) => x.name.toLowerCase() === name.toLowerCase());
+      if (p) {
+        if (p.online && p.peer !== peerId) return { error: 'Ce prénom est déjà pris dans la salle.' };
+        p.peer = peerId; p.online = true;
+      } else {
+        if (this.phase !== 'lobby' && this.phase !== 'end') {
+          // On accepte les retardataires : ils jouent à partir de la mission suivante.
+        }
+        if (this.players.length >= 12) return { error: 'La salle est pleine (12 joueurs).' };
+        p = { id: 'p' + (++this.seq), peer: peerId, name, score: 0, online: true, host: this.players.length === 0 };
+        this.players.push(p);
+      }
+      this.broadcast();
+      return { player: p };
+    }
+
+    leave(peerId) {
+      const p = this.byPeer(peerId);
+      if (!p) return;
+      p.online = false;
+      if (this.phase === 'lobby') this.players = this.players.filter((x) => x !== p);
+      this.broadcast();
+    }
+
+    byPeer(peerId) { return this.players.find((p) => p.peer === peerId); }
+    byId(id) { return this.players.find((p) => p.id === id); }
+    online() { return this.players.filter((p) => p.online); }
+
+    // ---------- déroulé ----------
+    setDuree(d) { if (DUREES[d] && this.phase === 'lobby') { this.duree = d; this.broadcast(); } }
+
+    start() {
+      if (this.online().length < 2) return;
+      this.players = this.players.filter((p) => p.online);
+      this.players.forEach((p) => (p.score = 0));
+      this.total = DUREES[this.duree];
+      this.round = 0;
+      this.soloIndex = 0;
+      this.nextMission();
+    }
+
+    draw(deckName) {
+      if (!this.decks[deckName] || !this.decks[deckName].length) {
+        this.decks[deckName] = shuffle(this.cards[deckName] || [], this.rng);
+      }
+      return this.decks[deckName].pop();
+    }
+
+    nextMission() {
+      this.cancel(this.timer);
+      if (this.round >= this.total) return this.finish();
+      this.round++;
+      const solo = this.round % 2 === 1; // une mission sur deux chacun son tour
+      const players = this.online();
+      let type, active = null;
+      if (solo && players.length >= 2) {
+        type = SOLO[Math.floor(this.rng() * SOLO.length)];
+        active = players[this.soloIndex % players.length];
+        this.soloIndex++;
+      } else {
+        type = GROUPE[Math.floor(this.rng() * GROUPE.length)];
+      }
+      const def = MISSIONS[type];
+      const m = { type, nom: def.nom, consigne: def.consigne, solo: def.solo, temps: def.temps,
+                  active: active && active.id, answers: {}, card: null, options: null, goAt: null };
+      if (def.deck) m.card = this.draw(def.deck);
+      if (type === 'quiz') m.options = shuffle([m.card.reponse, ...m.card.leurres], this.rng);
+      if (type === 'vf') m.options = ['Vrai', 'Faux'];
+      if (type === 'emoji') {
+        const autres = shuffle((this.cards.emoji_chanson || []).filter((c) => c.id !== m.card.id), this.rng)
+          .slice(0, 3).map((c) => c.titre);
+        m.options = shuffle([m.card.titre, ...autres], this.rng);
+      }
+      this.mission = m;
+      this.result = null;
+      this.phase = 'intro';
+      this.broadcast();
+      this.timer = this.later(() => this.play(), 4000);
+    }
+
+    play() {
+      const m = this.mission;
+      this.phase = 'play';
+      m.startAt = this.now();
+      m.endsAt = m.startAt + m.temps * 1000;
+      this.broadcast();
+      if (m.type === 'reflexe') {
+        const delay = 2000 + Math.floor(this.rng() * 4000);
+        this.timer = this.later(() => {
+          m.go = true;
+          this.broadcast();
+          this.timer = this.later(() => this.resolve(), 5000);
+        }, delay);
+      } else {
+        this.timer = this.later(() => this.resolve(), m.temps * 1000);
+      }
+    }
+
+    // Actions envoyées par les téléphones.
+    action(peerId, a) {
+      const p = this.byPeer(peerId);
+      if (!p || !a) return;
+      const host = p.host;
+      switch (a.type) {
+        case 'duree': if (host) this.setDuree(a.value); return;
+        case 'start': if (host && this.phase === 'lobby') this.start(); return;
+        case 'rejouer': if (host && this.phase === 'end') { this.phase = 'lobby'; this.mission = null; this.broadcast(); } return;
+        case 'suivant': if (host && this.phase === 'result') this.nextMission(); return;
+      }
+      const m = this.mission;
+      if (!m || this.phase !== 'play') return;
+      if (m.solo) {
+        if (p.id !== m.active) return;
+        if (a.type === 'trouve') {
+          const f = a.par && this.byId(a.par);
+          this.resolve(f && f.id !== p.id ? { trouve: f.id } : { trouve: null });
+        } else if (a.type === 'interdit' && m.type === 'fais') {
+          this.resolve({ interdit: true });
+        }
+        return;
+      }
+      if (a.type !== 'reponse' || m.answers[p.id] !== undefined) return;
+      let v = a.value;
+      if (m.type === 'onde') v = String(v || '').slice(0, 30);
+      if (m.type === 'reflexe') {
+        if (!m.go || a.faux) v = { faux: true };
+        else v = { ms: Math.max(0, Math.min(5000, Number(a.ms) || 5000)) };
+      }
+      m.answers[p.id] = { v, t: this.now() - m.startAt };
+      this.broadcast();
+      const tous = this.online().every((x) => m.answers[x.id] !== undefined);
+      if (tous) this.resolve();
+    }
+
+    resolve(extra) {
+      if (this.phase !== 'play') return;
+      this.cancel(this.timer);
+      const m = this.mission;
+      const gains = {}; // id -> points
+      const add = (id, n) => { gains[id] = (gains[id] || 0) + n; };
+      const r = { type: m.type, card: m.card, gains, lignes: [] };
+      const nom = (id) => (this.byId(id) || {}).name || '?';
+
+      if (m.solo) {
+        const actif = m.active;
+        if (extra && extra.interdit) {
+          add(actif, -1);
+          r.titre = 'Mot interdit !';
+          r.lignes.push(nom(actif) + ' perd 1 point.');
+        } else if (extra && extra.trouve) {
+          add(actif, 2); add(extra.trouve, 2);
+          r.titre = nom(extra.trouve) + ' a trouvé !';
+          r.lignes.push(nom(actif) + ' et ' + nom(extra.trouve) + ' gagnent 2 points.');
+        } else {
+          r.titre = 'Personne n\'a trouvé';
+        }
+        r.reponse = this.cardLabel(m);
+      } else if (m.type === 'quiz' || m.type === 'vf' || m.type === 'emoji') {
+        const bonne = m.type === 'quiz' ? m.card.reponse : m.type === 'vf' ? (m.card.reponse ? 'Vrai' : 'Faux') : m.card.titre;
+        const justes = Object.entries(m.answers).filter(([, a]) => a.v === bonne).sort((x, y) => x[1].t - y[1].t);
+        justes.forEach(([id]) => add(id, 1));
+        if (justes.length) add(justes[0][0], 1);
+        r.titre = 'Réponse : ' + bonne;
+        r.reponse = m.type === 'emoji' ? m.card.titre + ', ' + m.card.artiste : bonne;
+        r.lignes.push(justes.length
+          ? justes.length + ' bonne' + (justes.length > 1 ? 's' : '') + ' réponse' + (justes.length > 1 ? 's' : '') + '. ' + nom(justes[0][0]) + ' a été le plus rapide (+1 bonus).'
+          : 'Personne n\'a trouvé.');
+      } else if (m.type === 'quidenous') {
+        const votes = {};
+        Object.values(m.answers).forEach((a) => { votes[a.v] = (votes[a.v] || 0) + 1; });
+        const max = Math.max(0, ...Object.values(votes));
+        const elus = Object.keys(votes).filter((id) => votes[id] === max && max > 0);
+        Object.entries(m.answers).forEach(([id, a]) => { if (elus.includes(a.v)) add(id, 1); });
+        r.titre = elus.length ? elus.map(nom).join(' et ') : 'Aucun vote';
+        r.lignes = Object.keys(votes).sort((a, b) => votes[b] - votes[a]).map((id) => nom(id) + ' : ' + votes[id] + ' vote' + (votes[id] > 1 ? 's' : ''));
+      } else if (m.type === 'onde') {
+        const groupes = {};
+        Object.entries(m.answers).forEach(([id, a]) => {
+          const k = normaliser(a.v);
+          if (!k) return;
+          (groupes[k] = groupes[k] || { mot: a.v, ids: [] }).ids.push(id);
+        });
+        Object.values(groupes).forEach((g) => g.ids.forEach((id) => add(id, Math.min(3, g.ids.length - 1))));
+        const liste = Object.values(groupes).sort((a, b) => b.ids.length - a.ids.length);
+        r.titre = liste.length && liste[0].ids.length > 1 ? 'Le plus écrit : ' + liste[0].mot : 'Aucun mot en commun';
+        r.lignes = liste.map((g) => g.mot + ' : ' + g.ids.map(nom).join(', '));
+      } else if (m.type === 'reflexe') {
+        const ok = Object.entries(m.answers).filter(([, a]) => !a.v.faux).sort((x, y) => x[1].v.ms - y[1].v.ms);
+        ok.slice(0, 3).forEach(([id], i) => add(id, 3 - i));
+        r.titre = ok.length ? nom(ok[0][0]) + ' est le plus rapide !' : 'Personne n\'a été assez rapide';
+        r.lignes = ok.map(([id, a]) => nom(id) + ' : ' + a.v.ms + ' ms');
+        Object.entries(m.answers).filter(([, a]) => a.v.faux).forEach(([id]) => r.lignes.push(nom(id) + ' : trop tôt'));
+      }
+
+      Object.entries(gains).forEach(([id, n]) => { const p = this.byId(id); if (p) p.score += n; });
+      this.result = r;
+      this.phase = 'result';
+      this.broadcast();
+      this.timer = this.later(() => this.nextMission(), 9000);
+    }
+
+    cardLabel(m) {
+      const c = m.card;
+      if (!c) return '';
+      if (m.type === 'mime') return c.texte;
+      if (m.type === 'fais') return c.mot;
+      return c.titre + ', ' + c.artiste;
+    }
+
+    finish() {
+      this.cancel(this.timer);
+      this.phase = 'end';
+      this.mission = null;
+      this.broadcast();
+    }
+
+    // ---------- vues ----------
+    view(p) {
+      const m = this.mission;
+      const v = {
+        phase: this.phase, duree: this.duree, round: this.round, total: this.total, now: this.now(),
+        me: p.id, host: p.host,
+        players: this.players.map((x) => ({ id: x.id, name: x.name, score: x.score, online: x.online, host: x.host,
+          answered: !!(m && m.answers[x.id] !== undefined) })),
+        result: this.result,
+      };
+      if (m) {
+        const mv = { type: m.type, nom: m.nom, consigne: m.consigne, solo: m.solo, temps: m.temps,
+                     active: m.active, endsAt: m.endsAt, go: !!m.go, options: m.options,
+                     myAnswer: m.answers[p.id] ? m.answers[p.id].v : undefined };
+        // La carte secrète n'est envoyée qu'au joueur actif.
+        if (!m.solo) mv.card = m.type === 'quiz' ? { question: m.card.question }
+          : m.type === 'vf' ? { affirmation: m.card.affirmation }
+          : m.type === 'emoji' ? { emojis: m.card.emojis }
+          : m.card;
+        else if (p.id === m.active && this.phase === 'play') mv.card = m.card;
+        v.mission = mv;
+      }
+      return v;
+    }
+
+    broadcast() {
+      this.players.forEach((p) => { if (p.online) this.send(p.peer, { type: 'state', state: this.view(p) }); });
+    }
+  }
+
+  const api = { Engine, MISSIONS, DUREES, normaliser, shuffle };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.OFQ = api;
+})(this);
