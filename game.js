@@ -1,4 +1,4 @@
-// Moteur du jeu « On fait quoi ! ». Tourne uniquement sur le téléphone qui a créé la salle.
+// Moteur du jeu « Mauvais Perdant ». Tourne uniquement sur le téléphone qui a créé la salle.
 // Il garde l'état complet et envoie à chaque joueur la vue qui le concerne.
 (function (root) {
   'use strict';
