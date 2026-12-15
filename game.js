@@ -39,19 +39,39 @@
                 consigne: 'Des emojis s\'affichent 3 secondes. Compte bien celui qu\'on te demandera.' },
     touche:   { nom: 'Touche les bons', solo: false, temps: 26, mini: 'score',
                 consigne: 'Touche les cases vertes (+1), évite les rouges (-1). 20 secondes.' },
+    cherche:  { nom: 'Cherche et trouve', solo: false, temps: 60, mini: 'chrono',
+                consigne: 'Une grande scène pleine d\'emojis. Trouve les 5 cachés le plus vite possible. Erreur : +1 s.' },
+    // Petit bac : une lettre, 5 catégories, tout le monde écrit en même temps.
+    bac:      { nom: 'Petit bac', solo: false, temps: 90,
+                consigne: 'Une lettre, 5 catégories : un mot pour chaque, qui commence par la lettre. Mot que personne d\'autre n\'a : 2 pts. Mot partagé : 1 pt. Tout rempli ? Crie STOP !' },
   };
+  const BAC_LETTRES = 'ABCDEFGHIJLMNOPRSTV';
+  const BAC_CATS = ['Prénom', 'Pays', 'Ville', 'Animal', 'Fruit ou légume', 'Métier', 'Objet de la maison', 'Couleur',
+    'Marque', 'Sport', 'Film ou série', 'Chanteur ou chanteuse', 'Plat ou dessert', 'Personnage célèbre', 'Vêtement',
+    'Instrument de musique', 'Partie du corps', 'Moyen de transport', 'Boisson', 'Dans une cuisine', 'Héros de dessin animé', 'Fleur ou plante'];
+  // Cherche et trouve : décor de la scène, emoji à trouver, couleur de fond.
+  const SCENES = [
+    { nom: 'la forêt', fond: '#cfe8c4', decor: ['🌲','🌳','🍄','🌿','🍂','🪵','🐿️','🦔','🐻'], cible: '🦊' },
+    { nom: 'l\'océan', fond: '#bfe0f5', decor: ['🐟','🐠','🐡','🐙','🦑','🐚','🪸','🐬','🦀','🐳'], cible: '🐢' },
+    { nom: 'la ville', fond: '#dcdcdc', decor: ['🚗','🚕','🚙','🚌','🚲','🛵','🚦','🏢','🏠','🚐'], cible: '🚓' },
+    { nom: 'la ferme', fond: '#f3e3b5', decor: ['🐄','🐖','🐑','🐓','🐐','🌾','🚜','🐴','🐔','🐣'], cible: '🦆' },
+    { nom: 'l\'espace', fond: '#1f2550', decor: ['⭐','🌙','🪐','☄️','🛰️','🌍','✨','🌟','🚀'], cible: '👽' },
+    { nom: 'la fête', fond: '#f8d3e6', decor: ['🎈','🎉','🎁','🎂','🥳','🎊','🍰','🪅','🍭'], cible: '🤡' },
+    { nom: 'la foule', fond: '#fff1c2', decor: ['😀','😃','😄','😁','😆','😅','🙂','😊','😉','😋','😎'], cible: '🤓' },
+    { nom: 'le jardin', fond: '#e2f2d0', decor: ['🌸','🌼','🌷','🌻','🌹','🦋','🐝','🐞','🍀'], cible: '🐌' },
+  ];
   const MINI_POOL = {
     intrus: [['😀','😄'],['🍎','🍅'],['🙂','🙃'],['🐻','🐨'],['🍊','🍑'],['🌲','🌳'],['🔴','🟠'],['💙','💜'],['🕐','🕑'],['🚗','🚙'],['🐸','🐢'],['⭐','🌟']],
     paires: ['🐶','🐱','🦊','🐸','🐵','🐼','🦁','🐷','🐙','🦄','🐝','🐢','🍕','🍓','⚽','🎸','🚀','🌈'],
     compte: [['🐱','🐶','🐭'],['🍎','🍌','🍇'],['⚽','🏀','🎾'],['🌸','🌻','🌵'],['🚗','🚲','🚌'],['⭐','🌙','☀️']],
   };
   const SOLO = ['mime', 'fais', 'fredonne', 'raconte'];
-  const GROUPE = ['quiz', 'vf', 'emoji', 'express', 'quidenous', 'onde', 'reflexe', 'intrus', 'couleur', 'memoire', 'paires', 'compte', 'touche'];
+  const GROUPE = ['quiz', 'vf', 'emoji', 'express', 'quidenous', 'onde', 'reflexe', 'intrus', 'couleur', 'memoire', 'paires', 'compte', 'touche', 'cherche', 'bac'];
   const DUREES = { courte: 12, normale: 24, longue: 36 };
-  // Partie seul : 15 missions mélangées (3 quiz, 2 vrai ou faux, 1 emoji chanson, 2 emoji express, 1 réflexe, 6 mini-jeux).
-  const SEUL = ['quiz','quiz','quiz','vf','vf','emoji','express','express','reflexe','intrus','couleur','memoire','paires','compte','touche'];
+  // Partie seul : 17 missions mélangées (3 quiz, 2 vrai ou faux, 1 emoji chanson, 2 emoji express, 1 réflexe, 1 petit bac, 7 mini-jeux).
+  const SEUL = ['quiz','quiz','quiz','vf','vf','emoji','express','express','reflexe','bac','intrus','couleur','memoire','paires','compte','touche','cherche'];
   // Points seul pour les mini-jeux : [seuil pour 3 points, seuil pour 2 points] (ms ou score).
-  const SEUILS = { intrus: [3000, 6000], couleur: [7000, 11000], paires: [25000, 40000], compte: [3000, 6000], memoire: [7, 5], touche: [12, 7] };
+  const SEUILS = { intrus: [3000, 6000], couleur: [7000, 11000], paires: [25000, 40000], compte: [3000, 6000], memoire: [7, 5], touche: [12, 7], cherche: [15000, 30000] };
   const SEUL_TOTAL = SEUL.length;
 
   function shuffle(a, rng) {
@@ -174,6 +194,9 @@
         m.options = shuffle([m.card.titre, ...autres], this.rng);
       }
       if (def.mini) { m.mini = def.mini; m.data = this.genMini(type); }
+      if (type === 'bac') {
+        m.data = { lettre: BAC_LETTRES[Math.floor(this.rng() * BAC_LETTRES.length)], cats: shuffle(BAC_CATS, this.rng).slice(0, 5) };
+      }
       if (type === 'emoji') {
         const autres = shuffle((this.cards.emoji_chanson || []).filter((c) => c.id !== m.card.id), this.rng)
           .slice(0, 3).map((c) => c.titre);
@@ -216,6 +239,16 @@
         const ev = []; let t = 600;
         while (t < 20000) { ev.push({ at: t, cell: R(9), rouge: this.rng() < 0.28 }); t += 450 + R(400); }
         return { ev };
+      }
+      if (type === 'cherche') {
+        const sc = SCENES[R(SCENES.length)];
+        const n = 96, cibles = new Set();
+        while (cibles.size < 5) cibles.add(R(n));
+        const cells = Array.from({ length: n }, (_, i) => ({
+          e: cibles.has(i) ? sc.cible : sc.decor[R(sc.decor.length)],
+          r: R(51) - 25, s: 80 + R(46),
+        }));
+        return { scene: sc.nom, fond: sc.fond, cible: sc.cible, cells, cibles: [...cibles] };
       }
       return null;
     }
@@ -264,6 +297,20 @@
       if (a.type !== 'reponse' || m.answers[p.id] !== undefined) return;
       let v = a.value;
       if (m.type === 'onde') v = String(v || '').slice(0, 30);
+      if (m.type === 'bac') {
+        const mots = Array.isArray(a.value && a.value.mots) ? a.value.mots : [];
+        v = { mots: m.data.cats.map((_, i) => String(mots[i] || '').trim().slice(0, 30)) };
+        // STOP : il faut avoir tout rempli. Les autres ont encore 5 secondes.
+        if (a.value && a.value.stop && !m.stop && v.mots.every((x) => x)) {
+          m.stop = p.id;
+          const fin = this.now() + 5000;
+          if (fin < m.endsAt) {
+            m.endsAt = fin;
+            this.cancel(this.timer);
+            this.timer = this.later(() => this.resolve(), 5000);
+          }
+        }
+      }
       if (m.mini) {
         v = { ok: !!(a.value && a.value.ok), ms: Math.max(0, Math.min(120000, Number(a.value && a.value.ms) || 0)),
               score: Math.max(0, Math.min(99, Math.round(Number(a.value && a.value.score) || 0))) };
@@ -320,6 +367,7 @@
           r.lignes = ok.map(([id, a]) => nom(id) + ' : ' + mesure(a));
         }
         if (m.type === 'compte') r.lignes.unshift('Il y avait ' + m.data.n + ' ' + m.data.cible + '.');
+        if (m.type === 'cherche') r.lignes.unshift('Il fallait trouver 5 ' + m.data.cible + ' dans ' + m.data.scene + '.');
         if (m.type === 'intrus') r.lignes.unshift('L\'intrus était ' + m.data.grid[m.data.pos] + '.');
       } else if (m.type === 'quiz' || m.type === 'vf' || m.type === 'emoji' || m.type === 'express') {
         const bonne = m.type === 'quiz' ? m.card.reponse : m.type === 'vf' ? (m.card.reponse ? 'Vrai' : 'Faux') : m.card.titre;
@@ -332,6 +380,30 @@
         r.lignes.push(justes.length
           ? this.seul ? 'Bien joué !' + (gains[justes[0][0]] > 1 ? ' Réponse rapide : +1 bonus.' : '') : justes.length + ' bonne' + (justes.length > 1 ? 's' : '') + ' réponse' + (justes.length > 1 ? 's' : '') + '. ' + nom(justes[0][0]) + ' a été le plus rapide (+1 bonus).'
           : this.seul ? 'Raté !' : 'Personne n\'a trouvé.');
+      } else if (m.type === 'bac') {
+        const L = m.data.lettre.toLowerCase();
+        const simple = (x) => String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9' -]/g, '').trim();
+        const valide = (x) => { const s = simple(x); return s.length >= 2 && (s[0] === L || normaliser(x)[0] === L); };
+        let total = 0;
+        m.data.cats.forEach((cat, i) => {
+          const groupes = {};
+          const faux = [];
+          Object.entries(m.answers).forEach(([id, a]) => {
+            const w = a.v.mots[i];
+            if (!w) return;
+            if (!valide(w)) { faux.push(w + (this.seul ? '' : ' (' + nom(id) + ')')); return; }
+            const k = normaliser(w) || simple(w);
+            (groupes[k] = groupes[k] || { mot: w, ids: [] }).ids.push(id);
+          });
+          Object.values(groupes).forEach((g) => g.ids.forEach((id) => { add(id, this.seul ? 1 : g.ids.length > 1 ? 1 : 2); total++; }));
+          const bons = Object.values(groupes).map((g) => g.mot + (this.seul ? '' : ' (' + g.ids.map(nom).join(', ') + ')'));
+          r.lignes.push(cat + ' : ' + (bons.length ? bons.join(' · ') : '—') + (faux.length ? ' · refusé : ' + faux.join(', ') : ''));
+        });
+        if (m.stop && m.answers[m.stop] && m.answers[m.stop].v.mots.every(valide)) {
+          add(m.stop, 1);
+          r.lignes.push(nom(m.stop) + ' a crié STOP avec tout bon : +1 bonus.');
+        }
+        r.titre = 'Lettre ' + m.data.lettre + (this.seul ? ' : ' + total + ' / 5 mots' : '');
       } else if (m.type === 'quidenous') {
         const votes = {};
         Object.values(m.answers).forEach((a) => { votes[a.v] = (votes[a.v] || 0) + 1; });
@@ -398,7 +470,7 @@
       };
       if (m) {
         const mv = { type: m.type, nom: m.nom, consigne: m.consigne, solo: m.solo, temps: m.temps, mini: m.mini, data: m.data,
-                     active: m.active, endsAt: m.endsAt, go: !!m.go, options: m.options,
+                     active: m.active, endsAt: m.endsAt, go: !!m.go, options: m.options, stop: m.stop || null,
                      myAnswer: m.answers[p.id] ? m.answers[p.id].v : undefined };
         // La carte secrète n'est envoyée qu'au joueur actif.
         if (!m.solo) mv.card = m.type === 'quiz' ? { question: m.card.question }

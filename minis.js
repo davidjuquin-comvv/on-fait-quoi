@@ -156,6 +156,29 @@
       }));
       return { stop: g.stop, partiel: () => ({ ok: true, score }) };
     },
+
+    cherche(el, d, done) {
+      const g = base(el, done);
+      const reste = new Set(d.cibles);
+      let penal = 0;
+      el.innerHTML = `<div class="cs-top"><span>Trouve les 5 <span class="emo-inline">${esc(d.cible)}</span></span><span id="cs-n">0 / 5</span></div>
+        <div class="cs-scene" style="background:${esc(d.fond)}">${d.cells.map((c, i) => `<button class="cs-cell" data-c="${i}" aria-label="Case ${i + 1}"><span style="--r:${Number(c.r)}deg;--s:${Number(c.s) / 100}">${esc(c.e)}</span></button>`).join('')}</div>
+        <p class="muted mg-info" id="mg-info">Erreur : +1 s</p>`;
+      const n = el.querySelector('#cs-n'), info = el.querySelector('#mg-info');
+      el.querySelectorAll('[data-c]').forEach((b) => (b.onclick = () => {
+        if (g.fini) return;
+        const i = Number(b.dataset.c);
+        if (reste.has(i)) {
+          reste.delete(i); b.classList.add('trouve');
+          n.textContent = (5 - reste.size) + ' / 5';
+          if (!reste.size) g.finish({ ok: true, ms: Math.round(g.now() + penal) });
+        } else if (!b.classList.contains('trouve')) {
+          penal += 1000; info.textContent = 'Raté : +' + penal / 1000 + ' s';
+          b.classList.remove('rate'); void b.offsetWidth; b.classList.add('rate');
+        }
+      }));
+      return { stop: g.stop, partiel: () => ({ ok: false }) };
+    },
   };
 
   window.MINIS = MINIS;
