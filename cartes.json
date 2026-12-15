@@ -1900,5 +1900,352 @@
    "titre": "Parler français comme une vache espagnole",
    "categorie": "Expression"
   }
+ ],
+ "blind_test": [
+  {
+   "id": "bt01",
+   "titre": "Alors on danse",
+   "artiste": "Stromae"
+  },
+  {
+   "id": "bt02",
+   "titre": "Papaoutai",
+   "artiste": "Stromae"
+  },
+  {
+   "id": "bt03",
+   "titre": "Je veux",
+   "artiste": "Zaz"
+  },
+  {
+   "id": "bt04",
+   "titre": "Dernière danse",
+   "artiste": "Indila"
+  },
+  {
+   "id": "bt05",
+   "titre": "Tous les mêmes",
+   "artiste": "Stromae"
+  },
+  {
+   "id": "bt06",
+   "titre": "Djadja",
+   "artiste": "Aya Nakamura"
+  },
+  {
+   "id": "bt07",
+   "titre": "Balance ton quoi",
+   "artiste": "Angèle"
+  },
+  {
+   "id": "bt08",
+   "titre": "Tout oublier",
+   "artiste": "Angèle"
+  },
+  {
+   "id": "bt09",
+   "titre": "Andalouse",
+   "artiste": "Kendji Girac"
+  },
+  {
+   "id": "bt10",
+   "titre": "Bella",
+   "artiste": "Maître Gims"
+  },
+  {
+   "id": "bt11",
+   "titre": "Sapés comme jamais",
+   "artiste": "Maître Gims"
+  },
+  {
+   "id": "bt12",
+   "titre": "Mistral gagnant",
+   "artiste": "Renaud"
+  },
+  {
+   "id": "bt13",
+   "titre": "Foule sentimentale",
+   "artiste": "Alain Souchon"
+  },
+  {
+   "id": "bt14",
+   "titre": "L'aventurier",
+   "artiste": "Indochine"
+  },
+  {
+   "id": "bt15",
+   "titre": "Ella, elle l'a",
+   "artiste": "France Gall"
+  },
+  {
+   "id": "bt16",
+   "titre": "Résiste",
+   "artiste": "France Gall"
+  },
+  {
+   "id": "bt17",
+   "titre": "Femme like U",
+   "artiste": "K-Maro"
+  },
+  {
+   "id": "bt18",
+   "titre": "Le Lion est mort ce soir",
+   "artiste": "Pow woW"
+  },
+  {
+   "id": "bt19",
+   "titre": "Les démons de minuit",
+   "artiste": "Images"
+  },
+  {
+   "id": "bt20",
+   "titre": "Voyage voyage",
+   "artiste": "Desireless"
+  },
+  {
+   "id": "bt21",
+   "titre": "Joe le taxi",
+   "artiste": "Vanessa Paradis"
+  },
+  {
+   "id": "bt22",
+   "titre": "Il jouait du piano debout",
+   "artiste": "France Gall"
+  },
+  {
+   "id": "bt23",
+   "titre": "Les Champs-Élysées",
+   "artiste": "Joe Dassin"
+  },
+  {
+   "id": "bt24",
+   "titre": "L'été indien",
+   "artiste": "Joe Dassin"
+  },
+  {
+   "id": "bt25",
+   "titre": "Comme d'habitude",
+   "artiste": "Claude François"
+  },
+  {
+   "id": "bt26",
+   "titre": "Alexandrie Alexandra",
+   "artiste": "Claude François"
+  },
+  {
+   "id": "bt27",
+   "titre": "Je l'aime à mourir",
+   "artiste": "Francis Cabrel"
+  },
+  {
+   "id": "bt28",
+   "titre": "Allumer le feu",
+   "artiste": "Johnny Hallyday"
+  },
+  {
+   "id": "bt29",
+   "titre": "Que je t'aime",
+   "artiste": "Johnny Hallyday"
+  },
+  {
+   "id": "bt30",
+   "titre": "La Bohème",
+   "artiste": "Charles Aznavour"
+  },
+  {
+   "id": "bt31",
+   "titre": "Non, je ne regrette rien",
+   "artiste": "Édith Piaf"
+  },
+  {
+   "id": "bt32",
+   "titre": "La vie en rose",
+   "artiste": "Édith Piaf"
+  },
+  {
+   "id": "bt33",
+   "titre": "Ne me quitte pas",
+   "artiste": "Jacques Brel"
+  },
+  {
+   "id": "bt34",
+   "titre": "Le sud",
+   "artiste": "Nino Ferrer"
+  },
+  {
+   "id": "bt35",
+   "titre": "Tata Yoyo",
+   "artiste": "Annie Cordy"
+  },
+  {
+   "id": "bt36",
+   "titre": "On écrit sur les murs",
+   "artiste": "Kids United"
+  },
+  {
+   "id": "bt37",
+   "titre": "Lambé An Dro",
+   "artiste": "Manau"
+  },
+  {
+   "id": "bt38",
+   "titre": "Pas toi",
+   "artiste": "Jean-Jacques Goldman"
+  },
+  {
+   "id": "bt39",
+   "titre": "Envole-moi",
+   "artiste": "Jean-Jacques Goldman"
+  },
+  {
+   "id": "bt40",
+   "titre": "Ça m'énerve",
+   "artiste": "Helmut Fritz"
+  },
+  {
+   "id": "bt41",
+   "titre": "Dancing Queen",
+   "artiste": "ABBA"
+  },
+  {
+   "id": "bt42",
+   "titre": "Billie Jean",
+   "artiste": "Michael Jackson"
+  },
+  {
+   "id": "bt43",
+   "titre": "Thriller",
+   "artiste": "Michael Jackson"
+  },
+  {
+   "id": "bt44",
+   "titre": "Bohemian Rhapsody",
+   "artiste": "Queen"
+  },
+  {
+   "id": "bt45",
+   "titre": "We Will Rock You",
+   "artiste": "Queen"
+  },
+  {
+   "id": "bt46",
+   "titre": "I Will Survive",
+   "artiste": "Gloria Gaynor"
+  },
+  {
+   "id": "bt47",
+   "titre": "Like a Prayer",
+   "artiste": "Madonna"
+  },
+  {
+   "id": "bt48",
+   "titre": "Smells Like Teen Spirit",
+   "artiste": "Nirvana"
+  },
+  {
+   "id": "bt49",
+   "titre": "Wannabe",
+   "artiste": "Spice Girls"
+  },
+  {
+   "id": "bt50",
+   "titre": "...Baby One More Time",
+   "artiste": "Britney Spears"
+  },
+  {
+   "id": "bt51",
+   "titre": "Umbrella",
+   "artiste": "Rihanna"
+  },
+  {
+   "id": "bt52",
+   "titre": "Crazy in Love",
+   "artiste": "Beyoncé"
+  },
+  {
+   "id": "bt53",
+   "titre": "Rolling in the Deep",
+   "artiste": "Adele"
+  },
+  {
+   "id": "bt54",
+   "titre": "Happy",
+   "artiste": "Pharrell Williams"
+  },
+  {
+   "id": "bt55",
+   "titre": "Get Lucky",
+   "artiste": "Daft Punk"
+  },
+  {
+   "id": "bt56",
+   "titre": "One More Time",
+   "artiste": "Daft Punk"
+  },
+  {
+   "id": "bt57",
+   "titre": "Shape of You",
+   "artiste": "Ed Sheeran"
+  },
+  {
+   "id": "bt58",
+   "titre": "Uptown Funk",
+   "artiste": "Mark Ronson"
+  },
+  {
+   "id": "bt59",
+   "titre": "Despacito",
+   "artiste": "Luis Fonsi"
+  },
+  {
+   "id": "bt60",
+   "titre": "Blinding Lights",
+   "artiste": "The Weeknd"
+  },
+  {
+   "id": "bt61",
+   "titre": "Bad Guy",
+   "artiste": "Billie Eilish"
+  },
+  {
+   "id": "bt62",
+   "titre": "Shake It Off",
+   "artiste": "Taylor Swift"
+  },
+  {
+   "id": "bt63",
+   "titre": "Hey Jude",
+   "artiste": "The Beatles"
+  },
+  {
+   "id": "bt64",
+   "titre": "Yellow Submarine",
+   "artiste": "The Beatles"
+  },
+  {
+   "id": "bt65",
+   "titre": "Hotel California",
+   "artiste": "Eagles"
+  },
+  {
+   "id": "bt66",
+   "titre": "Africa",
+   "artiste": "Toto"
+  },
+  {
+   "id": "bt67",
+   "titre": "Macarena",
+   "artiste": "Los Del Rio"
+  },
+  {
+   "id": "bt68",
+   "titre": "Gangnam Style",
+   "artiste": "PSY"
+  },
+  {
+   "id": "bt69",
+   "titre": "Let It Go",
+   "artiste": "Idina Menzel"
+  }
  ]
 }
