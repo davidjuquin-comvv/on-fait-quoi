@@ -107,6 +107,10 @@ function accueil() {
       <div><label for="code">Code de la salle</label><input id="code" class="code" maxlength="4" inputmode="text" autocapitalize="characters" value="${esc(store.get('code'))}"></div>
       <button class="alt" id="rejoindre">Rejoindre</button>
     </div>
+    <div class="card stack">
+      <p><strong>Seul ?</strong> Entraîne-toi sur 15 missions de quiz, vrai ou faux, emoji chanson et réflexe.</p>
+      <button id="seul">Jouer seul</button>
+    </div>
     <p class="muted">Prototype : tous les joueurs doivent avoir Internet. Le téléphone qui crée la salle doit rester allumé pendant la partie.</p>`;
   const getNom = () => {
     const n = document.getElementById('nom').value.trim();
@@ -114,6 +118,7 @@ function accueil() {
     store.set('nom', n); return n;
   };
   document.getElementById('creer').onclick = () => { const n = getNom(); if (n) creer(n); };
+  document.getElementById('seul').onclick = () => { const n = getNom(); if (n) jouerSeul(n); };
   document.getElementById('rejoindre').onclick = () => {
     const n = getNom(); if (!n) return;
     const c = document.getElementById('code').value.trim().toUpperCase();
@@ -171,7 +176,7 @@ function lobby() {
 
 function intro() {
   const m = S.mission;
-  const qui = m.solo ? (m.active === S.me ? 'C\'est à toi !' : 'À ' + esc(nom(m.active)) + ' de jouer !') : 'Tous ensemble !';
+  const qui = S.seul ? 'À toi de jouer !' : m.solo ? (m.active === S.me ? 'C\'est à toi !' : 'À ' + esc(nom(m.active)) + ' de jouer !') : 'Tous ensemble !';
   return `${entete()}
     <div class="mission"><span class="kind">${qui}</span><div class="big">${esc(m.nom)}</div><p>${esc(m.consigne)}</p></div>
     <p class="muted" style="text-align:center">${m.solo && m.active === S.me ? 'Cache ton écran : ta mission arrive…' : 'Prépare-toi…'}</p>`;
@@ -205,6 +210,7 @@ function soloAutres(m) {
 }
 
 function enCours() {
+  if (S.seul) return '';
   const ok = S.players.filter((p) => p.online && p.answered).length, tot = S.players.filter((p) => p.online).length;
   return `<p class="muted" style="text-align:center">${ok} / ${tot} ont répondu</p>`;
 }
@@ -249,11 +255,21 @@ function result() {
       ${r.reponse && r.reponse !== r.titre.replace('Réponse : ','') ? `<p>C'était : <strong>${esc(r.reponse)}</strong></p>` : ''}
       ${r.lignes.map((l) => `<p>${esc(l)}</p>`).join('')}</div>
     <div class="gain">${g > 0 ? '+' + g + ' pour toi !' : g < 0 ? g + ' pour toi' : 'Pas de point pour toi'}</div>
-    <ul class="players">${classement.map((p, i) => `<li class="${p.online ? '' : 'off'}"><span>${i + 1}. ${esc(p.name)}</span><span class="tag ${r.gains[p.id] > 0 ? 'ok' : ''}">${p.score} pt${r.gains[p.id] ? ' (' + (r.gains[p.id] > 0 ? '+' : '') + r.gains[p.id] + ')' : ''}</span></li>`).join('')}</ul>
+    ${S.seul ? `<p class="gain" style="font-size:22px">Score : ${me.score} pt</p>` : `<ul class="players">${classement.map((p, i) => `<li class="${p.online ? '' : 'off'}"><span>${i + 1}. ${esc(p.name)}</span><span class="tag ${r.gains[p.id] > 0 ? 'ok' : ''}">${p.score} pt${r.gains[p.id] ? ' (' + (r.gains[p.id] > 0 ? '+' : '') + r.gains[p.id] + ')' : ''}</span></li>`).join('')}</ul>`}
     ${S.host ? '<button class="go" data-act="suivant">Mission suivante</button>' : '<p class="muted" style="text-align:center">La mission suivante arrive…</p>'}`;
 }
 
 function end() {
+  if (S.seul) {
+    const sc = moi().score;
+    const best = Math.max(sc, Number(store.get('record')) || 0);
+    const nouveau = sc > (Number(store.get('record')) || 0);
+    store.set('record', String(best));
+    return `<div class="logo"><h1>Partie terminée !</h1></div>
+      <div class="mission"><span class="kind">Ton score</span><div class="big" style="font-size:64px">${sc} pt</div>
+        <p>${nouveau ? 'Nouveau record !' : 'Ton record : ' + best + ' pt'}</p></div>
+      <button class="go" id="encore">Rejouer seul</button><button id="quitter">Retour à l'accueil</button>`;
+  }
   const c = [...S.players].sort((a, b) => b.score - a.score);
   const pod = (p, k) => p ? `<div class="${k}">${esc(p.name)}<br>${p.score} pt</div>` : '<div style="visibility:hidden"></div>';
   return `<div class="logo"><h1>Fin de partie !</h1><p class="muted">${c[0] && c[1] && c[0].score === c[1].score ? 'Égalité en tête !' : esc(c[0] ? c[0].name : '') + ' gagne !'}</p></div>
@@ -281,6 +297,8 @@ function bind() {
     if (S.mission.go) act({ type: 'reponse', ms: Math.round(performance.now() - goSeenAt) });
     else act({ type: 'reponse', faux: true });
   };
+  const en = document.getElementById('encore');
+  if (en) en.onclick = () => jouerSeul(moi().name);
   const q = document.getElementById('quitter');
   if (q) q.onclick = reset;
 }
@@ -313,6 +331,18 @@ let cartes = null;
 async function chargerCartes() {
   if (!cartes) cartes = await (await fetch('cartes.json')).json();
   return cartes;
+}
+
+async function jouerSeul(n) {
+  erreur = '';
+  let cards;
+  try { cards = await chargerCartes(); } catch (e) { erreur = 'Impossible de charger les cartes.'; return accueil(); }
+  try { peer && peer.destroy(); } catch(e){}
+  peer = conn = null; isHost = true; code = '';
+  engine = new OFQ.Engine({ cards, seul: true, send: (pid, msg) => { if (pid === 'local') recevoir(msg.state); } });
+  engine.join('local', n);
+  engine.start();
+  garderEveille();
 }
 
 function nouveauCode() { let c = ''; for (let i = 0; i < 4; i++) c += LETTRES[Math.floor(Math.random() * LETTRES.length)]; return c; }

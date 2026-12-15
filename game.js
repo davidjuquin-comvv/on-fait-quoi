@@ -28,6 +28,9 @@
   const SOLO = ['mime', 'fais', 'fredonne', 'raconte'];
   const GROUPE = ['quiz', 'vf', 'emoji', 'quidenous', 'onde', 'reflexe'];
   const DUREES = { courte: 12, normale: 24, longue: 36 };
+  // Partie seul : 15 missions mélangées (5 quiz, 4 vrai ou faux, 4 emoji chanson, 2 réflexe).
+  const SEUL = ['quiz','quiz','quiz','quiz','quiz','vf','vf','vf','vf','emoji','emoji','emoji','emoji','reflexe','reflexe'];
+  const SEUL_TOTAL = SEUL.length;
 
   function shuffle(a, rng) {
     a = a.slice();
@@ -55,6 +58,7 @@
       this.later = opts.later || ((fn, ms) => setTimeout(fn, ms));
       this.cancel = opts.cancel || ((t) => clearTimeout(t));
       this.send = opts.send; // send(playerId, message)
+      this.seul = !!opts.seul; // partie à un seul joueur
       this.players = [];
       this.phase = 'lobby';
       this.duree = 'normale';
@@ -103,12 +107,13 @@
     setDuree(d) { if (DUREES[d] && this.phase === 'lobby') { this.duree = d; this.broadcast(); } }
 
     start() {
-      if (this.online().length < 2) return;
+      if (this.online().length < (this.seul ? 1 : 2)) return;
       this.players = this.players.filter((p) => p.online);
       this.players.forEach((p) => (p.score = 0));
-      this.total = DUREES[this.duree];
+      this.total = this.seul ? SEUL_TOTAL : DUREES[this.duree];
       this.round = 0;
       this.soloIndex = 0;
+      this.ordreSeul = shuffle(SEUL, this.rng);
       this.nextMission();
     }
 
@@ -126,7 +131,9 @@
       const solo = this.round % 2 === 1; // une mission sur deux chacun son tour
       const players = this.online();
       let type, active = null;
-      if (solo && players.length >= 2) {
+      if (this.seul) {
+        type = this.ordreSeul[this.round - 1];
+      } else if (solo && players.length >= 2) {
         type = SOLO[Math.floor(this.rng() * SOLO.length)];
         active = players[this.soloIndex % players.length];
         this.soloIndex++;
@@ -232,12 +239,13 @@
         const bonne = m.type === 'quiz' ? m.card.reponse : m.type === 'vf' ? (m.card.reponse ? 'Vrai' : 'Faux') : m.card.titre;
         const justes = Object.entries(m.answers).filter(([, a]) => a.v === bonne).sort((x, y) => x[1].t - y[1].t);
         justes.forEach(([id]) => add(id, 1));
-        if (justes.length) add(justes[0][0], 1);
+        // Bonus du plus rapide ; seul, le bonus récompense une réponse en moins de 5 secondes.
+        if (justes.length && (!this.seul || justes[0][1].t < 5000)) add(justes[0][0], 1);
         r.titre = 'Réponse : ' + bonne;
         r.reponse = m.type === 'emoji' ? m.card.titre + ', ' + m.card.artiste : bonne;
         r.lignes.push(justes.length
-          ? justes.length + ' bonne' + (justes.length > 1 ? 's' : '') + ' réponse' + (justes.length > 1 ? 's' : '') + '. ' + nom(justes[0][0]) + ' a été le plus rapide (+1 bonus).'
-          : 'Personne n\'a trouvé.');
+          ? this.seul ? 'Bien joué !' + (gains[justes[0][0]] > 1 ? ' Réponse rapide : +1 bonus.' : '') : justes.length + ' bonne' + (justes.length > 1 ? 's' : '') + ' réponse' + (justes.length > 1 ? 's' : '') + '. ' + nom(justes[0][0]) + ' a été le plus rapide (+1 bonus).'
+          : this.seul ? 'Raté !' : 'Personne n\'a trouvé.');
       } else if (m.type === 'quidenous') {
         const votes = {};
         Object.values(m.answers).forEach((a) => { votes[a.v] = (votes[a.v] || 0) + 1; });
@@ -259,10 +267,15 @@
         r.lignes = liste.map((g) => g.mot + ' : ' + g.ids.map(nom).join(', '));
       } else if (m.type === 'reflexe') {
         const ok = Object.entries(m.answers).filter(([, a]) => !a.v.faux).sort((x, y) => x[1].v.ms - y[1].v.ms);
-        ok.slice(0, 3).forEach(([id], i) => add(id, 3 - i));
-        r.titre = ok.length ? nom(ok[0][0]) + ' est le plus rapide !' : 'Personne n\'a été assez rapide';
+        if (this.seul) ok.forEach(([id, a]) => add(id, a.v.ms < 300 ? 3 : a.v.ms < 450 ? 2 : 1));
+        else ok.slice(0, 3).forEach(([id], i) => add(id, 3 - i));
+        r.titre = this.seul ? (ok.length ? 'Ton temps : ' + ok[0][1].v.ms + ' ms' : 'Trop tôt !')
+          : ok.length ? nom(ok[0][0]) + ' est le plus rapide !' : 'Personne n\'a été assez rapide';
+        if (this.seul) { r.lignes = []; }
+        else {
         r.lignes = ok.map(([id, a]) => nom(id) + ' : ' + a.v.ms + ' ms');
         Object.entries(m.answers).filter(([, a]) => a.v.faux).forEach(([id]) => r.lignes.push(nom(id) + ' : trop tôt'));
+        }
       }
 
       Object.entries(gains).forEach(([id, n]) => { const p = this.byId(id); if (p) p.score += n; });
@@ -291,7 +304,7 @@
     view(p) {
       const m = this.mission;
       const v = {
-        phase: this.phase, duree: this.duree, round: this.round, total: this.total, now: this.now(),
+        phase: this.phase, duree: this.duree, seul: this.seul, round: this.round, total: this.total, now: this.now(),
         me: p.id, host: p.host,
         players: this.players.map((x) => ({ id: x.id, name: x.name, score: x.score, online: x.online, host: x.host,
           answered: !!(m && m.answers[x.id] !== undefined) })),
