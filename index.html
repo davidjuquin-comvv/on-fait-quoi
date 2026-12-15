@@ -58,13 +58,30 @@ button:disabled{opacity:.45}
 .podium .p2{padding-top:20px}
 .err{background:var(--acc);color:#fff;border-radius:14px;padding:10px 14px;font-weight:700}
 .gain{font-family:"Baloo 2";font-weight:800;font-size:28px;text-align:center}
+.mg{display:grid;gap:12px}
+.mg-grid{display:grid;gap:8px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.mg-cell{min-height:64px;padding:0;font-size:34px;display:grid;place-items:center;box-shadow:0 3px 0 var(--ink)}
+.g2 .mg-cell{min-height:96px}.g3 .mg-cell{aspect-ratio:1}
+.mg-cell.coul{border-color:#0000}
+.mg-cell.mem{filter:brightness(.55) saturate(.8)}.mg-cell.mem.on{filter:none;transform:scale(1.06);box-shadow:0 0 0 5px var(--ink)}
+.mg-cell.bon{background:#2e9e48;color:#fff}.mg-cell.faux{background:var(--acc);opacity:.6}
+.mg-cell.dos{background:var(--ink)}.mg-cell.dos span{visibility:hidden}
+.mg-cell.vide{background:var(--card)}.mg-cell.vert{background:#2e9e48}.mg-cell.rouge{background:#d7263d}
+.mg-cell.num{font-family:"Baloo 2";font-weight:800}
+.mg-mot{font-family:"Baloo 2";font-weight:800;font-size:46px;text-align:center;letter-spacing:.04em}
+.mg-titre{font-family:"Baloo 2";font-weight:800;font-size:26px;text-align:center}
+.mg-info{text-align:center}
+.mg-nuage{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;font-size:40px;background:var(--card);border-radius:22px;padding:16px}
+.emo-inline{font-size:1.2em}
 @media (prefers-reduced-motion:reduce){button{transition:none}}
 </style>
 </head>
 <body>
 <main id="app"><div class="logo"><h1>On fait quoi !</h1><p class="muted">Chargement…</p></div></main>
 <script src="peerjs.min.js?v=1"></script>
-<script src="game.js?v=3"></script>
+<script src="game.js?v=5"></script>
+<script src="minis.js?v=2"></script>
 <script>
 {
 const $app = document.getElementById('app');
@@ -140,8 +157,19 @@ function reset() {
 function moi() { return S && S.players.find((p) => p.id === S.me); }
 function nom(id) { const p = S.players.find((x) => x.id === id); return p ? p.name : '?'; }
 
+let mg = null; // mini-jeu en cours : { round, ctrl, sent, h }
+function stopMini() { if (mg) { try { mg.ctrl.stop(); } catch (e) {} clearTimeout(mg.h); mg = null; } }
+
 function render() {
   if (!S) return;
+  const m = S.mission;
+  const enJeu = S.phase === 'play' && m && m.mini && m.myAnswer === undefined;
+  // Un mini-jeu en cours n'est pas redessiné quand les autres répondent.
+  if (enJeu && mg && mg.round === S.round && document.getElementById('mg')) {
+    const ec = document.getElementById('encours'); if (ec) ec.innerHTML = enCours();
+    return;
+  }
+  if (!(enJeu && mg && mg.round === S.round)) stopMini();
   // garder la saisie en cours (Même longueur d'onde)
   const inp = document.getElementById('mot');
   const saisie = inp ? inp.value : null, focus = inp && document.activeElement === inp;
@@ -151,6 +179,15 @@ function render() {
   if (inp2 && saisie !== null) { inp2.value = saisie; if (focus) inp2.focus(); }
   bind();
   tick();
+  const el = document.getElementById('mg');
+  if (enJeu && el && !mg && window.MINIS[m.type]) {
+    const cur = { round: S.round, sent: false };
+    const envoyer = (r) => { if (cur.sent) return; cur.sent = true; act({ type: 'reponse', value: r }); };
+    cur.ctrl = window.MINIS[m.type](el, m.data, envoyer);
+    // Juste avant la fin du temps, on envoie le résultat partiel.
+    cur.h = setTimeout(() => { if (!cur.sent) { cur.ctrl.stop(); envoyer(cur.ctrl.partiel()); } }, Math.max(0, m.endsAt - (Date.now() + offset) - 800));
+    mg = cur;
+  }
 }
 
 function entete() {
@@ -183,7 +220,10 @@ function intro() {
 function play() {
   const m = S.mission;
   if (m.solo) return m.active === S.me ? soloActif(m) : soloAutres(m);
-  return entete() + ({ quiz: choix, vf: choix, emoji: choix, quidenous: vote, onde, reflexe })[m.type](m);
+  if (m.mini) return entete() + (m.myAnswer !== undefined
+    ? `<div class="card big" style="font-size:30px">Terminé ! ${m.mini === 'chrono' ? (m.myAnswer.ok ? (m.myAnswer.ms / 1000).toFixed(1).replace('.', ',') + ' s' : 'Raté') : m.myAnswer.score + ' pt'}</div>${enCours()}`
+    : `<div class="mg" id="mg" data-round="${S.round}"></div><div id="encours">${enCours()}</div>`);
+  return entete() + ({ quiz: choix, vf: choix, emoji: choix, express: choix, quidenous: vote, onde, reflexe })[m.type](m);
 }
 
 function soloActif(m) {
@@ -215,7 +255,7 @@ function enCours() {
 
 function choix(m) {
   const c = m.card || {};
-  const q = m.type === 'emoji' ? `<div class="emojis" aria-label="Emojis">${esc(c.emojis)}</div>`
+  const q = m.type === 'emoji' || m.type === 'express' ? (c.categorie ? `<p class="muted" style="text-align:center">${esc(c.categorie)}</p>` : '') + `<div class="emojis" aria-label="Emojis">${esc(c.emojis)}</div>`
     : `<div class="big" style="font-size:28px">${esc(c.question || c.affirmation)}</div>`;
   const deja = m.myAnswer !== undefined;
   return `<div class="card stack">${q}</div>
@@ -409,7 +449,7 @@ function perdu(n, c) {
   document.getElementById('quitter').onclick = reset;
 }
 
-if (typeof Peer === 'undefined' || typeof OFQ === 'undefined') {
+if (typeof Peer === 'undefined' || typeof OFQ === 'undefined' || !window.MINIS) {
   $app.innerHTML = '<div class="logo"><h1>On fait quoi !</h1><div class="err">Le jeu n\'a pas pu se charger. Recharge la page.</div></div>';
 } else accueil();
 }

@@ -1700,5 +1700,205 @@
    "id": "lo25",
    "theme": "Un oiseau"
   }
+ ],
+ "emoji_express": [
+  {
+   "id": "ex01",
+   "emojis": "🦁 👑",
+   "titre": "Le Roi lion",
+   "categorie": "Film"
+  },
+  {
+   "id": "ex02",
+   "emojis": "🕷️ 🧑",
+   "titre": "Spider-Man",
+   "categorie": "Film"
+  },
+  {
+   "id": "ex03",
+   "emojis": "🦈 🌊",
+   "titre": "Les Dents de la mer",
+   "categorie": "Film"
+  },
+  {
+   "id": "ex04",
+   "emojis": "🚢 🧊 💔",
+   "titre": "Titanic",
+   "categorie": "Film"
+  },
+  {
+   "id": "ex05",
+   "emojis": "🧙‍♂️ 💍 🌋",
+   "titre": "Le Seigneur des anneaux",
+   "categorie": "Film"
+  },
+  {
+   "id": "ex06",
+   "emojis": "🐀 👨‍🍳",
+   "titre": "Ratatouille",
+   "categorie": "Film"
+  },
+  {
+   "id": "ex07",
+   "emojis": "🐠 🔍",
+   "titre": "Le Monde de Nemo",
+   "categorie": "Film"
+  },
+  {
+   "id": "ex08",
+   "emojis": "🦖 🏝️",
+   "titre": "Jurassic Park",
+   "categorie": "Film"
+  },
+  {
+   "id": "ex09",
+   "emojis": "🧸 🤠 🚀",
+   "titre": "Toy Story",
+   "categorie": "Film"
+  },
+  {
+   "id": "ex10",
+   "emojis": "🧞‍♂️ 🪔",
+   "titre": "Aladdin",
+   "categorie": "Film"
+  },
+  {
+   "id": "ex11",
+   "emojis": "🏴‍☠️ 🚢 ⚔️",
+   "titre": "Pirates des Caraïbes",
+   "categorie": "Film"
+  },
+  {
+   "id": "ex12",
+   "emojis": "👽 📞 🏠",
+   "titre": "E.T. l'extra-terrestre",
+   "categorie": "Film"
+  },
+  {
+   "id": "ex13",
+   "emojis": "🦇 🦸‍♂️ 🌃",
+   "titre": "Batman",
+   "categorie": "Film"
+  },
+  {
+   "id": "ex14",
+   "emojis": "⭐ ⚔️ 🌌",
+   "titre": "Star Wars",
+   "categorie": "Film"
+  },
+  {
+   "id": "ex15",
+   "emojis": "🐼 🥋",
+   "titre": "Kung Fu Panda",
+   "categorie": "Film"
+  },
+  {
+   "id": "ex16",
+   "emojis": "🧒 ⚡ 👓",
+   "titre": "Harry Potter",
+   "categorie": "Film"
+  },
+  {
+   "id": "ex17",
+   "emojis": "🐘 👂 🎪",
+   "titre": "Dumbo",
+   "categorie": "Film"
+  },
+  {
+   "id": "ex18",
+   "emojis": "🍫 🏭 🎫",
+   "titre": "Charlie et la Chocolaterie",
+   "categorie": "Film"
+  },
+  {
+   "id": "ex19",
+   "emojis": "🐱 🗣️",
+   "titre": "Avoir un chat dans la gorge",
+   "categorie": "Expression"
+  },
+  {
+   "id": "ex20",
+   "emojis": "🐰 📍",
+   "titre": "Poser un lapin",
+   "categorie": "Expression"
+  },
+  {
+   "id": "ex21",
+   "emojis": "👀 💰",
+   "titre": "Coûter les yeux de la tête",
+   "categorie": "Expression"
+  },
+  {
+   "id": "ex22",
+   "emojis": "⬇️ 🍎",
+   "titre": "Tomber dans les pommes",
+   "categorie": "Expression"
+  },
+  {
+   "id": "ex23",
+   "emojis": "🙂 ☁️",
+   "titre": "Avoir la tête dans les nuages",
+   "categorie": "Expression"
+  },
+  {
+   "id": "ex24",
+   "emojis": "🦶 🍽️",
+   "titre": "Mettre les pieds dans le plat",
+   "categorie": "Expression"
+  },
+  {
+   "id": "ex25",
+   "emojis": "👅 🐱",
+   "titre": "Donner sa langue au chat",
+   "categorie": "Expression"
+  },
+  {
+   "id": "ex26",
+   "emojis": "🐔 💧",
+   "titre": "Être une poule mouillée",
+   "categorie": "Expression"
+  },
+  {
+   "id": "ex27",
+   "emojis": "🌧️ 🪢",
+   "titre": "Il pleut des cordes",
+   "categorie": "Expression"
+  },
+  {
+   "id": "ex28",
+   "emojis": "❤️ ✋",
+   "titre": "Avoir le cœur sur la main",
+   "categorie": "Expression"
+  },
+  {
+   "id": "ex29",
+   "emojis": "🗣️ 🥗",
+   "titre": "Raconter des salades",
+   "categorie": "Expression"
+  },
+  {
+   "id": "ex30",
+   "emojis": "✋ 💚 🌱",
+   "titre": "Avoir la main verte",
+   "categorie": "Expression"
+  },
+  {
+   "id": "ex31",
+   "emojis": "🥚 🧺",
+   "titre": "Mettre tous ses œufs dans le même panier",
+   "categorie": "Expression"
+  },
+  {
+   "id": "ex32",
+   "emojis": "🐟 📅 1️⃣",
+   "titre": "Poisson d'avril",
+   "categorie": "Expression"
+  },
+  {
+   "id": "ex33",
+   "emojis": "🐮 🇪🇸",
+   "titre": "Parler français comme une vache espagnole",
+   "categorie": "Expression"
+  }
  ]
 }

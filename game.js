@@ -24,12 +24,34 @@
                 consigne: 'Écris le premier mot qui te vient. Tu marques pour chaque joueur qui a écrit le même.' },
     reflexe:  { nom: 'Réflexe', solo: false, temps: 12, deck: null,
                 consigne: 'Touche l\'écran dès qu\'il passe au vert. Pas avant !' },
+    express:  { nom: 'Emoji express', solo: false, temps: 20, deck: 'emoji_express',
+                consigne: 'Quel film ou quelle expression se cache derrière ces emojis ?' },
+    // Mini-jeux : chaque téléphone joue la même grille et renvoie son temps ou son score.
+    intrus:   { nom: 'Trouve l\'intrus', solo: false, temps: 20, mini: 'chrono',
+                consigne: 'Un emoji n\'est pas comme les autres. Touche-le vite ! Erreur : +2 s.' },
+    couleur:  { nom: 'Couleur piège', solo: false, temps: 30, mini: 'chrono',
+                consigne: 'Touche la couleur de l\'ENCRE, pas celle du mot. 6 mots. Erreur : +1 s.' },
+    memoire:  { nom: 'Mémoire de couleurs', solo: false, temps: 60, mini: 'score',
+                consigne: 'Regarde l\'ordre des couleurs, puis refais-le. La suite s\'allonge à chaque tour.' },
+    paires:   { nom: 'Paires d\'emojis', solo: false, temps: 60, mini: 'chrono',
+                consigne: 'Retourne les cartes et retrouve les 6 paires le plus vite possible.' },
+    compte:   { nom: 'Compte vite', solo: false, temps: 20, mini: 'chrono',
+                consigne: 'Des emojis s\'affichent 3 secondes. Compte bien celui qu\'on te demandera.' },
+    touche:   { nom: 'Touche les bons', solo: false, temps: 26, mini: 'score',
+                consigne: 'Touche les cases vertes (+1), évite les rouges (-1). 20 secondes.' },
+  };
+  const MINI_POOL = {
+    intrus: [['😀','😄'],['🍎','🍅'],['🙂','🙃'],['🐻','🐨'],['🍊','🍑'],['🌲','🌳'],['🔴','🟠'],['💙','💜'],['🕐','🕑'],['🚗','🚙'],['🐸','🐢'],['⭐','🌟']],
+    paires: ['🐶','🐱','🦊','🐸','🐵','🐼','🦁','🐷','🐙','🦄','🐝','🐢','🍕','🍓','⚽','🎸','🚀','🌈'],
+    compte: [['🐱','🐶','🐭'],['🍎','🍌','🍇'],['⚽','🏀','🎾'],['🌸','🌻','🌵'],['🚗','🚲','🚌'],['⭐','🌙','☀️']],
   };
   const SOLO = ['mime', 'fais', 'fredonne', 'raconte'];
-  const GROUPE = ['quiz', 'vf', 'emoji', 'quidenous', 'onde', 'reflexe'];
+  const GROUPE = ['quiz', 'vf', 'emoji', 'express', 'quidenous', 'onde', 'reflexe', 'intrus', 'couleur', 'memoire', 'paires', 'compte', 'touche'];
   const DUREES = { courte: 12, normale: 24, longue: 36 };
-  // Partie seul : 15 missions mélangées (5 quiz, 4 vrai ou faux, 4 emoji chanson, 2 réflexe).
-  const SEUL = ['quiz','quiz','quiz','quiz','quiz','vf','vf','vf','vf','emoji','emoji','emoji','emoji','reflexe','reflexe'];
+  // Partie seul : 15 missions mélangées (3 quiz, 2 vrai ou faux, 1 emoji chanson, 2 emoji express, 1 réflexe, 6 mini-jeux).
+  const SEUL = ['quiz','quiz','quiz','vf','vf','emoji','express','express','reflexe','intrus','couleur','memoire','paires','compte','touche'];
+  // Points seul pour les mini-jeux : [seuil pour 3 points, seuil pour 2 points] (ms ou score).
+  const SEUILS = { intrus: [3000, 6000], couleur: [7000, 11000], paires: [25000, 40000], compte: [3000, 6000], memoire: [7, 5], touche: [12, 7] };
   const SEUL_TOTAL = SEUL.length;
 
   function shuffle(a, rng) {
@@ -146,6 +168,12 @@
       if (def.deck) m.card = this.draw(def.deck);
       if (type === 'quiz') m.options = shuffle([m.card.reponse, ...m.card.leurres], this.rng);
       if (type === 'vf') m.options = ['Vrai', 'Faux'];
+      if (type === 'express') {
+        const autres = shuffle((this.cards.emoji_express || []).filter((c) => c.id !== m.card.id && c.categorie === m.card.categorie), this.rng)
+          .slice(0, 3).map((c) => c.titre);
+        m.options = shuffle([m.card.titre, ...autres], this.rng);
+      }
+      if (def.mini) { m.mini = def.mini; m.data = this.genMini(type); }
       if (type === 'emoji') {
         const autres = shuffle((this.cards.emoji_chanson || []).filter((c) => c.id !== m.card.id), this.rng)
           .slice(0, 3).map((c) => c.titre);
@@ -156,6 +184,40 @@
       this.phase = 'intro';
       this.broadcast();
       this.timer = this.later(() => this.play(), 4000);
+    }
+
+    genMini(type) {
+      const R = (n) => Math.floor(this.rng() * n);
+      if (type === 'intrus') {
+        const p = MINI_POOL.intrus[R(MINI_POOL.intrus.length)];
+        const swap = this.rng() < 0.5;
+        const base = swap ? p[1] : p[0], odd = swap ? p[0] : p[1];
+        const pos = R(16);
+        return { grid: Array.from({ length: 16 }, (_, i) => (i === pos ? odd : base)), pos };
+      }
+      if (type === 'couleur') {
+        const noms = ['ROUGE', 'BLEU', 'VERT', 'VIOLET'];
+        return { tours: Array.from({ length: 6 }, () => { const w = R(4); let k = R(3); if (k >= w) k++; return { mot: noms[w], encre: k }; }) };
+      }
+      if (type === 'memoire') return { suite: Array.from({ length: 16 }, () => R(4)) };
+      if (type === 'paires') {
+        const e = shuffle(MINI_POOL.paires, this.rng).slice(0, 6);
+        return { cartes: shuffle([...e, ...e], this.rng) };
+      }
+      if (type === 'compte') {
+        const set = MINI_POOL.compte[R(MINI_POOL.compte.length)];
+        const cible = R(3), n = 4 + R(5), total = 14 + R(5);
+        const items = Array.from({ length: total }, (_, i) => (i < n ? set[cible] : set[(cible + 1 + R(2)) % 3]));
+        let opts = [n - 2, n - 1, n, n + 1, n + 2].filter((x) => x > 0);
+        opts = shuffle([n, ...shuffle(opts.filter((x) => x !== n), this.rng).slice(0, 3)], this.rng);
+        return { items: shuffle(items, this.rng), cible: set[cible], options: opts, n };
+      }
+      if (type === 'touche') {
+        const ev = []; let t = 600;
+        while (t < 20000) { ev.push({ at: t, cell: R(9), rouge: this.rng() < 0.28 }); t += 450 + R(400); }
+        return { ev };
+      }
+      return null;
     }
 
     play() {
@@ -202,6 +264,10 @@
       if (a.type !== 'reponse' || m.answers[p.id] !== undefined) return;
       let v = a.value;
       if (m.type === 'onde') v = String(v || '').slice(0, 30);
+      if (m.mini) {
+        v = { ok: !!(a.value && a.value.ok), ms: Math.max(0, Math.min(120000, Number(a.value && a.value.ms) || 0)),
+              score: Math.max(0, Math.min(99, Math.round(Number(a.value && a.value.score) || 0))) };
+      }
       if (m.type === 'reflexe') {
         if (!m.go || a.faux) v = { faux: true };
         else v = { ms: Math.max(0, Math.min(5000, Number(a.ms) || 5000)) };
@@ -235,7 +301,27 @@
           r.titre = 'Personne n\'a trouvé';
         }
         r.reponse = this.cardLabel(m);
-      } else if (m.type === 'quiz' || m.type === 'vf' || m.type === 'emoji') {
+      } else if (m.mini) {
+        const s = (ms) => (ms / 1000).toFixed(1).replace('.', ',') + ' s';
+        let ok = Object.entries(m.answers).filter(([, a]) => (m.mini === 'chrono' ? a.v.ok : a.v.score > 0));
+        ok.sort((x, y) => (m.mini === 'chrono' ? x[1].v.ms - y[1].v.ms : y[1].v.score - x[1].v.score));
+        const mesure = (a) => (m.mini === 'chrono' ? s(a.v.ms) : a.v.score + ' pt' + (a.v.score > 1 ? 's' : ''));
+        if (this.seul) {
+          const [a3, a2] = SEUILS[m.type];
+          ok.forEach(([id, a]) => {
+            const x = m.mini === 'chrono' ? a.v.ms : a.v.score;
+            const better = m.mini === 'chrono' ? (lim) => x < lim : (lim) => x >= lim;
+            add(id, better(a3) ? 3 : better(a2) ? 2 : 1);
+          });
+          r.titre = ok.length ? (m.mini === 'chrono' ? 'Ton temps : ' : 'Ton score : ') + mesure(ok[0][1]) : 'Raté !';
+        } else {
+          ok.slice(0, 3).forEach(([id], i) => add(id, 3 - i));
+          r.titre = ok.length ? nom(ok[0][0]) + ' gagne !' : 'Personne n\'a réussi';
+          r.lignes = ok.map(([id, a]) => nom(id) + ' : ' + mesure(a));
+        }
+        if (m.type === 'compte') r.lignes.unshift('Il y avait ' + m.data.n + ' ' + m.data.cible + '.');
+        if (m.type === 'intrus') r.lignes.unshift('L\'intrus était ' + m.data.grid[m.data.pos] + '.');
+      } else if (m.type === 'quiz' || m.type === 'vf' || m.type === 'emoji' || m.type === 'express') {
         const bonne = m.type === 'quiz' ? m.card.reponse : m.type === 'vf' ? (m.card.reponse ? 'Vrai' : 'Faux') : m.card.titre;
         const justes = Object.entries(m.answers).filter(([, a]) => a.v === bonne).sort((x, y) => x[1].t - y[1].t);
         justes.forEach(([id]) => add(id, 1));
@@ -311,13 +397,14 @@
         result: this.result,
       };
       if (m) {
-        const mv = { type: m.type, nom: m.nom, consigne: m.consigne, solo: m.solo, temps: m.temps,
+        const mv = { type: m.type, nom: m.nom, consigne: m.consigne, solo: m.solo, temps: m.temps, mini: m.mini, data: m.data,
                      active: m.active, endsAt: m.endsAt, go: !!m.go, options: m.options,
                      myAnswer: m.answers[p.id] ? m.answers[p.id].v : undefined };
         // La carte secrète n'est envoyée qu'au joueur actif.
         if (!m.solo) mv.card = m.type === 'quiz' ? { question: m.card.question }
           : m.type === 'vf' ? { affirmation: m.card.affirmation }
-          : m.type === 'emoji' ? { emojis: m.card.emojis }
+          : m.type === 'emoji' || m.type === 'express' ? { emojis: m.card.emojis, categorie: m.card.categorie }
+          : m.mini ? null
           : m.card;
         else if (p.id === m.active && this.phase === 'play') mv.card = m.card;
         v.mission = mv;
