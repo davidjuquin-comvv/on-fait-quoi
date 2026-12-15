@@ -79,13 +79,12 @@ button:disabled{opacity:.45}
 </head>
 <body>
 <main id="app"><div class="logo"><h1>On fait quoi !</h1><p class="muted">Chargement…</p></div></main>
-<script src="peerjs.min.js?v=1"></script>
-<script src="game.js?v=5"></script>
+<script src="mqtt.min.js?v=1"></script>
+<script src="game.js?v=6"></script>
 <script src="minis.js?v=2"></script>
 <script>
 {
 const $app = document.getElementById('app');
-const PREFIX = 'onfaitquoi-v1-';
 const LETTRES = 'ABCDEFGHJKMNPQRSTUVWXYZ';
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store = {
@@ -96,7 +95,7 @@ const store = {
 let S = null;          // dernier état reçu
 let offset = 0;        // horloge de l'hôte moins la nôtre
 let goSeenAt = 0;      // moment où l'écran Réflexe est passé au vert
-let peer = null, conn = null, engine = null, isHost = false, code = '';
+let engine = null, isHost = false, code = '';
 let erreur = '';
 let wake = null;
 
@@ -149,8 +148,8 @@ function attente(msg) {
 }
 
 function reset() {
-  try { peer && peer.destroy(); } catch(e){}
-  peer = conn = engine = null; isHost = false; S = null;
+  fermer(); stopMini();
+  engine = null; isHost = false; S = null;
   accueil();
 }
 
@@ -320,7 +319,7 @@ function end() {
 // ---------- interactions ----------
 function act(a) {
   if (isHost) engine.action('local', a);
-  else if (conn && conn.open) conn.send({ type: 'action', action: a });
+  else if (cli) ecrire(TOPIC(code, 'hote'), { type: 'action', from: monId(), action: a });
 }
 
 function bind() {
@@ -367,18 +366,42 @@ async function garderEveille() {
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && S && S.phase !== 'lobby') garderEveille(); });
 
 // ---------- réseau ----------
+// Les téléphones passent par un relais MQTT public (connexion sécurisée wss) : ça marche
+// en wifi comme en 4G/5G, sans connexion directe entre téléphones.
+const BROKER = 'wss://broker.emqx.io:8084/mqtt';
+const TOPIC = (c, qui) => 'onfaitquoi/v2/' + c + '/' + qui;
+const ID = Math.random().toString(36).slice(2, 10); // identifiant de ce téléphone pour cette visite
+const monId = () => ID;
+let cli = null;          // client MQTT
+let attenteHote = null;  // minuteur « salle introuvable »
+
 let cartes = null;
 async function chargerCartes() {
   if (!cartes) cartes = await (await fetch('cartes.json')).json();
   return cartes;
 }
 
+function fermer() {
+  clearTimeout(attenteHote);
+  if (cli) { try { cli.end(true); } catch (e) {} }
+  cli = null;
+}
+
+function connecter(will) {
+  return mqtt.connect(BROKER, {
+    clientId: 'ofq-' + monId() + '-' + Math.random().toString(36).slice(2, 6),
+    clean: true, keepalive: 10, reconnectPeriod: 2000, connectTimeout: 10000, will,
+  });
+}
+const lire = (buf) => { try { return JSON.parse(new TextDecoder().decode(buf)); } catch (e) { return null; } };
+const ecrire = (topic, obj) => { if (cli) cli.publish(topic, JSON.stringify(obj), { qos: 1 }); };
+
 async function jouerSeul(n) {
   erreur = '';
   let cards;
   try { cards = await chargerCartes(); } catch (e) { erreur = 'Impossible de charger les cartes.'; return accueil(); }
-  try { peer && peer.destroy(); } catch(e){}
-  peer = conn = null; isHost = true; code = '';
+  fermer();
+  isHost = true; code = '';
   engine = new OFQ.Engine({ cards, seul: true, send: (pid, msg) => { if (pid === 'local') recevoir(msg.state); } });
   engine.join('local', n);
   engine.start();
@@ -387,69 +410,74 @@ async function jouerSeul(n) {
 
 function nouveauCode() { let c = ''; for (let i = 0; i < 4; i++) c += LETTRES[Math.floor(Math.random() * LETTRES.length)]; return c; }
 
-async function creer(n, essai = 0) {
+async function creer(n) {
   erreur = ''; attente('Création de la salle…');
   let cards;
   try { cards = await chargerCartes(); } catch (e) { erreur = 'Impossible de charger les cartes.'; return accueil(); }
+  fermer();
   code = nouveauCode();
-  try { peer && peer.destroy(); } catch(e){}
-  peer = new Peer(PREFIX + code);
-  peer.on('open', () => {
+  const c = code;
+  cli = connecter({ topic: TOPIC(c, 'tous'), payload: JSON.stringify({ type: 'hostgone' }), qos: 1 });
+  let pret = false;
+  const echec = setTimeout(() => { if (!pret) { fermer(); erreur = 'Connexion impossible. Vérifie ta connexion Internet.'; accueil(); } }, 12000);
+  cli.on('connect', () => {
+    cli.subscribe(TOPIC(c, 'hote'), { qos: 1 });
+    ecrire(TOPIC(c, 'tous'), { type: 'hostback' });
+    if (pret) return; // reconnexion : la partie continue
+    pret = true; clearTimeout(echec);
     isHost = true;
-    const conns = {};
     engine = new OFQ.Engine({ cards, send: (pid, msg) => {
       if (pid === 'local') recevoir(msg.state);
-      else if (conns[pid] && conns[pid].open) conns[pid].send(msg);
+      else ecrire(TOPIC(c, pid), msg);
     }});
-    peer.on('connection', (c) => {
-      c.on('data', (d) => {
-        if (!d || typeof d !== 'object') return;
-        if (d.type === 'join') {
-          conns[c.peer] = c;
-          const r = engine.join(c.peer, d.name);
-          if (r.error) { c.send({ type: 'error', message: r.error }); setTimeout(() => c.close(), 500); }
-        } else if (d.type === 'action') engine.action(c.peer, d.action);
-      });
-      c.on('close', () => { delete conns[c.peer]; engine.leave(c.peer); });
-    });
     engine.join('local', n);
-    store.set('code', code);
+    store.set('code', c);
   });
-  peer.on('error', (e) => {
-    if (e.type === 'unavailable-id' && essai < 3) return creer(n, essai + 1);
-    if (!isHost) { erreur = 'Connexion impossible. Vérifie ta connexion Internet.'; accueil(); }
+  cli.on('message', (topic, buf) => {
+    const d = lire(buf);
+    if (!engine || !d || typeof d.from !== 'string' || d.from.length > 20) return;
+    if (d.type === 'join') {
+      const r = engine.join(d.from, d.name);
+      if (r.error) ecrire(TOPIC(c, d.from), { type: 'error', message: r.error });
+    } else if (d.type === 'action') engine.action(d.from, d.action);
+    else if (d.type === 'bye') engine.leave(d.from);
   });
-  peer.on('disconnected', () => { try { peer.reconnect(); } catch(e){} });
 }
 
 function rejoindre(n, c) {
   erreur = ''; code = c; store.set('code', c);
   attente('Connexion à la salle ' + c + '…');
-  try { peer && peer.destroy(); } catch(e){}
-  peer = new Peer();
-  peer.on('open', () => {
-    conn = peer.connect(PREFIX + c, { reliable: true });
-    conn.on('open', () => conn.send({ type: 'join', name: n }));
-    conn.on('data', (d) => {
-      if (d && d.type === 'state') recevoir(d.state);
-      if (d && d.type === 'error') { erreur = d.message; S = null; accueil(); }
+  fermer(); S = null;
+  const id = monId();
+  cli = connecter({ topic: TOPIC(c, 'hote'), payload: JSON.stringify({ type: 'bye', from: id }), qos: 1 });
+  const echec = setTimeout(() => { if (!S) { fermer(); erreur = 'Connexion impossible. Vérifie ta connexion Internet.'; accueil(); } }, 12000);
+  cli.on('connect', () => {
+    clearTimeout(echec);
+    cli.subscribe([TOPIC(c, id), TOPIC(c, 'tous')], { qos: 1 }, () => {
+      ecrire(TOPIC(c, 'hote'), { type: 'join', from: id, name: n });
+      clearTimeout(attenteHote);
+      if (!S) attenteHote = setTimeout(() => { if (!S) { fermer(); erreur = 'Salle ' + c + ' introuvable. Vérifie le code, et que le téléphone qui l\'a créée est toujours ouvert.'; accueil(); } }, 7000);
     });
-    conn.on('close', () => { if (S) perdu(n, c); });
   });
-  peer.on('error', (e) => {
-    erreur = e.type === 'peer-unavailable' ? 'Salle ' + c + ' introuvable. Vérifie le code.' : 'Connexion impossible. Vérifie ta connexion Internet.';
-    S = null; accueil();
+  cli.on('message', (topic, buf) => {
+    const d = lire(buf);
+    if (!d) return;
+    if (d.type === 'state') { clearTimeout(attenteHote); recevoir(d.state); }
+    else if (d.type === 'error') { fermer(); erreur = d.message; S = null; accueil(); }
+    else if (d.type === 'hostgone' && S) bandeau('L\'organisateur a perdu la connexion. On attend son retour…');
+    else if (d.type === 'hostback' && S) { bandeau(''); ecrire(TOPIC(c, 'hote'), { type: 'join', from: id, name: n }); }
   });
+  cli.on('offline', () => { if (S) bandeau('Connexion perdue, on réessaie…'); });
 }
 
-function perdu(n, c) {
-  $app.innerHTML = `<div class="logo">${LOGO}<h2>Connexion perdue</h2><p class="muted">Tu peux revenir dans la partie, tes points sont gardés.</p></div>
-    <button class="go" id="revenir">Revenir dans la salle ${esc(c)}</button><button id="quitter">Quitter</button>`;
-  document.getElementById('revenir').onclick = () => rejoindre(n, c);
-  document.getElementById('quitter').onclick = reset;
+function bandeau(txt) {
+  let b = document.getElementById('bandeau');
+  if (!txt) { if (b) b.remove(); return; }
+  if (!b) { b = document.createElement('div'); b.id = 'bandeau'; b.className = 'err'; b.setAttribute('role', 'status'); $app.prepend(b); }
+  b.textContent = txt;
 }
 
-if (typeof Peer === 'undefined' || typeof OFQ === 'undefined' || !window.MINIS) {
+if (typeof mqtt === 'undefined' || typeof OFQ === 'undefined' || !window.MINIS) {
   $app.innerHTML = '<div class="logo"><h1>On fait quoi !</h1><div class="err">Le jeu n\'a pas pu se charger. Recharge la page.</div></div>';
 } else accueil();
 }
