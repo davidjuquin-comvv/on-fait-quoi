@@ -78,14 +78,24 @@ button:disabled{opacity:.45}
 @keyframes tourne{to{transform:rotate(360deg)}}
 .pochette{width:min(60vw,220px);aspect-ratio:1;border-radius:18px;margin:4px auto 0;display:block;box-shadow:0 4px 0 #0000003a}
 .credit{font-size:13px;opacity:.6;text-align:center}
+.cs-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:"Baloo 2";font-weight:800;font-size:22px}
+.cs-scene{display:grid;grid-template-columns:repeat(8,1fr);gap:0;border-radius:22px;padding:6px;border:3px solid var(--ink);touch-action:manipulation}
+.cs-cell{all:unset;aspect-ratio:1;display:grid;place-items:center;font-size:27px;line-height:1;cursor:pointer;border-radius:50%;user-select:none;-webkit-user-select:none}
+.cs-cell span{display:block;transform:rotate(var(--r)) scale(var(--s))}
+.cs-cell.trouve{box-shadow:inset 0 0 0 4px #ff4b3e;background:#ffffffb0}
+.cs-cell.rate{animation:rate .3s}
+@keyframes rate{0%,100%{transform:none}33%{transform:translateX(-4px)}66%{transform:translateX(4px)}}
+.bac-lettre{font-family:"Baloo 2";font-weight:800;font-size:84px;line-height:1;text-align:center}
+.bac-stop{background:var(--acc);color:#fff;border-radius:14px;padding:10px 14px;font-weight:800;text-align:center}
+@media (prefers-reduced-motion:reduce){.cs-cell.rate{animation:none}}
 @media (prefers-reduced-motion:reduce){button{transition:none}.disque{animation:none}}
 </style>
 </head>
 <body>
 <main id="app"><div class="logo"><h1>On fait quoi !</h1><p class="muted">Chargement…</p></div></main>
 <script src="mqtt.min.js?v=1"></script>
-<script src="game.js?v=7"></script>
-<script src="minis.js?v=2"></script>
+<script src="game.js?v=8"></script>
+<script src="minis.js?v=3"></script>
 <script>
 {
 const $app = document.getElementById('app');
@@ -152,7 +162,7 @@ function attente(msg) {
 }
 
 function reset() {
-  fermer(); stopMini(); couperSon();
+  fermer(); stopMini(); clearTimeout(bacH); couperSon();
   engine = null; isHost = false; S = null;
   accueil();
 }
@@ -173,6 +183,15 @@ function render() {
     return;
   }
   if (!(enJeu && mg && mg.round === S.round)) stopMini();
+  // Petit bac : on ne redessine pas le formulaire pendant que le joueur écrit (le clavier resterait fermé).
+  const bacEnCours = S.phase === 'play' && m && m.type === 'bac' && m.myAnswer === undefined;
+  if (bacEnCours) planifierBac();
+  if (bacEnCours && document.getElementById('fbac') && Number(document.getElementById('fbac').dataset.round) === S.round) {
+    const ec = document.getElementById('encours'); if (ec) ec.innerHTML = enCours();
+    const st = document.getElementById('bacstop'); if (st) st.innerHTML = bacStop(m);
+    majBoutonBac();
+    return;
+  }
   // garder la saisie en cours (Même longueur d'onde)
   const inp = document.getElementById('mot');
   const saisie = inp ? inp.value : null, focus = inp && document.activeElement === inp;
@@ -226,7 +245,7 @@ function play() {
   if (m.mini) return entete() + (m.myAnswer !== undefined
     ? `<div class="card big" style="font-size:30px">Terminé ! ${m.mini === 'chrono' ? (m.myAnswer.ok ? (m.myAnswer.ms / 1000).toFixed(1).replace('.', ',') + ' s' : 'Raté') : m.myAnswer.score + ' pt'}</div>${enCours()}`
     : `<div class="mg" id="mg" data-round="${S.round}"></div><div id="encours">${enCours()}</div>`);
-  return entete() + ({ quiz: choix, vf: choix, emoji: choix, express: choix, blind: choix, quidenous: vote, onde, reflexe })[m.type](m);
+  return entete() + ({ quiz: choix, vf: choix, emoji: choix, express: choix, blind: choix, quidenous: vote, onde, reflexe, bac })[m.type](m);
 }
 
 function soloActif(m) {
@@ -289,6 +308,44 @@ function onde(m) {
     ${enCours()}`;
 }
 
+function bacStop(m) {
+  if (!m.stop) return '';
+  return `<div class="bac-stop">STOP ! ${m.stop === S.me ? 'Tu as' : esc(nom(m.stop)) + ' a'} tout rempli. Plus que quelques secondes !</div>`;
+}
+
+function bac(m) {
+  const d = m.data;
+  if (m.myAnswer !== undefined) {
+    return `<div class="card stack"><div class="bac-lettre">${esc(d.lettre)}</div>
+      ${d.cats.map((c, i) => `<p><strong>${esc(c)} :</strong> ${esc(m.myAnswer.mots[i] || '—')}</p>`).join('')}</div>
+      <div id="bacstop">${bacStop(m)}</div>${enCours()}`;
+  }
+  return `<div class="card"><p class="muted" style="text-align:center">Tous les mots commencent par</p><div class="bac-lettre">${esc(d.lettre)}</div></div>
+    <div id="bacstop">${bacStop(m)}</div>
+    <form id="fbac" class="stack" data-round="${S.round}" autocomplete="off">
+      ${d.cats.map((c, i) => `<div><label for="bac${i}">${esc(c)}</label><input id="bac${i}" data-bac="${i}" maxlength="30" autocapitalize="words" enterkeyhint="${i < d.cats.length - 1 ? 'next' : 'done'}"></div>`).join('')}
+      <button class="go" id="bacok">Envoyer</button>
+    </form>
+    <div id="encours">${enCours()}</div>`;
+}
+
+function motsBac() { return [...document.querySelectorAll('[data-bac]')].map((x) => x.value.trim()); }
+function majBoutonBac() {
+  const b = document.getElementById('bacok');
+  if (!b) return;
+  const plein = motsBac().every((x) => x);
+  b.textContent = plein && !S.mission.stop ? 'STOP ! J\'ai tout rempli' : 'Envoyer mes mots';
+}
+let bacH = null; // envoi automatique juste avant la fin du temps
+function planifierBac() {
+  clearTimeout(bacH);
+  const round = S.round;
+  bacH = setTimeout(() => {
+    if (S && S.round === round && S.phase === 'play' && S.mission.type === 'bac' && S.mission.myAnswer === undefined && document.getElementById('fbac'))
+      act({ type: 'reponse', value: { mots: motsBac() } });
+  }, Math.max(0, S.mission.endsAt - (Date.now() + offset) - 700));
+}
+
 function reflexe(m) {
   const deja = m.myAnswer !== undefined;
   if (deja) return `<div class="card big" style="font-size:30px">${m.myAnswer.faux ? 'Trop tôt !' : 'Bravo, attends les autres'}</div>${enCours()}`;
@@ -343,6 +400,22 @@ function bind() {
   $app.querySelectorAll('[data-rep]').forEach((b) => b.onclick = () => act({ type: 'reponse', value: b.dataset.rep }));
   const fo = document.getElementById('fonde');
   if (fo) fo.onsubmit = (e) => { e.preventDefault(); const v = document.getElementById('mot').value.trim(); if (v) act({ type: 'reponse', value: v }); };
+  const fb = document.getElementById('fbac');
+  if (fb) {
+    const champs = [...fb.querySelectorAll('[data-bac]')];
+    champs.forEach((x, i) => {
+      x.oninput = majBoutonBac;
+      x.onkeydown = (e) => { if (e.key === 'Enter' && i < champs.length - 1) { e.preventDefault(); champs[i + 1].focus(); } };
+    });
+    majBoutonBac();
+    fb.onsubmit = (e) => {
+      e.preventDefault();
+      const mots = motsBac();
+      if (!mots.some((x) => x)) { champs[0].focus(); return; }
+      clearTimeout(bacH);
+      act({ type: 'reponse', value: { mots, stop: mots.every((x) => x) } });
+    };
+  }
   const rf = document.getElementById('reflexe');
   if (rf) rf.onpointerdown = () => {
     if (S.mission.go) act({ type: 'reponse', ms: Math.round(performance.now() - goSeenAt) });
