@@ -105,7 +105,7 @@ button:disabled{opacity:.45}
 <body>
 <main id="app"><div class="logo"><img class="logo-img" src="img/logo.jpg?v=1" width="1024" height="1024" alt="Mauvais Perdant : l’important c’est de participer… mais enfin presque !"><h1 class="sr">Mauvais Perdant</h1><p class="muted">Chargement…</p></div></main>
 <script src="mqtt.min.js?v=1"></script>
-<script src="game.js?v=10"></script>
+<script src="game.js?v=11"></script>
 <script src="minis.js?v=3"></script>
 <script>
 {
@@ -192,6 +192,7 @@ function render() {
     const ec = document.getElementById('encours'); if (ec) ec.innerHTML = enCours();
     const st = document.getElementById('bacstop'); if (st) st.innerHTML = bacStop(m);
     majBoutonBac();
+    tick();
     return;
   }
   // garder la saisie en cours (Même longueur d'onde)

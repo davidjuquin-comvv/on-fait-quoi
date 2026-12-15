@@ -162,6 +162,7 @@
       this.round = 0;
       this.soloIndex = 0;
       this.ordreSeul = shuffle(this.musique ? SEUL : SEUL.map((x) => (x === 'blind' ? 'quiz' : x)), this.rng);
+      this.sac = []; this.sacPlein = false;
       this.nextMission();
     }
 
@@ -186,10 +187,25 @@
         active = players[this.soloIndex % players.length];
         this.soloIndex++;
       } else {
-        const pool = this.musique ? GROUPE : GROUPE.filter((x) => x !== 'blind');
-        type = pool[Math.floor(this.rng() * pool.length)];
+        type = this.tirerGroupe();
       }
       this.lancer(type, active);
+    }
+
+    // Missions tous ensemble : tirées dans un sac mélangé, pour qu'une mission ne revienne
+    // pas avant que les autres soient passées. Le petit bac sort à coup sûr une fois par partie.
+    tirerGroupe() {
+      if (!this.sac || !this.sac.length) {
+        const pool = this.musique ? GROUPE : GROUPE.filter((x) => x !== 'blind');
+        this.sac = shuffle(pool, this.rng);
+        if (!this.sacPlein) {
+          this.sacPlein = true;
+          const n = Math.max(1, Math.min(this.sac.length, Math.floor((this.total - this.round + 1) / 2)));
+          const i = this.sac.indexOf('bac');
+          if (i >= n) { const j = Math.floor(this.rng() * n); [this.sac[i], this.sac[j]] = [this.sac[j], this.sac[i]]; }
+        }
+      }
+      return this.sac.shift();
     }
 
     lancer(type, active) {
