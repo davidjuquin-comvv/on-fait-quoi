@@ -53,6 +53,11 @@ button:disabled{opacity:.45}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800}
 .timer{font-family:"Baloo 2";font-weight:800;font-size:30px;min-width:3ch;text-align:right}
 .timer.low{color:var(--acc)}
+.droite{display:flex;align-items:center;gap:8px}
+button.muet{width:44px;min-height:44px;padding:0;font-size:20px;border-radius:50%;box-shadow:none}
+.timer.low.vite{animation:pouls 1s infinite}
+@keyframes pouls{0%,100%{transform:none}15%{transform:scale(1.25)}}
+@media (prefers-reduced-motion:reduce){.timer.low.vite{animation:none}}
 .mission{background:linear-gradient(145deg,#5b2bd6,#8a3dff 45%,#d1258a);color:#fff;box-shadow:var(--neon);border:2px solid #ffffff2a;border-radius:26px;padding:26px 20px;text-align:center;display:grid;gap:10px}
 .mission .kind{font-weight:800;text-transform:none;font-size:16px;opacity:.85}
 .secret{background:linear-gradient(160deg,#ff4fa3,var(--acc));color:#fff;box-shadow:0 0 24px #ff2d8d66;border-radius:26px;padding:26px 18px;text-align:center;display:grid;gap:10px}
@@ -113,6 +118,7 @@ button:disabled{opacity:.45}
 <script src="mqtt.min.js?v=1"></script>
 <script src="game.js?v=12"></script>
 <script src="minis.js?v=3"></script>
+<script src="sons.js?v=1"></script>
 <script>
 {
 const $app = document.getElementById('app');
@@ -171,7 +177,7 @@ function attente(msg) {
 }
 
 function reset() {
-  fermer(); stopMini(); clearTimeout(bacH); couperSon();
+  fermer(); stopMini(); clearTimeout(bacH); couperSon(); window.SONS.stopSuspense();
   engine = null; isHost = false; S = null;
   accueil();
 }
@@ -229,7 +235,11 @@ function render() {
 }
 
 function entete() {
-  return `<div class="top"><span>Mission ${S.round} / ${S.total}</span><span class="timer" id="timer"></span></div>`;
+  return `<div class="top"><span>Mission ${S.round} / ${S.total}</span><span class="droite">${sonIci() ? boutonMuet() : ''}<span class="timer" id="timer"></span></span></div>`;
+}
+const boutonMuet = () => {
+  const m = window.SONS.estMuet();
+  return `<button class="muet" data-muet aria-pressed="${m}" aria-label="${m ? 'Remettre le son' : 'Couper les jingles et le chrono'}">${m ? '🔇' : '🔊'}</button>`;
 }
 
 function lobby() {
@@ -247,6 +257,7 @@ function lobby() {
       <p class="muted">${esc(AIDE_LIEU[S.lieu] || '')}</p>
       <p style="font-weight:800;margin-bottom:0">Durée</p>
       <div class="stack" role="group" aria-label="Durée">${dur.map((d) => `<button data-duree="${d}" class="${S.duree === d ? 'sel' : ''}">${lib[d]}</button>`).join('')}</div>
+      <button data-muet aria-pressed="${window.SONS.estMuet()}">${window.SONS.estMuet() ? '🔇 Jingles et chrono sonore : coupés' : '🔊 Jingles et chrono sonore : activés'}</button>
       <button class="go" data-act="start" ${S.players.length < 2 ? 'disabled' : ''}>Lancer la partie</button>
       ${S.players.length < 2 ? '<p class="muted">Il faut au moins 2 joueurs pour une partie à plusieurs. Personne d\'autre ? Joue seul :</p><button id="seulsalle">Jouer seul</button>' : ''}`
     : `<p class="muted" style="text-align:center">Partie ${esc(S.duree)} · ${esc(lieux[S.lieu] || '')}</p><p class="muted" style="text-align:center">${esc(AIDE_LIEU[S.lieu] || '')}</p><p class="muted" style="text-align:center">En attente du lancement par l'organisateur…</p>`}`;
@@ -494,6 +505,7 @@ function bind() {
   if (en) en.onclick = () => { debloquerSon(); jouerSeul(moi().name); };
   const q = document.getElementById('quitter');
   if (q) q.onclick = reset;
+  $app.querySelectorAll('[data-muet]').forEach((b) => b.onclick = () => { window.SONS.setMuet(!window.SONS.estMuet()); render(); });
 }
 
 function tick() {
@@ -503,6 +515,7 @@ function tick() {
   const s = Math.max(0, Math.ceil((S.mission.endsAt - (Date.now() + offset)) / 1000));
   t.textContent = s + ' s';
   t.classList.toggle('low', s <= 10);
+  t.classList.toggle('vite', s <= 5);
 }
 setInterval(tick, 250);
 
@@ -526,6 +539,28 @@ function recevoir(state) {
   S = state;
   render();
   gererSon();
+  ambiance(avant, state);
+}
+// ---------- ambiance (jingles et suspense, voir sons.js) ----------
+// Même règle que l'extrait : dans la même pièce, seul le téléphone de l'organisateur
+// fait du bruit ; à distance, chaque téléphone.
+function ambiance(avant, st) {
+  const sons = window.SONS;
+  const m = st.mission;
+  const nouvelle = (ph) => st.phase === ph && !(avant && avant.phase === ph && avant.round === st.round);
+  if (!sonIci()) return sons.stopSuspense();
+  if (nouvelle('intro') && m) sons.jingle(m.type);
+  // Pas de tic-tac sur le blind test (on écoute l'extrait) ni sur Réflexe (pas de chrono).
+  const chrono = m && m.endsAt && m.type !== 'blind' && m.type !== 'reflexe';
+  if (nouvelle('play') && chrono) sons.suspense(m.endsAt - offset);
+  if (avant && avant.phase === 'play' && st.phase !== 'play') {
+    const am = avant.mission;
+    if (am && am.endsAt && am.type !== 'blind' && am.type !== 'reflexe' && st.phase === 'result')
+      sons.finChrono(Date.now() + offset >= am.endsAt - 400);
+    else sons.stopSuspense();
+  }
+  if (nouvelle('end')) sons.jingle('fin');
+  if (st.phase === 'lobby') sons.stopSuspense();
 }
 // ---------- son (blind test) ----------
 // Seul le téléphone qui fait tourner la partie joue l'extrait. Les navigateurs mobiles
@@ -713,7 +748,7 @@ function bandeau(txt) {
   b.textContent = txt;
 }
 
-if (typeof mqtt === 'undefined' || typeof OFQ === 'undefined' || !window.MINIS) {
+if (typeof mqtt === 'undefined' || typeof OFQ === 'undefined' || !window.MINIS || !window.SONS) {
   $app.innerHTML = '<div class="logo"><h1>Mauvais Perdant</h1><div class="err">Le jeu n\'a pas pu se charger. Recharge la page.</div></div>';
 } else accueil();
 }
