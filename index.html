@@ -63,8 +63,8 @@ button:disabled{opacity:.45}
 </head>
 <body>
 <main id="app"><div class="logo"><h1>On fait quoi !</h1><p class="muted">Chargement…</p></div></main>
-<script src="peerjs.min.js"></script>
-<script src="game.js"></script>
+<script src="peerjs.min.js?v=1"></script>
+<script src="game.js?v=3"></script>
 <script>
 {
 const $app = document.getElementById('app');
@@ -101,16 +101,14 @@ function accueil() {
     ${erreur ? `<div class="err" role="alert">${esc(erreur)}</div>` : ''}
     <div class="card stack">
       <div><label for="nom">Ton prénom</label><input id="nom" maxlength="16" autocomplete="given-name" value="${esc(nom)}"></div>
-      <button class="go" id="creer">Créer une partie</button>
+      <button class="go" id="creer">Créer une partie à plusieurs</button>
+      <button id="seul">Jouer seul</button>
     </div>
     <div class="card stack">
       <div><label for="code">Code de la salle</label><input id="code" class="code" maxlength="4" inputmode="text" autocapitalize="characters" value="${esc(store.get('code'))}"></div>
       <button class="alt" id="rejoindre">Rejoindre</button>
     </div>
-    <div class="card stack">
-      <p><strong>Seul ?</strong> Entraîne-toi sur 15 missions de quiz, vrai ou faux, emoji chanson et réflexe.</p>
-      <button id="seul">Jouer seul</button>
-    </div>
+
     <p class="muted">Prototype : tous les joueurs doivent avoir Internet. Le téléphone qui crée la salle doit rester allumé pendant la partie.</p>`;
   const getNom = () => {
     const n = document.getElementById('nom').value.trim();
@@ -170,7 +168,7 @@ function lobby() {
     ${S.host ? `
       <div class="stack" role="group" aria-label="Durée">${dur.map((d) => `<button data-duree="${d}" class="${S.duree === d ? 'sel' : ''}">${lib[d]}</button>`).join('')}</div>
       <button class="go" data-act="start" ${S.players.length < 2 ? 'disabled' : ''}>Lancer la partie</button>
-      ${S.players.length < 2 ? '<p class="muted">Il faut au moins 2 joueurs (3 ou plus, c\'est mieux).</p>' : ''}`
+      ${S.players.length < 2 ? '<p class="muted">Il faut au moins 2 joueurs pour une partie à plusieurs. Personne d\'autre ? Joue seul :</p><button id="seulsalle">Jouer seul</button>' : ''}`
     : `<p class="muted" style="text-align:center">Partie ${esc(S.duree)}. En attente du lancement par l'organisateur…</p>`}`;
 }
 
@@ -297,6 +295,8 @@ function bind() {
     if (S.mission.go) act({ type: 'reponse', ms: Math.round(performance.now() - goSeenAt) });
     else act({ type: 'reponse', faux: true });
   };
+  const ss = document.getElementById('seulsalle');
+  if (ss) ss.onclick = () => jouerSeul(moi().name);
   const en = document.getElementById('encore');
   if (en) en.onclick = () => jouerSeul(moi().name);
   const q = document.getElementById('quitter');
