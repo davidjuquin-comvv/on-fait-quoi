@@ -18,3 +18,5 @@ Ambiance sonore (`sons.js`) : jingle d'annonce à chaque mission (un par famille
 Missions QCM sans audio ni vidéo :
 - **Répliques cultes** (`cartes.json` > `repliques`) : une réplique célèbre en texte, on trouve qui l'a dite ou de quel film elle vient.
 - **Films et personnalités en emojis** (`cartes.json` > `emoji_stars`) : des emojis et 3 indices qui arrivent toutes les 8 secondes ; 3 points avec un indice, 2 avec deux, 1 avec trois.
+
+Inviter à distance : dans la salle, le bouton « 📨 Envoyer le lien d'invitation » partage un lien `?salle=CODE` (menu Partager du téléphone, sinon copie). Ce lien ouvre le jeu avec le code déjà rempli et un bouton « Rejoindre la salle ». Le logo n'est pas cliquable (pas de visionneuse d'image au toucher ou à l'appui long). Si le jeu ne démarre pas en 12 s, un message le dit au lieu de rester sur le logo.
