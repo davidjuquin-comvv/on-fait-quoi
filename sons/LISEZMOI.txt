@@ -1,0 +1,9 @@
+Enregistrements d'instruments utilisés par sons.js (trompette, trombone, tuba, grosse caisse,
+caisse claire, cymbales).
+
+Source : VS Chamber Orchestra: Community Edition (VSCO-2-CE), Versilian Studios
+https://github.com/sgossner/VSCO-2-CE
+Licence : CC0 1.0 Universel (domaine public). Aucune attribution obligatoire, citée par courtoisie.
+
+Les fichiers ont été coupés, normalisés et convertis en MP3 mono. Les mélodies et rythmes
+joués avec ces sons sont originaux.
