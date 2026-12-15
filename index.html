@@ -113,6 +113,13 @@ button.muet{width:44px;min-height:44px;padding:0;font-size:20px;border-radius:50
 .cs-cell.rate{animation:rate .3s}
 @keyframes rate{0%,100%{transform:none}33%{transform:translateX(-4px)}66%{transform:translateX(4px)}}
 .bac-lettre{font-family:"Baloo 2";font-weight:800;font-size:84px;line-height:1;text-align:center;color:var(--or);text-shadow:0 0 22px #ffc72c80}
+.gouts{display:grid;gap:8px}
+.gout{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 12px;display:grid;gap:8px}
+.gout-nom{font-weight:800}
+.gout-choix{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.gout-choix button{min-height:46px;font-size:15px;padding:6px 4px;box-shadow:0 3px 0 #050826}
+.gout-choix button.oui{background:#2e9e48;border-color:#7be08f;color:#fff}
+.gout-choix button.non{background:var(--acc);border-color:#ff8cc4;color:#fff}
 .bac-stop{background:var(--acc);color:#fff;border-radius:14px;padding:10px 14px;font-weight:800;text-align:center}
 @media (prefers-reduced-motion:reduce){.cs-cell.rate{animation:none}}
 @media (prefers-reduced-motion:reduce){button{transition:none}.disque{animation:none}}
@@ -130,7 +137,7 @@ setTimeout(function () {
 }, 12000);
 </script>
 <script src="mqtt.min.js?v=1"></script>
-<script src="game.js?v=14"></script>
+<script src="game.js?v=15"></script>
 <script src="minis.js?v=3"></script>
 <script src="sons.js?v=3"></script>
 <script>
@@ -151,6 +158,48 @@ const codeLien = (() => { try { return (new URLSearchParams(location.search).get
 let erreur = '';
 let wake = null;
 
+// ---------- mes goûts (profil gardé sur ce téléphone) ----------
+// Pour chaque mission : 1 = j'adore, -1 = pas pour moi, rien = ça me va.
+const FAMILLES_GOUTS = [
+  ['🎭 À toi de jouer devant les autres', [['mime','🤐'],['fais','🗣️'],['fredonne','🎵'],['raconte','📖']]],
+  ['❓ Questions', [['quiz','🧠'],['vf','✅'],['blind','🎧'],['emoji','🎶'],['express','🎬'],['replique','💬'],['stars','⭐']]],
+  ['👥 Entre nous', [['quidenous','👉'],['onde','〰️'],['bac','📝']]],
+  ['⚡ Mini-jeux', [['reflexe','⚡'],['intrus','🔍'],['couleur','🎨'],['memoire','🧩'],['paires','🃏'],['compte','🔢'],['touche','🟩'],['cherche','🔎']]],
+];
+function mesGouts() { try { const g = JSON.parse(store.get('gouts') || '{}'); return g && typeof g === 'object' ? g : {}; } catch (e) { return {}; } }
+let goutsOuverts = false;
+function ecranGouts() {
+  const g = mesGouts();
+  const choix = (t) => [[1, '😍 J\'adore', 'oui'], [0, '🙂 Ça va', 'sel'], [-1, '🚫 Pas pour moi', 'non']]
+    .map(([v, lib, cl]) => `<button data-gout="${t}" data-val="${v}" class="${(g[t] || 0) === v ? cl : ''}" aria-pressed="${(g[t] || 0) === v}">${lib}</button>`).join('');
+  return `<h2>❤️ Mes jeux préférés</h2>
+    <p class="muted">Dis ce que tu aimes, pour que tout le monde passe un bon moment. Ce que tu mets en 🚫 ne tombera jamais sur toi quand c'est ton tour. Ce que tu adores sortira plus souvent. Pour les missions tous ensemble, on suit les goûts du groupe.</p>
+    ${FAMILLES_GOUTS.map(([titre, liste]) => `<p style="font-weight:800;margin-bottom:0">${titre}</p><div class="gouts">${liste.map(([t, e]) =>
+      `<div class="gout"><span class="gout-nom">${e} ${esc(OFQ.MISSIONS[t].nom)}</span><div class="gout-choix" role="group" aria-label="${esc(OFQ.MISSIONS[t].nom)}">${choix(t)}</div></div>`).join('')}</div>`).join('')}
+    <button class="go" data-gouts-ok>C'est noté !</button>`;
+}
+function bindGouts(apresChangement, retour) {
+  $app.querySelectorAll('[data-gout]').forEach((b) => b.onclick = () => {
+    const g = mesGouts(), v = Number(b.dataset.val);
+    if (v) g[b.dataset.gout] = v; else delete g[b.dataset.gout];
+    store.set('gouts', JSON.stringify(g));
+    const y = window.scrollY;
+    apresChangement(g);
+    window.scrollTo(0, y);
+  });
+  const ok = $app.querySelector('[data-gouts-ok]');
+  if (ok) ok.onclick = () => { retour(); window.scrollTo(0, 0); };
+}
+function resumeGouts(g) {
+  const v = Object.values(g || {});
+  const a = v.filter((x) => x === 1).length, n = v.filter((x) => x === -1).length;
+  return a || n ? `${a ? '😍 ' + a : ''}${a && n ? ' · ' : ''}${n ? '🚫 ' + n : ''}` : '';
+}
+function accueilGouts() {
+  $app.innerHTML = ecranGouts();
+  bindGouts(accueilGouts, accueil);
+}
+
 
 // ---------- écrans ----------
 function accueil() {
@@ -164,6 +213,7 @@ function accueil() {
       ${codeLien ? '<button class="go" id="rejoindre-lien">Rejoindre la salle</button>' : ''}
       <button class="go" id="creer">Créer une partie à plusieurs</button>
       <button id="seul">Jouer seul</button>
+      <button id="gouts">❤️ Mes jeux préférés${resumeGouts(mesGouts()) ? ' · ' + resumeGouts(mesGouts()) : ''}</button>
     </div>
     <div class="card stack">
       <div><label for="code">Code de la salle</label><input id="code" class="code" maxlength="4" inputmode="text" autocapitalize="characters" value="${esc(codeLien || store.get('code'))}"></div>
@@ -178,6 +228,7 @@ function accueil() {
   };
   document.getElementById('creer').onclick = () => { const n = getNom(); if (n) creer(n); };
   document.getElementById('seul').onclick = () => { debloquerSon(); const n = getNom(); if (n) jouerSeul(n); };
+  document.getElementById('gouts').onclick = () => { const x = document.getElementById('nom').value.trim(); if (x) store.set('nom', x); accueilGouts(); window.scrollTo(0, 0); };
   const bl = document.getElementById('rejoindre-lien');
   if (bl) bl.onclick = () => document.getElementById('rejoindre').click();
   document.getElementById('rejoindre').onclick = () => {
@@ -197,7 +248,7 @@ function attente(msg) {
 
 function reset() {
   fermer(); stopMini(); clearTimeout(bacH); couperSon(); window.SONS.stopSuspense();
-  engine = null; isHost = false; S = null;
+  engine = null; isHost = false; S = null; goutsOuverts = false;
   accueil();
 }
 
@@ -209,6 +260,7 @@ function stopMini() { if (mg) { try { mg.ctrl.stop(); } catch (e) {} clearTimeou
 
 function render() {
   if (!S) return;
+  if (S.phase !== 'lobby') goutsOuverts = false;
   const m = S.mission;
   const enJeu = S.phase === 'play' && m && m.mini && m.myAnswer === undefined;
   // Un mini-jeu en cours n'est pas redessiné quand les autres répondent.
@@ -262,6 +314,7 @@ const boutonMuet = () => {
 }
 
 function lobby() {
+  if (goutsOuverts) return ecranGouts();
   const dur = ['courte','normale','longue'];
   const lib = { courte:'Courte · 12 missions', normale:'Normale · 24 missions', longue:'Longue · 36 missions' };
   const lieux = { piece: '🛋️ Tous dans la même pièce', vocal: '📞 À distance, en appel téléphone', appel: '📹 À distance, en appel vidéo', ecrit: '💬 À distance, sans appel' };
@@ -275,7 +328,8 @@ function lobby() {
       <p style="margin:0">2. Lancez un appel ${S.lieu === 'vocal' ? 'vocal' : 'vidéo'} de groupe depuis ce groupe${S.lieu === 'vocal' ? ' et mettez le haut-parleur' : ''}.</p>
       <p style="margin:0">3. Revenez sur le jeu : l'appel continue en fond, vous vous entendez pendant que vous jouez.</p></div>` : ''}
     <h2>${S.players.length} joueur${S.players.length > 1 ? 's' : ''}</h2>
-    <ul class="players">${S.players.map((p) => `<li class="${p.online ? '' : 'off'}"><span>${esc(p.name)}${p.id === S.me ? ' (toi)' : ''}</span>${p.host ? '<span class="tag">organise</span>' : ''}</li>`).join('')}</ul>
+    <ul class="players">${S.players.map((p) => `<li class="${p.online ? '' : 'off'}"><span>${esc(p.name)}${p.id === S.me ? ' (toi)' : ''}</span><span>${p.aime || p.evite ? `<span class="tag">${p.aime ? '😍 ' + p.aime : ''}${p.aime && p.evite ? ' · ' : ''}${p.evite ? '🚫 ' + p.evite : ''}</span> ` : ''}${p.host ? '<span class="tag">organise</span>' : ''}</span></li>`).join('')}</ul>
+    <button data-gouts-ouvrir>❤️ Mes jeux préférés</button>
     ${S.host ? `
       <p style="font-weight:800;margin-bottom:0">Où êtes-vous ?</p>
       <div class="stack" role="group" aria-label="Où êtes-vous ?">${Object.keys(lieux).map((l) => `<button data-lieu="${l}" class="${S.lieu === l ? 'sel' : ''}">${lieux[l]}</button>`).join('')}</div>
@@ -487,6 +541,9 @@ function act(a) {
 }
 
 function bind() {
+  const go = $app.querySelector('[data-gouts-ouvrir]');
+  if (go) go.onclick = () => { goutsOuverts = true; render(); window.scrollTo(0, 0); };
+  if (goutsOuverts && S && S.phase === 'lobby') bindGouts((g) => { act({ type: 'gouts', value: g }); render(); }, () => { goutsOuverts = false; render(); });
   $app.querySelectorAll('[data-duree]').forEach((b) => b.onclick = () => act({ type: 'duree', value: b.dataset.duree }));
   $app.querySelectorAll('[data-lieu]').forEach((b) => b.onclick = () => act({ type: 'lieu', value: b.dataset.lieu }));
   [['find', 'ind', 'indice'], ['fdev', 'dev', 'devine']].forEach(([fid, iid, type]) => {
@@ -718,7 +775,7 @@ async function jouerSeul(n) {
   fermer();
   isHost = true; code = '';
   engine = new OFQ.Engine({ cards, seul: true, musique, send: (pid, msg) => { if (pid === 'local') message(msg); } });
-  engine.join('local', n);
+  engine.join('local', n, mesGouts());
   engine.start();
   garderEveille();
 }
@@ -745,14 +802,14 @@ async function creer(n) {
       if (pid === 'local') message(msg);
       else ecrire(TOPIC(c, pid), msg);
     }});
-    engine.join('local', n);
+    engine.join('local', n, mesGouts());
     store.set('code', c);
   });
   cli.on('message', (topic, buf) => {
     const d = lire(buf);
     if (!engine || !d || typeof d.from !== 'string' || d.from.length > 20) return;
     if (d.type === 'join') {
-      const r = engine.join(d.from, d.name);
+      const r = engine.join(d.from, d.name, d.gouts);
       if (r.error) ecrire(TOPIC(c, d.from), { type: 'error', message: r.error });
     } else if (d.type === 'action') engine.action(d.from, d.action);
     else if (d.type === 'bye') engine.leave(d.from);
@@ -769,7 +826,7 @@ function rejoindre(n, c) {
   cli.on('connect', () => {
     clearTimeout(echec);
     cli.subscribe([TOPIC(c, id), TOPIC(c, 'tous')], { qos: 1 }, () => {
-      ecrire(TOPIC(c, 'hote'), { type: 'join', from: id, name: n });
+      ecrire(TOPIC(c, 'hote'), { type: 'join', from: id, name: n, gouts: mesGouts() });
       clearTimeout(attenteHote);
       if (!S) attenteHote = setTimeout(() => { if (!S) { fermer(); erreur = 'Salle ' + c + ' introuvable. Vérifie le code, et que le téléphone qui l\'a créée est toujours ouvert.'; accueil(); } }, 7000);
     });
@@ -781,7 +838,7 @@ function rejoindre(n, c) {
     else if (d.type === 'refus') toast(d.message);
     else if (d.type === 'error') { fermer(); erreur = d.message; S = null; accueil(); }
     else if (d.type === 'hostgone' && S) bandeau('L\'organisateur a perdu la connexion. On attend son retour…');
-    else if (d.type === 'hostback' && S) { bandeau(''); ecrire(TOPIC(c, 'hote'), { type: 'join', from: id, name: n }); }
+    else if (d.type === 'hostback' && S) { bandeau(''); ecrire(TOPIC(c, 'hote'), { type: 'join', from: id, name: n, gouts: mesGouts() }); }
   });
   cli.on('offline', () => { if (S) bandeau('Connexion perdue, on réessaie…'); });
 }

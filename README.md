@@ -21,3 +21,8 @@ Missions QCM sans audio ni vidéo :
 - **Films et personnalités en emojis** (`cartes.json` > `emoji_stars`) : des emojis et 3 indices qui arrivent toutes les 8 secondes ; 3 points avec un indice, 2 avec deux, 1 avec trois.
 
 Inviter à distance : dans la salle, le bouton « 📨 Envoyer le lien d'invitation » partage un lien `?salle=CODE` (menu Partager du téléphone, sinon copie). Ce lien ouvre le jeu avec le code déjà rempli et un bouton « Rejoindre la salle ». Le logo n'est pas cliquable (pas de visionneuse d'image au toucher ou à l'appui long). Si le jeu ne démarre pas en 12 s, un message le dit au lieu de rester sur le logo.
+
+Mes jeux préférés : chaque joueur règle ses goûts sur son téléphone (bouton « ❤️ Mes jeux préférés » à l'accueil et dans la salle), gardés dans le téléphone (`localStorage` `ofq-gouts`). Pour chaque mission : 😍 J'adore, 🙂 Ça va, 🚫 Pas pour moi.
+- **Chacun son tour** : une mission 🚫 ne tombe jamais sur ce joueur ; une mission 😍 sort 3 fois plus souvent pour lui. Un joueur qui refuse toutes les missions solo passe son tour (une mission tous ensemble à la place).
+- **Tous ensemble** : une mission refusée par plus de la moitié des joueurs est retirée ; une mission adorée par au moins la moitié sort deux fois plus.
+- **Partie seul** : les missions 🚫 sont remplacées, de préférence par des missions 😍.

@@ -102,6 +102,17 @@
   const SEUILS = { intrus: [3000, 6000], couleur: [7000, 11000], paires: [25000, 40000], compte: [3000, 6000], memoire: [7, 5], touche: [12, 7], cherche: [15000, 30000] };
   const SEUL_TOTAL = SEUL.length;
 
+  // Goûts des joueurs : pour chaque mission, 1 = j'adore, -1 = pas pour moi (absent = ça me va).
+  // Chacun son tour : une mission « pas pour moi » ne tombe jamais sur ce joueur, une mission adorée sort plus souvent.
+  // Tous ensemble : une mission que plus de la moitié du groupe refuse est retirée,
+  // une mission adorée par au moins la moitié du groupe sort deux fois plus.
+  function nettoyerGouts(g) {
+    const out = {};
+    if (g && typeof g === 'object') Object.keys(g).forEach((k) => { if (MISSIONS[k] && (g[k] === 1 || g[k] === -1)) out[k] = g[k]; });
+    return out;
+  }
+  const gout = (p, type) => (p && p.gouts && p.gouts[type]) || 0;
+
   const MOTS_VIDES = new Set(['avec', 'dans', 'pour', 'sans', 'sous', 'vous', 'nous', 'elle', 'elles', 'mais', 'tout', 'tous', 'plus', 'moins', 'leur', 'leurs', 'cette', 'faire', 'quelque', 'chose', 'comme', 'the', 'your', 'with', 'from', 'that', 'this']);
 
   const VERBES_VIDES = new Set(['faire', 'aller', 'etre', 'avoir', 'une', 'les', 'des', 'qui', 'son', 'ses', 'sur', 'aux']);
@@ -165,18 +176,19 @@
     }
 
     // ---------- joueurs ----------
-    join(peerId, name) {
+    join(peerId, name, gouts) {
       name = String(name || '').trim().slice(0, 16) || 'Joueur';
       let p = this.players.find((x) => x.name.toLowerCase() === name.toLowerCase());
       if (p) {
         if (p.online && p.peer !== peerId) return { error: 'Ce prénom est déjà pris dans la salle.' };
         p.peer = peerId; p.online = true;
+        if (gouts) p.gouts = nettoyerGouts(gouts);
       } else {
         if (this.phase !== 'lobby' && this.phase !== 'end') {
           // On accepte les retardataires : ils jouent à partir de la mission suivante.
         }
         if (this.players.length >= 12) return { error: 'La salle est pleine (12 joueurs).' };
-        p = { id: 'p' + (++this.seq), peer: peerId, name, score: 0, online: true, host: this.players.length === 0 };
+        p = { id: 'p' + (++this.seq), peer: peerId, name, score: 0, online: true, host: this.players.length === 0, gouts: nettoyerGouts(gouts) };
         this.players.push(p);
       }
       this.broadcast();
@@ -206,7 +218,7 @@
       this.total = this.seul ? SEUL_TOTAL : DUREES[this.duree];
       this.round = 0;
       this.soloIndex = 0;
-      this.ordreSeul = shuffle(this.musique ? SEUL : SEUL.map((x) => (x === 'blind' ? 'quiz' : x)), this.rng);
+      this.ordreSeul = this.ordrePourSeul();
       this.sac = []; this.sacPlein = false;
       this.nextMission();
     }
@@ -227,23 +239,71 @@
       let type, active = null;
       if (this.seul) {
         type = this.ordreSeul[this.round - 1];
-      } else if (solo && players.length >= 2) {
-        const liste = this.lieu === 'ecrit' ? SOLO_ECRIT : this.lieu === 'piece' ? SOLO : SOLO_DISTANCE;
-        type = liste[Math.floor(this.rng() * liste.length)];
-        active = players[this.soloIndex % players.length];
-        this.soloIndex++;
+      } else if (solo && players.length >= 2 && (active = this.prochainActif(players))) {
+        type = this.tirerSolo(active);
       } else {
         type = this.tirerGroupe();
       }
       this.lancer(type, active);
     }
 
+    // Missions chacun son tour possibles selon le lieu (pas de mime à distance).
+    listeSolo() { return this.lieu === 'ecrit' ? SOLO_ECRIT : this.lieu === 'piece' ? SOLO : SOLO_DISTANCE; }
+
+    // Chacun son tour : prochain joueur dans l'ordre qui accepte au moins une mission solo.
+    prochainActif(players) {
+      const liste = this.listeSolo();
+      for (let k = 0; k < players.length; k++) {
+        const p = players[this.soloIndex % players.length];
+        this.soloIndex++;
+        if (liste.some((t) => gout(p, t) !== -1)) return p;
+      }
+      return null;
+    }
+
+    // Tirage pondéré : j'adore = 3 chances, ça me va = 1, pas pour moi = jamais.
+    tirerSolo(p) {
+      const liste = this.listeSolo().filter((t) => gout(p, t) !== -1);
+      const poids = liste.map((t) => (gout(p, t) === 1 ? 3 : 1));
+      let r = this.rng() * poids.reduce((a, b) => a + b, 0);
+      for (let i = 0; i < liste.length; i++) { r -= poids[i]; if (r < 0) return liste[i]; }
+      return liste[liste.length - 1];
+    }
+
+    // Sac des missions tous ensemble, ajusté aux goûts des joueurs présents.
+    poolGroupe() {
+      const base = this.musique ? GROUPE : GROUPE.filter((x) => x !== 'blind');
+      const ps = this.online();
+      const n = ps.length || 1;
+      const pool = [];
+      [...new Set(base)].forEach((t) => {
+        const non = ps.filter((p) => gout(p, t) === -1).length;
+        const oui = ps.filter((p) => gout(p, t) === 1).length;
+        if (non * 2 > n) return;
+        const copies = base.filter((x) => x === t).length;
+        for (let i = 0; i < (oui * 2 >= n && oui > 0 ? copies * 2 : copies); i++) pool.push(t);
+      });
+      return pool.length ? pool : base.slice();
+    }
+
+    // Partie seul : les missions « pas pour moi » sont remplacées, de préférence par des missions adorées.
+    ordrePourSeul() {
+      const p = this.players[0];
+      let base = this.musique ? SEUL : SEUL.map((x) => (x === 'blind' ? 'quiz' : x));
+      const ok = [...new Set(base)].filter((t) => gout(p, t) !== -1);
+      if (ok.length && ok.length < new Set(base).size) {
+        const aimes = ok.filter((t) => gout(p, t) === 1);
+        const choix = aimes.length ? [...aimes, ...aimes, ...ok] : ok;
+        base = base.map((t) => (gout(p, t) === -1 ? choix[Math.floor(this.rng() * choix.length)] : t));
+      }
+      return shuffle(base, this.rng);
+    }
+
     // Missions tous ensemble : tirées dans un sac mélangé, pour qu'une mission ne revienne
     // pas avant que les autres soient passées. Le petit bac sort à coup sûr une fois par partie.
     tirerGroupe() {
       if (!this.sac || !this.sac.length) {
-        const pool = this.musique ? GROUPE : GROUPE.filter((x) => x !== 'blind');
-        this.sac = shuffle(pool, this.rng);
+        this.sac = shuffle(this.poolGroupe(), this.rng);
         if (!this.sacPlein) {
           this.sacPlein = true;
           const n = Math.max(1, Math.min(this.sac.length, Math.floor((this.total - this.round + 1) / 2)));
@@ -400,6 +460,7 @@
         case 'duree': if (host) this.setDuree(a.value); return;
         case 'lieu': if (host) this.setLieu(a.value); return;
         case 'start': if (host && this.phase === 'lobby') this.start(); return;
+        case 'gouts': p.gouts = nettoyerGouts(a.value); this.broadcast(); return;
         case 'rejouer': if (host && this.phase === 'end') { this.phase = 'lobby'; this.mission = null; this.broadcast(); } return;
         case 'suivant': if (host && this.phase === 'result') this.nextMission(); return;
       }
@@ -665,6 +726,7 @@
         phase: this.phase, duree: this.duree, lieu: this.lieu, seul: this.seul, round: this.round, total: this.total, now: this.now(),
         me: p.id, host: p.host,
         players: this.players.map((x) => ({ id: x.id, name: x.name, score: x.score, online: x.online, host: x.host,
+          aime: Object.values(x.gouts || {}).filter((g) => g === 1).length, evite: Object.values(x.gouts || {}).filter((g) => g === -1).length,
           answered: !!(m && m.answers[x.id] !== undefined) })),
         result: this.result,
       };
