@@ -10,8 +10,9 @@ Blind test : le téléphone qui fait tourner la partie cherche un extrait de 30 
 
 Où sont les joueurs (réglé par l'organisateur dans la salle) :
 - **Même pièce** : comme avant, le blind test joue sur le téléphone de l'organisateur.
+- **À distance, en appel téléphone** : on s'appelle en haut-parleur, l'appel continue pendant qu'on joue. Pas de mime : il devient « Fais deviner à l'oral » (on décrit avec des mots). Le blind test joue sur chaque téléphone.
 - **À distance, en appel vidéo** : toutes les missions restent ; on lance un appel à côté (WhatsApp, FaceTime, Meet…) pour voir les mimes et entendre les fredonnes. Le blind test joue sur chaque téléphone.
-- **À distance, sans appel** : les missions chacun son tour se jouent par écrit (Mime en emojis, Fais deviner par écrit, Raconte la chanson par écrit). Les mots interdits sont bloqués et le jeu reconnaît tout seul la bonne réponse. Le blind test joue sur chaque téléphone.
+- **À distance, sans appel** : les missions chacun son tour se jouent par écrit (Décris par écrit, Fais deviner par écrit, Raconte la chanson par écrit). Les mots interdits sont bloqués et le jeu reconnaît tout seul la bonne réponse. Le blind test joue sur chaque téléphone.
 
 Ambiance sonore (`sons.js`) : jingle d'annonce à chaque mission (un par famille : question, vrai ou faux, petit bac, couleurs, mini-jeux, mime et compagnie, réflexe, blind test, podium), tic-tac de suspense pendant le chrono qui s'accélère sur la fin, buzzer « temps écoulé ». Tout est synthétisé en direct avec Web Audio : aucun fichier, mélodies originales, pas de droits. Même règle que le blind test : dans la même pièce seul le téléphone de l'organisateur sonne, à distance chaque téléphone. Pas de tic-tac pendant le blind test. Bouton 🔊/🔇 en haut de l'écran de jeu et dans la salle.
 
