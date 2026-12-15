@@ -72,20 +72,22 @@
     compte: [['🐱','🐶','🐭'],['🍎','🍌','🍇'],['⚽','🏀','🎾'],['🌸','🌻','🌵'],['🚗','🚲','🚌'],['⭐','🌙','☀️']],
   };
   const SOLO = ['mime', 'fais', 'fredonne', 'raconte'];
-  // Où sont les joueurs : même pièce, à distance en appel vidéo, ou à distance sans appel.
-  // Sans appel, les missions chacun son tour se jouent par écrit (indices et propositions tapés).
-  const LIEUX = ['piece', 'appel', 'ecrit'];
-  const SOLO_ECRIT = ['mime', 'fais', 'raconte'];
+  // Où sont les joueurs : même pièce, à distance en appel téléphonique, en appel vidéo, ou sans appel.
+  // Le mime ne sort que si tout le monde est dans la même pièce. Sans appel, les missions chacun
+  // son tour se jouent par écrit (indices et propositions tapés).
+  const LIEUX = ['piece', 'vocal', 'appel', 'ecrit'];
+  const SOLO_DISTANCE = ['fais', 'fredonne', 'raconte'];
+  const SOLO_ECRIT = ['fais', 'raconte'];
   const ECRIT = {
-    mime:    { nom: 'Mime en emojis', temps: 90,
-               consigne: 'Fais deviner avec des emojis seulement : pas de lettres ni de chiffres.' },
     fais:    { nom: 'Fais deviner par écrit', temps: 90,
                consigne: 'Écris des indices, un par un. Les mots interdits sont bloqués.' },
     raconte: { nom: 'Raconte la chanson par écrit', temps: 90,
                consigne: 'Écris des indices sur la chanson : histoire, époque, clip. Ni titre, ni artiste, ni paroles.' },
   };
+  const VOCAL = {
+    fredonne: { consigne: 'Fredonne l\'air au téléphone, sans chanter les paroles.' },
+  };
   const APPEL = {
-    mime: 'Mime devant la caméra, sans parler ni faire de bruit.',
     fredonne: 'Fredonne l\'air au micro, sans chanter les paroles.',
   };
   // Le blind test compte double : il sort environ deux fois par partie normale.
@@ -226,7 +228,7 @@
       if (this.seul) {
         type = this.ordreSeul[this.round - 1];
       } else if (solo && players.length >= 2) {
-        const liste = this.lieu === 'ecrit' ? SOLO_ECRIT : SOLO;
+        const liste = this.lieu === 'ecrit' ? SOLO_ECRIT : this.lieu === 'piece' ? SOLO : SOLO_DISTANCE;
         type = liste[Math.floor(this.rng() * liste.length)];
         active = players[this.soloIndex % players.length];
         this.soloIndex++;
@@ -260,7 +262,8 @@
       if (def.deck && !m.card && type !== 'quiz') return this.lancer('quiz', null); // cartes pas encore chargées (cache)
       if (def.solo && this.lieu === 'ecrit' && ECRIT[type]) {
         Object.assign(m, ECRIT[type], { ecrit: true, indices: [], essais: [] });
-      } else if (def.solo && this.lieu === 'appel' && APPEL[type]) m.consigne = APPEL[type];
+      } else if (def.solo && this.lieu === 'vocal' && VOCAL[type]) Object.assign(m, VOCAL[type]);
+      else if (def.solo && this.lieu === 'appel' && APPEL[type]) m.consigne = APPEL[type];
       if (type === 'quiz' || type === 'replique' || type === 'stars') m.options = shuffle([m.card.reponse, ...m.card.leurres], this.rng);
       if (type === 'stars') m.niveau = 1;
       if (type === 'vf') m.options = ['Vrai', 'Faux'];
@@ -458,19 +461,18 @@
         if (w.length >= 3) out.add(w);
         String(x || '').split(/[\s'’-]+/).forEach((y) => {
           const z = normaliser(y).replace(/[^a-z0-9]/g, '');
-          if (z.length >= 4 && !MOTS_VIDES.has(z)) out.add(z);
+          if ((z.length >= 4 || (m.type === 'mime' && z.length === 3)) && !MOTS_VIDES.has(z) && !(m.type === 'mime' && VERBES_VIDES.has(z))) out.add(z);
         });
       });
       return [...out];
     }
 
     indiceRefuse(m, texte) {
-      if (m.type === 'mime') return /[\p{L}\p{N}]/u.test(texte) ? 'Que des emojis, pas de lettres ni de chiffres !' : null;
       const bloques = this.motsBloques(m);
       const tout = normaliser(texte).replace(/[^a-z0-9]/g, '');
       const mots = String(texte).split(/[\s'’,.;:!?-]+/).map((y) => normaliser(y).replace(/[^a-z0-9]/g, '')).filter(Boolean);
       const touche = bloques.find((b) => (b.length >= 5 && tout.includes(b))
-        || mots.some((w) => w === b || (b.length >= 4 && w.startsWith(b)) || (b.length >= 5 && w.startsWith(b.slice(0, -1))) || (w.length >= 4 && b.startsWith(w.slice(0, Math.max(4, w.length - 2))))));
+        || mots.some((w) => w === b || ((b.length >= 4 || m.type === 'mime') && w.startsWith(b)) || (b.length >= 5 && w.startsWith(b.slice(0, -1))) || (w.length >= 4 && b.startsWith(w.slice(0, Math.max(4, w.length - 2))))));
       return touche ? 'Mot interdit ou trop proche de la réponse !' : null;
     }
 

@@ -38,6 +38,7 @@ button.go{background:linear-gradient(180deg,#ff4fa3,var(--acc));border-color:#ff
 button.go:active{box-shadow:0 1px 0 var(--acc-d),0 0 20px #ff2d8d70}
 button.alt{background:linear-gradient(180deg,#ffd95a,var(--or));border-color:#ffe48a;color:var(--nuit);box-shadow:0 4px 0 var(--or-d),0 0 18px #ffc72c55}
 button.alt:active{box-shadow:0 1px 0 var(--or-d)}
+a.btn{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;min-height:54px;padding:10px 16px;border-radius:16px;text-decoration:none;margin-top:10px;background:#25d366;color:#05281a;border:2px solid #7ff0a8;box-shadow:0 4px 0 #128c4a}
 button.sel{background:var(--or);border-color:#ffe48a;color:var(--nuit)}
 button:disabled{opacity:.45}
 :focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
@@ -129,7 +130,7 @@ setTimeout(function () {
 }, 12000);
 </script>
 <script src="mqtt.min.js?v=1"></script>
-<script src="game.js?v=13"></script>
+<script src="game.js?v=14"></script>
 <script src="minis.js?v=3"></script>
 <script src="sons.js?v=2"></script>
 <script>
@@ -263,11 +264,16 @@ const boutonMuet = () => {
 function lobby() {
   const dur = ['courte','normale','longue'];
   const lib = { courte:'Courte · 12 missions', normale:'Normale · 24 missions', longue:'Longue · 36 missions' };
-  const lieux = { piece: '🛋️ Tous dans la même pièce', appel: '📹 À distance, en appel vidéo', ecrit: '💬 À distance, sans appel' };
+  const lieux = { piece: '🛋️ Tous dans la même pièce', vocal: '📞 À distance, en appel téléphone', appel: '📹 À distance, en appel vidéo', ecrit: '💬 À distance, sans appel' };
   return `
     <div class="card" style="text-align:center"><p class="muted">Code de la salle</p><div class="code-big">${esc(code)}</div>
       <p class="muted">Les autres joueurs tapent ce code sur leur téléphone.</p>
-      <button class="alt" data-inviter>📨 Envoyer le lien d'invitation</button></div>
+      <button class="alt" data-inviter>📨 Envoyer le lien d'invitation</button>
+      ${S.host && (S.lieu === 'vocal' || S.lieu === 'appel') ? `<a class="btn alt" id="wa" href="${esc(lienWhatsApp())}" target="_blank" rel="noopener">💬 Envoyer sur WhatsApp</a>` : ''}</div>
+    ${S.lieu === 'vocal' || S.lieu === 'appel' ? `<div class="card stack"><p style="font-weight:800;margin:0">${S.lieu === 'vocal' ? '📞' : '📹'} Pour jouer en appel</p>
+      <p style="margin:0">1. Envoyez le lien de la salle dans votre groupe WhatsApp (ou un autre).</p>
+      <p style="margin:0">2. Lancez un appel ${S.lieu === 'vocal' ? 'vocal' : 'vidéo'} de groupe depuis ce groupe${S.lieu === 'vocal' ? ' et mettez le haut-parleur' : ''}.</p>
+      <p style="margin:0">3. Revenez sur le jeu : l'appel continue en fond, vous vous entendez pendant que vous jouez.</p></div>` : ''}
     <h2>${S.players.length} joueur${S.players.length > 1 ? 's' : ''}</h2>
     <ul class="players">${S.players.map((p) => `<li class="${p.online ? '' : 'off'}"><span>${esc(p.name)}${p.id === S.me ? ' (toi)' : ''}</span>${p.host ? '<span class="tag">organise</span>' : ''}</li>`).join('')}</ul>
     ${S.host ? `
@@ -282,9 +288,10 @@ function lobby() {
     : `<p class="muted" style="text-align:center">Partie ${esc(S.duree)} · ${esc(lieux[S.lieu] || '')}</p><p class="muted" style="text-align:center">${esc(AIDE_LIEU[S.lieu] || '')}</p><p class="muted" style="text-align:center">En attente du lancement par l'organisateur…</p>`}`;
 }
 const AIDE_LIEU = {
-  piece: 'On se voit et on s\'entend : mimes, fredonnes et blind test sur le téléphone de l\'organisateur.',
-  appel: 'Lancez un appel vidéo à côté (WhatsApp, FaceTime, Meet…) pour voir les mimes et entendre les fredonnes. Le blind test joue sur chaque téléphone.',
-  ecrit: 'Pas d\'appel : les mimes se font en emojis, les mots et les chansons se font deviner par écrit. Le blind test joue sur chaque téléphone.',
+  piece: 'On se voit et on s\'entend : avec les mimes, et le blind test sur le téléphone de l\'organisateur.',
+  vocal: 'Appelez-vous (téléphone, WhatsApp…) et mettez le haut-parleur : l\'appel continue pendant que vous revenez sur le jeu. Pas de mime à distance : on fait deviner avec des mots. Le blind test joue sur chaque téléphone.',
+  appel: 'Lancez un appel vidéo (WhatsApp, FaceTime, Meet…), puis revenez sur le jeu : l\'appel continue en fond. Pas de mime à distance. Le blind test joue sur chaque téléphone.',
+  ecrit: 'Pas d\'appel : pas de mime, les mots et les chansons se font deviner par écrit. Le blind test joue sur chaque téléphone.',
 };
 // À distance, chaque téléphone joue l'extrait du blind test.
 const sonIci = () => isHost || (S && S.lieu && S.lieu !== 'piece');
@@ -321,10 +328,9 @@ function soloActif(m) {
   if (m.type === 'fredonne' || m.type === 'raconte') secret = `<div class="big">${esc(c.titre)}</div><p>${esc(c.artiste)}</p>`;
   const autres = S.players.filter((p) => p.id !== S.me && p.online);
   if (m.ecrit) {
-    const mime = m.type === 'mime';
     return `${entete()}
     <div class="secret"><span>${esc(m.nom)}</span>${secret}</div>
-    <form id="find" class="saisie" data-round="${S.round}"><input id="ind" maxlength="60" autocomplete="off" ${mime ? 'inputmode="text"' : ''} placeholder="${mime ? 'Tes emojis 😀🎉…' : 'Ton indice…'}" aria-label="${mime ? 'Emojis' : 'Indice'}"><button class="go" type="submit">Envoyer</button></form>
+    <form id="find" class="saisie" data-round="${S.round}"><input id="ind" maxlength="60" autocomplete="off" placeholder="Ton indice…" aria-label="Indice"><button class="go" type="submit">Envoyer</button></form>
     <div class="card stack" id="zind" data-vide="Tes indices s'afficheront ici, chez tout le monde.">${listeIndices(m, 'Tes indices s\'afficheront ici, chez tout le monde.')}</div>
     <div id="zess">${listeEssais(m)}</div>
     <p class="muted" style="text-align:center">Le jeu reconnaît tout seul la bonne réponse.</p>
@@ -347,7 +353,7 @@ function soloAutres(m) {
     <form id="fdev" class="saisie" data-round="${S.round}"><input id="dev" maxlength="60" autocomplete="off" placeholder="Ta réponse…" aria-label="${esc(quoi)}"><button class="go" type="submit">Proposer</button></form>
     <div id="zess">${listeEssais(m)}</div>`;
   }
-  const ou = S.lieu === 'appel' ? 'Regardez l\'appel vidéo et dites vos propositions au micro.' : 'Criez vos propositions.';
+  const ou = S.lieu === 'appel' ? 'Regardez l\'appel vidéo et dites vos propositions au micro.' : S.lieu === 'vocal' ? 'Dites vos propositions au téléphone.' : 'Criez vos propositions.';
   return `${entete()}
     <div class="mission"><span class="kind">${esc(m.nom)}</span><div class="big">${esc(nom(m.active))} ${verbe} !</div><p>${ou} ${esc(nom(m.active))} dira qui a trouvé.</p></div>`;
 }
@@ -549,9 +555,15 @@ function message(msg) {
 }
 let toastH;
 function lienInvitation() { return location.origin + location.pathname + '?salle=' + encodeURIComponent(code); }
+function texteInvitation() {
+  const appel = S && S.lieu === 'vocal' ? ' On joue en appel vocal de groupe : rejoins l\'appel, puis reviens sur le jeu (l\'appel continue en fond).'
+    : S && S.lieu === 'appel' ? ' On joue en appel vidéo de groupe : rejoins l\'appel, puis reviens sur le jeu (l\'appel continue en fond).' : '';
+  return 'Viens jouer à Mauvais Perdant avec moi ! Touche le lien, écris ton prénom puis « Rejoindre la salle ». Code de la salle : ' + code + '.' + appel;
+}
+function lienWhatsApp() { return 'https://wa.me/?text=' + encodeURIComponent(texteInvitation() + '\n' + lienInvitation()); }
 async function inviter() {
   const url = lienInvitation();
-  const text = 'Viens jouer à Mauvais Perdant avec moi ! Touche le lien, écris ton prénom puis « Rejoindre la salle ». Code de la salle : ' + code;
+  const text = texteInvitation();
   try { if (navigator.share) { await navigator.share({ title: 'Mauvais Perdant', text, url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
   try { await navigator.clipboard.writeText(text + '\n' + url); toast('Lien copié ! Colle-le dans un message.'); }
   catch (e) { toast('Envoie ce lien : ' + url); }
