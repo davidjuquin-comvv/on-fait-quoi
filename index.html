@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a1045">
+<meta property="og:title" content="Mauvais Perdant">
+<meta property="og:description" content="Le jeu de soirée où chacun joue sur son téléphone. Touche pour jouer !">
+<meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -41,7 +44,7 @@ button:disabled{opacity:.45}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
 .stack{display:grid;gap:10px}
 .logo{display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 0 4px;text-align:center}
-.logo-img{width:min(86vw,360px);height:auto;aspect-ratio:1;border-radius:32px;display:block;margin:0 auto;box-shadow:0 0 0 2px #ffffff14,0 0 30px #8a3dff66,0 0 60px #ff2d8d33}
+.logo-img{pointer-events:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;width:min(86vw,360px);height:auto;aspect-ratio:1;border-radius:32px;display:block;margin:0 auto;box-shadow:0 0 0 2px #ffffff14,0 0 30px #8a3dff66,0 0 60px #ff2d8d33}
 .logo-mini{width:min(40vw,150px);border-radius:24px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .code-big{font-family:"Baloo 2";font-weight:800;font-size:64px;letter-spacing:.18em;text-align:center;line-height:1;color:var(--or);text-shadow:0 0 18px #ffc72c80}
@@ -115,7 +118,16 @@ button.muet{width:44px;min-height:44px;padding:0;font-size:20px;border-radius:50
 </style>
 </head>
 <body>
-<main id="app"><div class="logo"><img class="logo-img" src="img/logo.jpg?v=1" width="1024" height="1024" alt="Mauvais Perdant : l’important c’est de participer… mais enfin presque !"><h1 class="sr">Mauvais Perdant</h1><p class="muted">Chargement…</p></div></main>
+<main id="app"><div class="logo"><img class="logo-img" draggable="false" src="img/logo.jpg?v=1" width="1024" height="1024" alt="Mauvais Perdant : l’important c’est de participer… mais enfin presque !"><h1 class="sr">Mauvais Perdant</h1><p class="muted">Chargement…</p></div></main>
+<script>
+// Filet de sécurité : si le jeu ne démarre pas (vieux téléphone, appli qui ouvre mal les liens), on le dit au lieu de rester sur le logo.
+setTimeout(function () {
+  var a = document.getElementById('app');
+  if (a && a.textContent.indexOf('Chargement') !== -1) {
+    a.innerHTML = '<div class="logo"><h1>Mauvais Perdant</h1><div class="err">Le jeu ne démarre pas sur ce téléphone.<br>Ouvre le lien dans Safari (ou Chrome) et vérifie que le téléphone est à jour, puis recharge la page.</div></div>';
+  }
+}, 12000);
+</script>
 <script src="mqtt.min.js?v=1"></script>
 <script src="game.js?v=13"></script>
 <script src="minis.js?v=3"></script>
@@ -134,6 +146,7 @@ let S = null;          // dernier état reçu
 let offset = 0;        // horloge de l'hôte moins la nôtre
 let goSeenAt = 0;      // moment où l'écran Réflexe est passé au vert
 let engine = null, isHost = false, code = '';
+const codeLien = (() => { try { return (new URLSearchParams(location.search).get('salle') || '').trim().toUpperCase().slice(0, 4); } catch (e) { return ''; } })();
 let erreur = '';
 let wake = null;
 
@@ -142,15 +155,17 @@ let wake = null;
 function accueil() {
   const nom = store.get('nom');
   $app.innerHTML = `
-    <div class="logo"><img class="logo-img" src="img/logo.jpg?v=1" width="1024" height="1024" alt="Mauvais Perdant : l’important c’est de participer… mais enfin presque !"><h1 class="sr">Mauvais Perdant</h1><p class="muted">Le jeu de soirée où chacun joue sur son téléphone.</p></div>
+    <div class="logo"><img class="logo-img" draggable="false" src="img/logo.jpg?v=1" width="1024" height="1024" alt="Mauvais Perdant : l’important c’est de participer… mais enfin presque !"><h1 class="sr">Mauvais Perdant</h1><p class="muted">Le jeu de soirée où chacun joue sur son téléphone.</p></div>
     ${erreur ? `<div class="err" role="alert">${esc(erreur)}</div>` : ''}
+    ${codeLien ? `<div class="card" style="text-align:center"><p style="margin:0;font-weight:800">📨 Tu es invité dans la salle <span style="color:var(--or)">${esc(codeLien)}</span></p><p class="muted" style="margin:6px 0 0">Écris ton prénom, puis touche « Rejoindre la salle ».</p></div>` : ''}
     <div class="card stack">
       <div><label for="nom">Ton prénom</label><input id="nom" maxlength="16" autocomplete="given-name" value="${esc(nom)}"></div>
+      ${codeLien ? '<button class="go" id="rejoindre-lien">Rejoindre la salle</button>' : ''}
       <button class="go" id="creer">Créer une partie à plusieurs</button>
       <button id="seul">Jouer seul</button>
     </div>
     <div class="card stack">
-      <div><label for="code">Code de la salle</label><input id="code" class="code" maxlength="4" inputmode="text" autocapitalize="characters" value="${esc(store.get('code'))}"></div>
+      <div><label for="code">Code de la salle</label><input id="code" class="code" maxlength="4" inputmode="text" autocapitalize="characters" value="${esc(codeLien || store.get('code'))}"></div>
       <button class="alt" id="rejoindre">Rejoindre</button>
     </div>
 
@@ -162,6 +177,8 @@ function accueil() {
   };
   document.getElementById('creer').onclick = () => { const n = getNom(); if (n) creer(n); };
   document.getElementById('seul').onclick = () => { debloquerSon(); const n = getNom(); if (n) jouerSeul(n); };
+  const bl = document.getElementById('rejoindre-lien');
+  if (bl) bl.onclick = () => document.getElementById('rejoindre').click();
   document.getElementById('rejoindre').onclick = () => {
     const n = getNom(); if (!n) return;
     const c = document.getElementById('code').value.trim().toUpperCase();
@@ -172,7 +189,7 @@ function accueil() {
 }
 
 function attente(msg) {
-  $app.innerHTML = `<div class="logo"><img class="logo-img logo-mini" src="img/logo.jpg?v=1" alt=""><h2>${esc(msg)}</h2></div>
+  $app.innerHTML = `<div class="logo"><img class="logo-img logo-mini" draggable="false" src="img/logo.jpg?v=1" alt=""><h2>${esc(msg)}</h2></div>
     <button id="annuler">Annuler</button>`;
   document.getElementById('annuler').onclick = reset;
 }
@@ -249,7 +266,8 @@ function lobby() {
   const lieux = { piece: '🛋️ Tous dans la même pièce', appel: '📹 À distance, en appel vidéo', ecrit: '💬 À distance, sans appel' };
   return `
     <div class="card" style="text-align:center"><p class="muted">Code de la salle</p><div class="code-big">${esc(code)}</div>
-      <p class="muted">Les autres joueurs tapent ce code sur leur téléphone.</p></div>
+      <p class="muted">Les autres joueurs tapent ce code sur leur téléphone.</p>
+      <button class="alt" data-inviter>📨 Envoyer le lien d'invitation</button></div>
     <h2>${S.players.length} joueur${S.players.length > 1 ? 's' : ''}</h2>
     <ul class="players">${S.players.map((p) => `<li class="${p.online ? '' : 'off'}"><span>${esc(p.name)}${p.id === S.me ? ' (toi)' : ''}</span>${p.host ? '<span class="tag">organise</span>' : ''}</li>`).join('')}</ul>
     ${S.host ? `
@@ -510,6 +528,7 @@ function bind() {
   if (en) en.onclick = () => { debloquerSon(); jouerSeul(moi().name); };
   const q = document.getElementById('quitter');
   if (q) q.onclick = reset;
+  $app.querySelectorAll('[data-inviter]').forEach((b) => b.onclick = () => inviter());
   $app.querySelectorAll('[data-muet]').forEach((b) => b.onclick = () => { window.SONS.setMuet(!window.SONS.estMuet()); render(); });
 }
 
@@ -529,6 +548,15 @@ function message(msg) {
   else if (msg.type === 'refus') toast(msg.message);
 }
 let toastH;
+function lienInvitation() { return location.origin + location.pathname + '?salle=' + encodeURIComponent(code); }
+async function inviter() {
+  const url = lienInvitation();
+  const text = 'Viens jouer à Mauvais Perdant avec moi ! Touche le lien, écris ton prénom puis « Rejoindre la salle ». Code de la salle : ' + code;
+  try { if (navigator.share) { await navigator.share({ title: 'Mauvais Perdant', text, url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(text + '\n' + url); toast('Lien copié ! Colle-le dans un message.'); }
+  catch (e) { toast('Envoie ce lien : ' + url); }
+}
+
 function toast(txt) {
   let t = document.getElementById('toast');
   if (!t) { t = document.createElement('div'); t.id = 'toast'; t.className = 'err toast'; t.setAttribute('role', 'alert'); document.body.appendChild(t); }
