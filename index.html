@@ -67,6 +67,12 @@ button:disabled{opacity:.45}
 .podium .p1{background:var(--or);border-color:#ffe48a;color:var(--nuit);padding-top:34px;box-shadow:0 0 22px #ffc72c66}
 .podium .p2{padding-top:20px}
 .err{background:var(--acc);color:#fff;border-radius:14px;padding:10px 14px;font-weight:700}
+.indices{display:flex;flex-direction:column;gap:6px}
+.indices span{background:#ffffff22;border-radius:14px;padding:6px 12px;font-weight:800;font-size:22px;text-align:center;overflow-wrap:anywhere}
+.essais{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.essais li{background:var(--soft);border-radius:99px;padding:3px 12px;font-size:14px;font-weight:700}
+.saisie{display:grid;grid-template-columns:1fr auto;gap:8px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:9;max-width:90vw;text-align:center}
 .gain{font-family:"Baloo 2";font-weight:800;font-size:28px;text-align:center;color:var(--or)}
 .mg{display:grid;gap:12px}
 .mg-grid{display:grid;gap:8px}
@@ -105,7 +111,7 @@ button:disabled{opacity:.45}
 <body>
 <main id="app"><div class="logo"><img class="logo-img" src="img/logo.jpg?v=1" width="1024" height="1024" alt="Mauvais Perdant : l’important c’est de participer… mais enfin presque !"><h1 class="sr">Mauvais Perdant</h1><p class="muted">Chargement…</p></div></main>
 <script src="mqtt.min.js?v=1"></script>
-<script src="game.js?v=11"></script>
+<script src="game.js?v=12"></script>
 <script src="minis.js?v=3"></script>
 <script>
 {
@@ -153,6 +159,7 @@ function accueil() {
     const n = getNom(); if (!n) return;
     const c = document.getElementById('code').value.trim().toUpperCase();
     if (c.length !== 4) { erreur = 'Le code fait 4 lettres.'; accueil(); return; }
+    debloquerSon();
     rejoindre(n, c);
   };
 }
@@ -195,13 +202,19 @@ function render() {
     tick();
     return;
   }
+  // Mission par écrit : on ne met à jour que les indices et les propositions (le clavier reste ouvert).
+  const fe = document.getElementById('find') || document.getElementById('fdev');
+  if (S.phase === 'play' && m && m.ecrit && fe && Number(fe.dataset.round) === S.round) {
+    const zi = document.getElementById('zind'); if (zi) zi.innerHTML = listeIndices(m, zi.dataset.vide);
+    const ze = document.getElementById('zess'); if (ze) ze.innerHTML = listeEssais(m);
+    tick();
+    return;
+  }
   // garder la saisie en cours (Même longueur d'onde)
-  const inp = document.getElementById('mot');
-  const saisie = inp ? inp.value : null, focus = inp && document.activeElement === inp;
+  const gardes = ['mot', 'ind', 'dev'].map((id) => { const x = document.getElementById(id); return x && { id, v: x.value, f: document.activeElement === x }; }).filter(Boolean);
   const f = ({ lobby, intro, play, result, end })[S.phase];
   $app.innerHTML = f ? f() : '';
-  const inp2 = document.getElementById('mot');
-  if (inp2 && saisie !== null) { inp2.value = saisie; if (focus) inp2.focus(); }
+  gardes.forEach((g) => { const x = document.getElementById(g.id); if (x) { x.value = g.v; if (g.f) x.focus(); } });
   bind();
   tick();
   const el = document.getElementById('mg');
@@ -222,17 +235,29 @@ function entete() {
 function lobby() {
   const dur = ['courte','normale','longue'];
   const lib = { courte:'Courte · 12 missions', normale:'Normale · 24 missions', longue:'Longue · 36 missions' };
+  const lieux = { piece: '🛋️ Tous dans la même pièce', appel: '📹 À distance, en appel vidéo', ecrit: '💬 À distance, sans appel' };
   return `
     <div class="card" style="text-align:center"><p class="muted">Code de la salle</p><div class="code-big">${esc(code)}</div>
       <p class="muted">Les autres joueurs tapent ce code sur leur téléphone.</p></div>
     <h2>${S.players.length} joueur${S.players.length > 1 ? 's' : ''}</h2>
     <ul class="players">${S.players.map((p) => `<li class="${p.online ? '' : 'off'}"><span>${esc(p.name)}${p.id === S.me ? ' (toi)' : ''}</span>${p.host ? '<span class="tag">organise</span>' : ''}</li>`).join('')}</ul>
     ${S.host ? `
+      <p style="font-weight:800;margin-bottom:0">Où êtes-vous ?</p>
+      <div class="stack" role="group" aria-label="Où êtes-vous ?">${Object.keys(lieux).map((l) => `<button data-lieu="${l}" class="${S.lieu === l ? 'sel' : ''}">${lieux[l]}</button>`).join('')}</div>
+      <p class="muted">${esc(AIDE_LIEU[S.lieu] || '')}</p>
+      <p style="font-weight:800;margin-bottom:0">Durée</p>
       <div class="stack" role="group" aria-label="Durée">${dur.map((d) => `<button data-duree="${d}" class="${S.duree === d ? 'sel' : ''}">${lib[d]}</button>`).join('')}</div>
       <button class="go" data-act="start" ${S.players.length < 2 ? 'disabled' : ''}>Lancer la partie</button>
       ${S.players.length < 2 ? '<p class="muted">Il faut au moins 2 joueurs pour une partie à plusieurs. Personne d\'autre ? Joue seul :</p><button id="seulsalle">Jouer seul</button>' : ''}`
-    : `<p class="muted" style="text-align:center">Partie ${esc(S.duree)}. En attente du lancement par l'organisateur…</p>`}`;
+    : `<p class="muted" style="text-align:center">Partie ${esc(S.duree)} · ${esc(lieux[S.lieu] || '')}</p><p class="muted" style="text-align:center">${esc(AIDE_LIEU[S.lieu] || '')}</p><p class="muted" style="text-align:center">En attente du lancement par l'organisateur…</p>`}`;
 }
+const AIDE_LIEU = {
+  piece: 'On se voit et on s\'entend : mimes, fredonnes et blind test sur le téléphone de l\'organisateur.',
+  appel: 'Lancez un appel vidéo à côté (WhatsApp, FaceTime, Meet…) pour voir les mimes et entendre les fredonnes. Le blind test joue sur chaque téléphone.',
+  ecrit: 'Pas d\'appel : les mimes se font en emojis, les mots et les chansons se font deviner par écrit. Le blind test joue sur chaque téléphone.',
+};
+// À distance, chaque téléphone joue l'extrait du blind test.
+const sonIci = () => isHost || (S && S.lieu && S.lieu !== 'piece');
 
 function intro() {
   const m = S.mission;
@@ -251,6 +276,13 @@ function play() {
   return entete() + ({ quiz: choix, vf: choix, emoji: choix, express: choix, blind: choix, quidenous: vote, onde, reflexe, bac })[m.type](m);
 }
 
+function listeIndices(m, vide) {
+  return m.indices.length ? `<div class="indices">${m.indices.map((x) => `<span>${esc(x)}</span>`).join('')}</div>` : `<p class="muted" style="text-align:center">${esc(vide)}</p>`;
+}
+function listeEssais(m) {
+  return m.essais && m.essais.length ? `<p class="muted" style="text-align:center;margin-bottom:0">Propositions</p><ul class="essais">${m.essais.map((e) => `<li>${esc(e.name)} : ${esc(e.texte)}</li>`).join('')}</ul>` : '';
+}
+
 function soloActif(m) {
   const c = m.card || {};
   let secret = '';
@@ -258,6 +290,16 @@ function soloActif(m) {
   if (m.type === 'fais') secret = `<div class="big">${esc(c.mot)}</div><p>Mots interdits :</p><div class="interdits">${(c.interdits || []).map((x) => `<span>${esc(x)}</span>`).join('')}</div>`;
   if (m.type === 'fredonne' || m.type === 'raconte') secret = `<div class="big">${esc(c.titre)}</div><p>${esc(c.artiste)}</p>`;
   const autres = S.players.filter((p) => p.id !== S.me && p.online);
+  if (m.ecrit) {
+    const mime = m.type === 'mime';
+    return `${entete()}
+    <div class="secret"><span>${esc(m.nom)}</span>${secret}</div>
+    <form id="find" class="saisie" data-round="${S.round}"><input id="ind" maxlength="60" autocomplete="off" ${mime ? 'inputmode="text"' : ''} placeholder="${mime ? 'Tes emojis 😀🎉…' : 'Ton indice…'}" aria-label="${mime ? 'Emojis' : 'Indice'}"><button class="go" type="submit">Envoyer</button></form>
+    <div class="card stack" id="zind" data-vide="Tes indices s'afficheront ici, chez tout le monde.">${listeIndices(m, 'Tes indices s\'afficheront ici, chez tout le monde.')}</div>
+    <div id="zess">${listeEssais(m)}</div>
+    <p class="muted" style="text-align:center">Le jeu reconnaît tout seul la bonne réponse.</p>
+    <button data-act="abandon">Personne ne trouvera, on passe</button>`;
+  }
   return `${entete()}
     <div class="secret"><span>${esc(m.nom)} · ne montre pas ton écran</span>${secret}</div>
     <p style="font-weight:800">Qui a trouvé ?</p>
@@ -268,8 +310,16 @@ function soloActif(m) {
 
 function soloAutres(m) {
   const verbe = { mime: 'mime', fais: 'fait deviner un mot', fredonne: 'fredonne une chanson', raconte: 'raconte une chanson' }[m.type];
+  if (m.ecrit) {
+    const quoi = { mime: 'Qu\'est-ce que ça mime ?', fais: 'Quel est le mot ?', raconte: 'Quel est le titre de la chanson ?' }[m.type];
+    return `${entete()}
+    <div class="mission"><span class="kind">${esc(m.nom)} · ${esc(nom(m.active))}</span><div style="font-weight:800;font-size:20px">${esc(quoi)}</div><div id="zind" data-vide="${esc(nom(m.active))} écrit son premier indice…">${listeIndices(m, nom(m.active) + ' écrit son premier indice…')}</div></div>
+    <form id="fdev" class="saisie" data-round="${S.round}"><input id="dev" maxlength="60" autocomplete="off" placeholder="Ta réponse…" aria-label="${esc(quoi)}"><button class="go" type="submit">Proposer</button></form>
+    <div id="zess">${listeEssais(m)}</div>`;
+  }
+  const ou = S.lieu === 'appel' ? 'Regardez l\'appel vidéo et dites vos propositions au micro.' : 'Criez vos propositions.';
   return `${entete()}
-    <div class="mission"><span class="kind">${esc(m.nom)}</span><div class="big">${esc(nom(m.active))} ${verbe} !</div><p>Criez vos propositions. ${esc(nom(m.active))} dira qui a trouvé.</p></div>`;
+    <div class="mission"><span class="kind">${esc(m.nom)}</span><div class="big">${esc(nom(m.active))} ${verbe} !</div><p>${ou} ${esc(nom(m.active))} dira qui a trouvé.</p></div>`;
 }
 
 function enCours() {
@@ -291,7 +341,7 @@ function choix(m) {
 
 function blindEntete() {
   const hote = S.players.find((p) => p.host);
-  const ici = isHost;
+  const ici = sonIci();
   return `<div class="disque" aria-hidden="true">💿</div>
     <p style="text-align:center;font-weight:800">${ici ? (son.bloque ? 'Le son est bloqué par le téléphone.' : '🔊 Monte le son, la musique joue ici !') : '🔊 Écoute le téléphone de ' + esc(hote ? hote.name : 'l\'organisateur')}</p>
     ${ici && son.bloque ? '<button class="go" id="jouerson">▶️ Lancer la musique</button>' : ''}`;
@@ -398,6 +448,18 @@ function act(a) {
 
 function bind() {
   $app.querySelectorAll('[data-duree]').forEach((b) => b.onclick = () => act({ type: 'duree', value: b.dataset.duree }));
+  $app.querySelectorAll('[data-lieu]').forEach((b) => b.onclick = () => act({ type: 'lieu', value: b.dataset.lieu }));
+  [['find', 'ind', 'indice'], ['fdev', 'dev', 'devine']].forEach(([fid, iid, type]) => {
+    const fm = document.getElementById(fid);
+    if (fm) fm.onsubmit = (e) => {
+      e.preventDefault();
+      const x = document.getElementById(iid), v = x.value.trim();
+      if (!v) return;
+      x.value = '';
+      act({ type, texte: v });
+      x.focus();
+    };
+  });
   $app.querySelectorAll('[data-act]').forEach((b) => b.onclick = () => { debloquerSon(); act({ type: b.dataset.act }); if (b.dataset.act === 'start') garderEveille(); });
   $app.querySelectorAll('[data-trouve]').forEach((b) => b.onclick = () => act({ type: 'trouve', par: b.dataset.trouve || null }));
   $app.querySelectorAll('[data-rep]').forEach((b) => b.onclick = () => act({ type: 'reponse', value: b.dataset.rep }));
@@ -444,6 +506,19 @@ function tick() {
 }
 setInterval(tick, 250);
 
+function message(msg) {
+  if (msg.type === 'state') recevoir(msg.state);
+  else if (msg.type === 'refus') toast(msg.message);
+}
+let toastH;
+function toast(txt) {
+  let t = document.getElementById('toast');
+  if (!t) { t = document.createElement('div'); t.id = 'toast'; t.className = 'err toast'; t.setAttribute('role', 'alert'); document.body.appendChild(t); }
+  t.textContent = txt;
+  clearTimeout(toastH);
+  toastH = setTimeout(() => t.remove(), 3000);
+}
+
 function recevoir(state) {
   const avant = S;
   offset = state.now - Date.now();
@@ -480,7 +555,7 @@ function couperSon() {
   son.round = 0; son.bloque = false;
 }
 function gererSon() {
-  if (!isHost || !S) return couperSon();
+  if (!S || !sonIci()) return couperSon();
   const m = S.mission;
   const blind = m && m.type === 'blind' && m.audio;
   // L'extrait continue pendant l'écran de réponse, et s'arrête à la mission suivante.
@@ -562,7 +637,7 @@ async function jouerSeul(n) {
   try { cards = await chargerCartes(); } catch (e) { erreur = 'Impossible de charger les cartes.'; return accueil(); }
   fermer();
   isHost = true; code = '';
-  engine = new OFQ.Engine({ cards, seul: true, musique, send: (pid, msg) => { if (pid === 'local') recevoir(msg.state); } });
+  engine = new OFQ.Engine({ cards, seul: true, musique, send: (pid, msg) => { if (pid === 'local') message(msg); } });
   engine.join('local', n);
   engine.start();
   garderEveille();
@@ -587,7 +662,7 @@ async function creer(n) {
     pret = true; clearTimeout(echec);
     isHost = true;
     engine = new OFQ.Engine({ cards, musique, send: (pid, msg) => {
-      if (pid === 'local') recevoir(msg.state);
+      if (pid === 'local') message(msg);
       else ecrire(TOPIC(c, pid), msg);
     }});
     engine.join('local', n);
@@ -623,6 +698,7 @@ function rejoindre(n, c) {
     const d = lire(buf);
     if (!d) return;
     if (d.type === 'state') { clearTimeout(attenteHote); recevoir(d.state); }
+    else if (d.type === 'refus') toast(d.message);
     else if (d.type === 'error') { fermer(); erreur = d.message; S = null; accueil(); }
     else if (d.type === 'hostgone' && S) bandeau('L\'organisateur a perdu la connexion. On attend son retour…');
     else if (d.type === 'hostback' && S) { bandeau(''); ecrire(TOPIC(c, 'hote'), { type: 'join', from: id, name: n }); }

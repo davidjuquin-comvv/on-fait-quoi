@@ -68,6 +68,22 @@
     compte: [['🐱','🐶','🐭'],['🍎','🍌','🍇'],['⚽','🏀','🎾'],['🌸','🌻','🌵'],['🚗','🚲','🚌'],['⭐','🌙','☀️']],
   };
   const SOLO = ['mime', 'fais', 'fredonne', 'raconte'];
+  // Où sont les joueurs : même pièce, à distance en appel vidéo, ou à distance sans appel.
+  // Sans appel, les missions chacun son tour se jouent par écrit (indices et propositions tapés).
+  const LIEUX = ['piece', 'appel', 'ecrit'];
+  const SOLO_ECRIT = ['mime', 'fais', 'raconte'];
+  const ECRIT = {
+    mime:    { nom: 'Mime en emojis', temps: 90,
+               consigne: 'Fais deviner avec des emojis seulement : pas de lettres ni de chiffres.' },
+    fais:    { nom: 'Fais deviner par écrit', temps: 90,
+               consigne: 'Écris des indices, un par un. Les mots interdits sont bloqués.' },
+    raconte: { nom: 'Raconte la chanson par écrit', temps: 90,
+               consigne: 'Écris des indices sur la chanson : histoire, époque, clip. Ni titre, ni artiste, ni paroles.' },
+  };
+  const APPEL = {
+    mime: 'Mime devant la caméra, sans parler ni faire de bruit.',
+    fredonne: 'Fredonne l\'air au micro, sans chanter les paroles.',
+  };
   // Le blind test compte double : il sort environ deux fois par partie normale.
   const GROUPE = ['quiz', 'vf', 'emoji', 'express', 'quidenous', 'onde', 'reflexe', 'intrus', 'couleur', 'memoire', 'paires', 'compte', 'touche', 'cherche', 'bac', 'blind', 'blind'];
   const DUREES = { courte: 12, normale: 24, longue: 36 };
@@ -76,6 +92,24 @@
   // Points seul pour les mini-jeux : [seuil pour 3 points, seuil pour 2 points] (ms ou score).
   const SEUILS = { intrus: [3000, 6000], couleur: [7000, 11000], paires: [25000, 40000], compte: [3000, 6000], memoire: [7, 5], touche: [12, 7], cherche: [15000, 30000] };
   const SEUL_TOTAL = SEUL.length;
+
+  const MOTS_VIDES = new Set(['avec', 'dans', 'pour', 'sans', 'sous', 'vous', 'nous', 'elle', 'elles', 'mais', 'tout', 'tous', 'plus', 'moins', 'leur', 'leurs', 'cette', 'faire', 'quelque', 'chose', 'comme', 'the', 'your', 'with', 'from', 'that', 'this']);
+
+  const VERBES_VIDES = new Set(['faire', 'aller', 'etre', 'avoir', 'une', 'les', 'des', 'qui', 'son', 'ses', 'sur', 'aux']);
+
+  // Distance d'édition (fautes de frappe dans une proposition).
+  function distance(a, b) {
+    const d = Array.from({ length: b.length + 1 }, (_, j) => j);
+    for (let i = 1; i <= a.length; i++) {
+      let prev = d[0]; d[0] = i;
+      for (let j = 1; j <= b.length; j++) {
+        const tmp = d[j];
+        d[j] = Math.min(d[j] + 1, d[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
+        prev = tmp;
+      }
+    }
+    return d[b.length];
+  }
 
   function shuffle(a, rng) {
     a = a.slice();
@@ -110,6 +144,7 @@
       this.players = [];
       this.phase = 'lobby';
       this.duree = 'normale';
+      this.lieu = 'piece';
       this.round = 0;
       this.total = DUREES.normale;
       this.mission = null;
@@ -153,6 +188,7 @@
 
     // ---------- déroulé ----------
     setDuree(d) { if (DUREES[d] && this.phase === 'lobby') { this.duree = d; this.broadcast(); } }
+    setLieu(l) { if (LIEUX.includes(l) && this.phase === 'lobby') { this.lieu = l; this.broadcast(); } }
 
     start() {
       if (this.online().length < (this.seul ? 1 : 2)) return;
@@ -183,7 +219,8 @@
       if (this.seul) {
         type = this.ordreSeul[this.round - 1];
       } else if (solo && players.length >= 2) {
-        type = SOLO[Math.floor(this.rng() * SOLO.length)];
+        const liste = this.lieu === 'ecrit' ? SOLO_ECRIT : SOLO;
+        type = liste[Math.floor(this.rng() * liste.length)];
         active = players[this.soloIndex % players.length];
         this.soloIndex++;
       } else {
@@ -213,6 +250,9 @@
       const m = { type, nom: def.nom, consigne: def.consigne, solo: def.solo, temps: def.temps,
                   active: active && active.id, answers: {}, card: null, options: null, goAt: null };
       if (def.deck) m.card = this.draw(def.deck);
+      if (def.solo && this.lieu === 'ecrit' && ECRIT[type]) {
+        Object.assign(m, ECRIT[type], { ecrit: true, indices: [], essais: [] });
+      } else if (def.solo && this.lieu === 'appel' && APPEL[type]) m.consigne = APPEL[type];
       if (type === 'quiz') m.options = shuffle([m.card.reponse, ...m.card.leurres], this.rng);
       if (type === 'vf') m.options = ['Vrai', 'Faux'];
       if (type === 'express') {
@@ -337,12 +377,14 @@
       const host = p.host;
       switch (a.type) {
         case 'duree': if (host) this.setDuree(a.value); return;
+        case 'lieu': if (host) this.setLieu(a.value); return;
         case 'start': if (host && this.phase === 'lobby') this.start(); return;
         case 'rejouer': if (host && this.phase === 'end') { this.phase = 'lobby'; this.mission = null; this.broadcast(); } return;
         case 'suivant': if (host && this.phase === 'result') this.nextMission(); return;
       }
       const m = this.mission;
       if (!m || this.phase !== 'play') return;
+      if (m.solo && m.ecrit) return this.actionEcrit(p, a);
       if (m.solo) {
         if (p.id !== m.active) return;
         if (a.type === 'trouve') {
@@ -382,6 +424,73 @@
       this.broadcast();
       const tous = this.online().every((x) => m.answers[x.id] !== undefined);
       if (tous) this.resolve();
+    }
+
+    // ---------- missions par écrit (à distance sans appel) ----------
+    // Mots à ne pas écrire dans un indice : le mot à faire deviner, les mots interdits,
+    // les mots du titre et le nom de l'artiste.
+    motsBloques(m) {
+      const c = m.card || {};
+      const src = m.type === 'fais' ? [c.mot, ...(c.interdits || [])]
+        : m.type === 'raconte' || m.type === 'fredonne' ? [c.titre, c.artiste] : [c.texte];
+      const out = new Set();
+      src.forEach((x) => {
+        const w = normaliser(x).replace(/[^a-z0-9]/g, '');
+        if (w.length >= 3) out.add(w);
+        String(x || '').split(/[\s'’-]+/).forEach((y) => {
+          const z = normaliser(y).replace(/[^a-z0-9]/g, '');
+          if (z.length >= 4 && !MOTS_VIDES.has(z)) out.add(z);
+        });
+      });
+      return [...out];
+    }
+
+    indiceRefuse(m, texte) {
+      if (m.type === 'mime') return /[\p{L}\p{N}]/u.test(texte) ? 'Que des emojis, pas de lettres ni de chiffres !' : null;
+      const bloques = this.motsBloques(m);
+      const tout = normaliser(texte).replace(/[^a-z0-9]/g, '');
+      const mots = String(texte).split(/[\s'’,.;:!?-]+/).map((y) => normaliser(y).replace(/[^a-z0-9]/g, '')).filter(Boolean);
+      const touche = bloques.find((b) => (b.length >= 5 && tout.includes(b))
+        || mots.some((w) => w === b || (b.length >= 4 && w.startsWith(b)) || (b.length >= 5 && w.startsWith(b.slice(0, -1))) || (w.length >= 4 && b.startsWith(w.slice(0, Math.max(4, w.length - 2))))));
+      return touche ? 'Mot interdit ou trop proche de la réponse !' : null;
+    }
+
+    estJuste(m, texte) {
+      const c = m.card || {};
+      const plat = (x) => normaliser(x).replace(/[^a-z0-9]/g, '');
+      const g = plat(texte);
+      if (g.length < 2) return false;
+      const proche = (t) => g === t || (t.length >= 5 && distance(g, t) <= (t.length >= 9 ? 2 : 1));
+      // Mime : trouver le mot principal suffit (« ski » pour « Faire du ski »).
+      if (m.type === 'mime' && String(c.texte || '').split(/[\s'’-]+/).map(plat)
+        .some((w) => w.length >= 3 && !MOTS_VIDES.has(w) && !VERBES_VIDES.has(w) && proche(w))) return true;
+      const cibles = m.type === 'fais' ? [c.mot] : m.type === 'mime' ? [c.texte] : [c.titre];
+      return cibles.some((x) => {
+        const t = plat(x);
+        if (!t) return false;
+        if (g === t) return true;
+        if (t.length >= 5 && g.length >= 5 && (g.includes(t) || (t.includes(g) && g.length >= t.length * 0.7))) return true;
+        return t.length >= 5 && distance(g, t) <= (t.length >= 9 ? 2 : 1);
+      });
+    }
+
+    actionEcrit(p, a) {
+      const m = this.mission;
+      const texte = String(a.texte || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+      if (p.id === m.active) {
+        if (a.type === 'abandon') return this.resolve({ trouve: null });
+        if (a.type !== 'indice' || !texte || m.indices.length >= 30) return;
+        const refus = this.indiceRefuse(m, texte);
+        if (refus) { this.send(p.peer, { type: 'refus', message: refus }); return; }
+        m.indices.push(texte);
+        this.broadcast();
+        return;
+      }
+      if (a.type !== 'devine' || !texte) return;
+      if (this.estJuste(m, texte)) return this.resolve({ trouve: p.id });
+      m.essais.push({ id: p.id, texte });
+      if (m.essais.length > 40) m.essais.shift();
+      this.broadcast();
     }
 
     resolve(extra) {
@@ -522,7 +631,7 @@
     view(p) {
       const m = this.mission;
       const v = {
-        phase: this.phase, duree: this.duree, seul: this.seul, round: this.round, total: this.total, now: this.now(),
+        phase: this.phase, duree: this.duree, lieu: this.lieu, seul: this.seul, round: this.round, total: this.total, now: this.now(),
         me: p.id, host: p.host,
         players: this.players.map((x) => ({ id: x.id, name: x.name, score: x.score, online: x.online, host: x.host,
           answered: !!(m && m.answers[x.id] !== undefined) })),
@@ -530,7 +639,8 @@
       };
       if (m) {
         const mv = { type: m.type, nom: m.nom, consigne: m.consigne, solo: m.solo, temps: m.temps, mini: m.mini, data: m.data,
-                     active: m.active, endsAt: m.endsAt, go: !!m.go, options: m.options, stop: m.stop || null,
+                     active: m.active, endsAt: m.endsAt, ecrit: !!m.ecrit, indices: m.indices,
+                     essais: m.essais && m.essais.slice(-8).map((e) => ({ name: (this.byId(e.id) || {}).name || '?', texte: e.texte })), go: !!m.go, options: m.options, stop: m.stop || null,
                      audio: m.audio && this.phase !== 'intro' ? m.audio.preview : undefined,
                      myAnswer: m.answers[p.id] ? m.answers[p.id].v : undefined };
         // La carte secrète n'est envoyée qu'au joueur actif.
@@ -550,7 +660,7 @@
     }
   }
 
-  const api = { Engine, MISSIONS, DUREES, normaliser, shuffle };
+  const api = { Engine, MISSIONS, DUREES, LIEUX, normaliser, shuffle };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.OFQ = api;
 })(this);

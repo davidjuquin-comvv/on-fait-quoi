@@ -7,3 +7,8 @@ Prototype web : `index.html`, le moteur du jeu `game.js`, les cartes `cartes.jso
 MQTT.js (licence MIT) est inclus dans `mqtt.min.js`.
 
 Blind test : le téléphone qui fait tourner la partie cherche un extrait de 30 s sur l'API publique de Deezer (JSONP, `api.deezer.com/search`) et le joue ; les autres répondent sur leur téléphone. Chansons dans `cartes.json` > `blind_test` (champ `deezer` facultatif : identifiant de titre Deezer pour forcer la bonne version). Sans extrait trouvé, la mission devient un quiz. Les conditions de l'API Deezer limitent son usage à un cadre non commercial.
+
+Où sont les joueurs (réglé par l'organisateur dans la salle) :
+- **Même pièce** : comme avant, le blind test joue sur le téléphone de l'organisateur.
+- **À distance, en appel vidéo** : toutes les missions restent ; on lance un appel à côté (WhatsApp, FaceTime, Meet…) pour voir les mimes et entendre les fredonnes. Le blind test joue sur chaque téléphone.
+- **À distance, sans appel** : les missions chacun son tour se jouent par écrit (Mime en emojis, Fais deviner par écrit, Raconte la chanson par écrit). Les mots interdits sont bloqués et le jeu reconnaît tout seul la bonne réponse. Le blind test joue sur chaque téléphone.
