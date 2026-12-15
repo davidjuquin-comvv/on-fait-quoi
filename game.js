@@ -24,6 +24,8 @@
                 consigne: 'Écris le premier mot qui te vient. Tu marques pour chaque joueur qui a écrit le même.' },
     reflexe:  { nom: 'Réflexe', solo: false, temps: 12, deck: null,
                 consigne: 'Touche l\'écran dès qu\'il passe au vert. Pas avant !' },
+    blind:    { nom: 'Blind test', solo: false, temps: 25, deck: 'blind_test',
+                consigne: 'Écoute l\'extrait et trouve la chanson. Le plus rapide gagne un bonus !' },
     express:  { nom: 'Emoji express', solo: false, temps: 20, deck: 'emoji_express',
                 consigne: 'Quel film ou quelle expression se cache derrière ces emojis ?' },
     // Mini-jeux : chaque téléphone joue la même grille et renvoie son temps ou son score.
@@ -46,10 +48,11 @@
     compte: [['🐱','🐶','🐭'],['🍎','🍌','🍇'],['⚽','🏀','🎾'],['🌸','🌻','🌵'],['🚗','🚲','🚌'],['⭐','🌙','☀️']],
   };
   const SOLO = ['mime', 'fais', 'fredonne', 'raconte'];
-  const GROUPE = ['quiz', 'vf', 'emoji', 'express', 'quidenous', 'onde', 'reflexe', 'intrus', 'couleur', 'memoire', 'paires', 'compte', 'touche'];
+  // Le blind test compte double : il sort environ deux fois par partie normale.
+  const GROUPE = ['quiz', 'vf', 'emoji', 'express', 'quidenous', 'onde', 'reflexe', 'intrus', 'couleur', 'memoire', 'paires', 'compte', 'touche', 'blind', 'blind'];
   const DUREES = { courte: 12, normale: 24, longue: 36 };
-  // Partie seul : 15 missions mélangées (3 quiz, 2 vrai ou faux, 1 emoji chanson, 2 emoji express, 1 réflexe, 6 mini-jeux).
-  const SEUL = ['quiz','quiz','quiz','vf','vf','emoji','express','express','reflexe','intrus','couleur','memoire','paires','compte','touche'];
+  // Partie seul : 15 missions mélangées (2 quiz, 2 vrai ou faux, 1 emoji chanson, 1 emoji express, 2 blind tests, 1 réflexe, 6 mini-jeux).
+  const SEUL = ['quiz','quiz','blind','vf','vf','emoji','express','blind','reflexe','intrus','couleur','memoire','paires','compte','touche'];
   // Points seul pour les mini-jeux : [seuil pour 3 points, seuil pour 2 points] (ms ou score).
   const SEUILS = { intrus: [3000, 6000], couleur: [7000, 11000], paires: [25000, 40000], compte: [3000, 6000], memoire: [7, 5], touche: [12, 7] };
   const SEUL_TOTAL = SEUL.length;
@@ -80,6 +83,9 @@
       this.later = opts.later || ((fn, ms) => setTimeout(fn, ms));
       this.cancel = opts.cancel || ((t) => clearTimeout(t));
       this.send = opts.send; // send(playerId, message)
+      // musique(card) -> Promise<{ preview, cover }> : cherche l'extrait de 30 s (Deezer).
+      // Sans elle, pas de blind test.
+      this.musique = opts.musique || null;
       this.seul = !!opts.seul; // partie à un seul joueur
       this.players = [];
       this.phase = 'lobby';
@@ -135,7 +141,7 @@
       this.total = this.seul ? SEUL_TOTAL : DUREES[this.duree];
       this.round = 0;
       this.soloIndex = 0;
-      this.ordreSeul = shuffle(SEUL, this.rng);
+      this.ordreSeul = shuffle(this.musique ? SEUL : SEUL.map((x) => (x === 'blind' ? 'quiz' : x)), this.rng);
       this.nextMission();
     }
 
@@ -160,8 +166,13 @@
         active = players[this.soloIndex % players.length];
         this.soloIndex++;
       } else {
-        type = GROUPE[Math.floor(this.rng() * GROUPE.length)];
+        const pool = this.musique ? GROUPE : GROUPE.filter((x) => x !== 'blind');
+        type = pool[Math.floor(this.rng() * pool.length)];
       }
+      this.lancer(type, active);
+    }
+
+    lancer(type, active) {
       const def = MISSIONS[type];
       const m = { type, nom: def.nom, consigne: def.consigne, solo: def.solo, temps: def.temps,
                   active: active && active.id, answers: {}, card: null, options: null, goAt: null };
@@ -178,6 +189,26 @@
         const autres = shuffle((this.cards.emoji_chanson || []).filter((c) => c.id !== m.card.id), this.rng)
           .slice(0, 3).map((c) => c.titre);
         m.options = shuffle([m.card.titre, ...autres], this.rng);
+      }
+      if (type === 'blind') {
+        // L'extrait est cherché pendant l'écran d'annonce (4 s). Chanson introuvable : on en essaie
+        // jusqu'à 3 ; sinon play() remplace le blind test par un quiz.
+        const lib = (c) => c.titre + ' · ' + c.artiste;
+        const fini = () => { if (m.attend) this.play(); };
+        const chercher = (k) => Promise.resolve().then(() => this.musique(m.card)).then((info) => {
+          if (this.mission !== m) return;
+          if (!info || !info.preview) throw new Error('pas d\'extrait');
+          m.audio = info;
+          const autres = shuffle((this.cards.blind_test || []).filter((c) => c.id !== m.card.id), this.rng).slice(0, 3).map(lib);
+          m.bonne = lib(m.card);
+          m.options = shuffle([m.bonne, ...autres], this.rng);
+          fini();
+        }).catch(() => {
+          if (this.mission !== m || m.audio) return;
+          if (k < 2) { m.card = this.draw('blind_test'); return chercher(k + 1); }
+          m.echec = true; fini();
+        });
+        chercher(0);
       }
       this.mission = m;
       this.result = null;
@@ -222,6 +253,18 @@
 
     play() {
       const m = this.mission;
+      this.cancel(this.timer);
+      if (m.type === 'blind' && !m.audio) {
+        this.cancel(this.timer);
+        if (!m.echec && !m.attend) { // l'extrait n'est pas encore arrivé : on lui laisse 5 s de plus
+          m.attend = true;
+          this.timer = this.later(() => { m.echec = true; this.play(); }, 5000);
+          return;
+        }
+        this.lancer('quiz', null); // pas d'extrait (pas d'Internet, Deezer bloqué…) : un quiz à la place
+        return;
+      }
+      if (this.phase !== 'intro') return;
       this.phase = 'play';
       m.startAt = this.now();
       m.endsAt = m.startAt + m.temps * 1000;
@@ -321,14 +364,15 @@
         }
         if (m.type === 'compte') r.lignes.unshift('Il y avait ' + m.data.n + ' ' + m.data.cible + '.');
         if (m.type === 'intrus') r.lignes.unshift('L\'intrus était ' + m.data.grid[m.data.pos] + '.');
-      } else if (m.type === 'quiz' || m.type === 'vf' || m.type === 'emoji' || m.type === 'express') {
-        const bonne = m.type === 'quiz' ? m.card.reponse : m.type === 'vf' ? (m.card.reponse ? 'Vrai' : 'Faux') : m.card.titre;
+      } else if (m.type === 'quiz' || m.type === 'vf' || m.type === 'emoji' || m.type === 'express' || m.type === 'blind') {
+        const bonne = m.type === 'quiz' ? m.card.reponse : m.type === 'vf' ? (m.card.reponse ? 'Vrai' : 'Faux') : m.type === 'blind' ? m.bonne : m.card.titre;
         const justes = Object.entries(m.answers).filter(([, a]) => a.v === bonne).sort((x, y) => x[1].t - y[1].t);
         justes.forEach(([id]) => add(id, 1));
         // Bonus du plus rapide ; seul, le bonus récompense une réponse en moins de 5 secondes.
         if (justes.length && (!this.seul || justes[0][1].t < 5000)) add(justes[0][0], 1);
         r.titre = 'Réponse : ' + bonne;
         r.reponse = m.type === 'emoji' ? m.card.titre + ', ' + m.card.artiste : bonne;
+        if (m.type === 'blind') { r.titre = m.card.titre; r.reponse = null; r.lignes.unshift(m.card.artiste); r.cover = m.audio && m.audio.cover; }
         r.lignes.push(justes.length
           ? this.seul ? 'Bien joué !' + (gains[justes[0][0]] > 1 ? ' Réponse rapide : +1 bonus.' : '') : justes.length + ' bonne' + (justes.length > 1 ? 's' : '') + ' réponse' + (justes.length > 1 ? 's' : '') + '. ' + nom(justes[0][0]) + ' a été le plus rapide (+1 bonus).'
           : this.seul ? 'Raté !' : 'Personne n\'a trouvé.');
@@ -399,12 +443,13 @@
       if (m) {
         const mv = { type: m.type, nom: m.nom, consigne: m.consigne, solo: m.solo, temps: m.temps, mini: m.mini, data: m.data,
                      active: m.active, endsAt: m.endsAt, go: !!m.go, options: m.options,
+                     audio: m.audio && this.phase !== 'intro' ? m.audio.preview : undefined,
                      myAnswer: m.answers[p.id] ? m.answers[p.id].v : undefined };
         // La carte secrète n'est envoyée qu'au joueur actif.
         if (!m.solo) mv.card = m.type === 'quiz' ? { question: m.card.question }
           : m.type === 'vf' ? { affirmation: m.card.affirmation }
           : m.type === 'emoji' || m.type === 'express' ? { emojis: m.card.emojis, categorie: m.card.categorie }
-          : m.mini ? null
+          : m.mini || m.type === 'blind' ? null
           : m.card;
         else if (p.id === m.active && this.phase === 'play') mv.card = m.card;
         v.mission = mv;

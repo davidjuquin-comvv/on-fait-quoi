@@ -74,13 +74,17 @@ button:disabled{opacity:.45}
 .mg-info{text-align:center}
 .mg-nuage{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;font-size:40px;background:var(--card);border-radius:22px;padding:16px}
 .emo-inline{font-size:1.2em}
-@media (prefers-reduced-motion:reduce){button{transition:none}}
+.disque{font-size:72px;text-align:center;line-height:1;animation:tourne 3s linear infinite}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.pochette{width:min(60vw,220px);aspect-ratio:1;border-radius:18px;margin:4px auto 0;display:block;box-shadow:0 4px 0 #0000003a}
+.credit{font-size:13px;opacity:.6;text-align:center}
+@media (prefers-reduced-motion:reduce){button{transition:none}.disque{animation:none}}
 </style>
 </head>
 <body>
 <main id="app"><div class="logo"><h1>On fait quoi !</h1><p class="muted">Chargement…</p></div></main>
 <script src="mqtt.min.js?v=1"></script>
-<script src="game.js?v=6"></script>
+<script src="game.js?v=7"></script>
 <script src="minis.js?v=2"></script>
 <script>
 {
@@ -132,7 +136,7 @@ function accueil() {
     store.set('nom', n); return n;
   };
   document.getElementById('creer').onclick = () => { const n = getNom(); if (n) creer(n); };
-  document.getElementById('seul').onclick = () => { const n = getNom(); if (n) jouerSeul(n); };
+  document.getElementById('seul').onclick = () => { debloquerSon(); const n = getNom(); if (n) jouerSeul(n); };
   document.getElementById('rejoindre').onclick = () => {
     const n = getNom(); if (!n) return;
     const c = document.getElementById('code').value.trim().toUpperCase();
@@ -148,7 +152,7 @@ function attente(msg) {
 }
 
 function reset() {
-  fermer(); stopMini();
+  fermer(); stopMini(); couperSon();
   engine = null; isHost = false; S = null;
   accueil();
 }
@@ -222,7 +226,7 @@ function play() {
   if (m.mini) return entete() + (m.myAnswer !== undefined
     ? `<div class="card big" style="font-size:30px">Terminé ! ${m.mini === 'chrono' ? (m.myAnswer.ok ? (m.myAnswer.ms / 1000).toFixed(1).replace('.', ',') + ' s' : 'Raté') : m.myAnswer.score + ' pt'}</div>${enCours()}`
     : `<div class="mg" id="mg" data-round="${S.round}"></div><div id="encours">${enCours()}</div>`);
-  return entete() + ({ quiz: choix, vf: choix, emoji: choix, express: choix, quidenous: vote, onde, reflexe })[m.type](m);
+  return entete() + ({ quiz: choix, vf: choix, emoji: choix, express: choix, blind: choix, quidenous: vote, onde, reflexe })[m.type](m);
 }
 
 function soloActif(m) {
@@ -254,7 +258,8 @@ function enCours() {
 
 function choix(m) {
   const c = m.card || {};
-  const q = m.type === 'emoji' || m.type === 'express' ? (c.categorie ? `<p class="muted" style="text-align:center">${esc(c.categorie)}</p>` : '') + `<div class="emojis" aria-label="Emojis">${esc(c.emojis)}</div>`
+  const q = m.type === 'blind' ? blindEntete()
+    : m.type === 'emoji' || m.type === 'express' ? (c.categorie ? `<p class="muted" style="text-align:center">${esc(c.categorie)}</p>` : '') + `<div class="emojis" aria-label="Emojis">${esc(c.emojis)}</div>`
     : `<div class="big" style="font-size:28px">${esc(c.question || c.affirmation)}</div>`;
   const deja = m.myAnswer !== undefined;
   return `<div class="card stack">${q}</div>
@@ -262,6 +267,13 @@ function choix(m) {
     ${enCours()}`;
 }
 
+function blindEntete() {
+  const hote = S.players.find((p) => p.host);
+  const ici = isHost;
+  return `<div class="disque" aria-hidden="true">💿</div>
+    <p style="text-align:center;font-weight:800">${ici ? (son.bloque ? 'Le son est bloqué par le téléphone.' : '🔊 Monte le son, la musique joue ici !') : '🔊 Écoute le téléphone de ' + esc(hote ? hote.name : 'l\'organisateur')}</p>
+    ${ici && son.bloque ? '<button class="go" id="jouerson">▶️ Lancer la musique</button>' : ''}`;
+}
 function vote(m) {
   const deja = m.myAnswer !== undefined;
   return `<div class="mission"><div class="big" style="font-size:30px">${esc(m.card.question)}</div></div>
@@ -289,8 +301,10 @@ function result() {
   const classement = [...S.players].sort((a, b) => b.score - a.score);
   return `${entete()}
     <div class="mission"><span class="kind">${esc(S.mission.nom)}</span><div class="big" style="font-size:32px">${esc(r.titre)}</div>
+      ${r.cover ? `<img class="pochette" src="${esc(r.cover)}" alt="">` : ''}
       ${r.reponse && r.reponse !== r.titre.replace('Réponse : ','') ? `<p>C'était : <strong>${esc(r.reponse)}</strong></p>` : ''}
       ${r.lignes.map((l) => `<p>${esc(l)}</p>`).join('')}</div>
+    ${r.type === 'blind' ? '<p class="credit">Extrait musical : Deezer</p>' : ''}
     <div class="gain">${g > 0 ? '+' + g + ' pour toi !' : g < 0 ? g + ' pour toi' : 'Pas de point pour toi'}</div>
     ${S.seul ? `<p class="gain" style="font-size:22px">Score : ${me.score} pt</p>` : `<ul class="players">${classement.map((p, i) => `<li class="${p.online ? '' : 'off'}"><span>${i + 1}. ${esc(p.name)}</span><span class="tag ${r.gains[p.id] > 0 ? 'ok' : ''}">${p.score} pt${r.gains[p.id] ? ' (' + (r.gains[p.id] > 0 ? '+' : '') + r.gains[p.id] + ')' : ''}</span></li>`).join('')}</ul>`}
     ${S.host ? '<button class="go" data-act="suivant">Mission suivante</button>' : '<p class="muted" style="text-align:center">La mission suivante arrive…</p>'}`;
@@ -324,7 +338,7 @@ function act(a) {
 
 function bind() {
   $app.querySelectorAll('[data-duree]').forEach((b) => b.onclick = () => act({ type: 'duree', value: b.dataset.duree }));
-  $app.querySelectorAll('[data-act]').forEach((b) => b.onclick = () => { act({ type: b.dataset.act }); if (b.dataset.act === 'start') garderEveille(); });
+  $app.querySelectorAll('[data-act]').forEach((b) => b.onclick = () => { debloquerSon(); act({ type: b.dataset.act }); if (b.dataset.act === 'start') garderEveille(); });
   $app.querySelectorAll('[data-trouve]').forEach((b) => b.onclick = () => act({ type: 'trouve', par: b.dataset.trouve || null }));
   $app.querySelectorAll('[data-rep]').forEach((b) => b.onclick = () => act({ type: 'reponse', value: b.dataset.rep }));
   const fo = document.getElementById('fonde');
@@ -334,10 +348,12 @@ function bind() {
     if (S.mission.go) act({ type: 'reponse', ms: Math.round(performance.now() - goSeenAt) });
     else act({ type: 'reponse', faux: true });
   };
+  const js = document.getElementById('jouerson');
+  if (js) js.onclick = () => { son.bloque = false; jouerExtrait(true); render(); };
   const ss = document.getElementById('seulsalle');
-  if (ss) ss.onclick = () => jouerSeul(moi().name);
+  if (ss) ss.onclick = () => { debloquerSon(); jouerSeul(moi().name); };
   const en = document.getElementById('encore');
-  if (en) en.onclick = () => jouerSeul(moi().name);
+  if (en) en.onclick = () => { debloquerSon(); jouerSeul(moi().name); };
   const q = document.getElementById('quitter');
   if (q) q.onclick = reset;
 }
@@ -358,6 +374,74 @@ function recevoir(state) {
   if (state.mission && state.mission.go && !(avant && avant.mission && avant.mission.go && avant.round === state.round)) goSeenAt = performance.now();
   S = state;
   render();
+  gererSon();
+}
+// ---------- son (blind test) ----------
+// Seul le téléphone qui fait tourner la partie joue l'extrait. Les navigateurs mobiles
+// n'acceptent le son qu'après un toucher : on « débloque » le lecteur dès qu'on touche
+// Lancer la partie, Jouer seul ou Mission suivante, puis on le réutilise.
+const SILENCE = 'data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA';
+const son = { audio: null, round: 0, bloque: false };
+function debloquerSon() {
+  if (!son.audio) { son.audio = new Audio(); son.audio.preload = 'auto'; }
+  if (son.round) return; // un extrait est en cours : on n'y touche pas
+  try { son.audio.src = SILENCE; const p = son.audio.play(); if (p) p.catch(() => {}); } catch (e) {}
+}
+function jouerExtrait(force) {
+  const m = S && S.mission;
+  if (!son.audio || !m || !m.audio) return;
+  if (son.round !== S.round || force) {
+    son.round = S.round;
+    son.audio.src = m.audio;
+    son.audio.volume = 1;
+    const p = son.audio.play();
+    if (p) p.then(() => { if (son.bloque) { son.bloque = false; render(); } },
+                  () => { son.bloque = true; render(); });
+  }
+}
+function couperSon() {
+  if (son.audio && son.round) { son.audio.pause(); son.audio.removeAttribute('src'); son.audio.load(); }
+  son.round = 0; son.bloque = false;
+}
+function gererSon() {
+  if (!isHost || !S) return couperSon();
+  const m = S.mission;
+  const blind = m && m.type === 'blind' && m.audio;
+  // L'extrait continue pendant l'écran de réponse, et s'arrête à la mission suivante.
+  if (blind && S.phase === 'play') jouerExtrait();
+  else if (!(blind && S.phase === 'result' && son.round === S.round)) couperSon();
+}
+// Recherche de l'extrait de 30 s sur l'API publique de Deezer. Elle n'autorise pas
+// les appels directs depuis une page web (CORS) : on passe par JSONP.
+let jsonpN = 0;
+function deezer(chemin) {
+  return new Promise((ok, ko) => {
+    const cb = 'ofqDz' + (++jsonpN) + Date.now();
+    const sc = document.createElement('script');
+    const fin = () => { delete window[cb]; sc.remove(); clearTimeout(h); };
+    const h = setTimeout(() => { fin(); ko(new Error('délai')); }, 6000);
+    window[cb] = (d) => { fin(); d && !d.error ? ok(d) : ko(new Error('deezer')); };
+    sc.onerror = () => { fin(); ko(new Error('réseau')); };
+    sc.src = 'https://api.deezer.com/' + chemin + (chemin.includes('?') ? '&' : '?') + 'output=jsonp&callback=' + cb;
+    document.head.appendChild(sc);
+  });
+}
+const plat = (x) => OFQ.normaliser(x).replace(/[^a-z0-9]/g, '');
+async function musique(c) {
+  const info = (t) => ({ preview: t.preview, cover: t.album && (t.album.cover_medium || t.album.cover) });
+  if (c.deezer) { const t = await deezer('track/' + encodeURIComponent(c.deezer)); if (t.preview) return info(t); }
+  const art = plat(c.artiste), tit = plat(c.titre);
+  const bon = (t) => {
+    if (!t.preview || !t.artist) return false;
+    const a = plat(t.artist.name), x = plat(t.title);
+    return (a.includes(art) || art.includes(a)) && (x.startsWith(tit) || tit.startsWith(x));
+  };
+  for (const q of ['artist:"' + c.artiste + '" track:"' + c.titre + '"', c.artiste + ' ' + c.titre]) {
+    const r = await deezer('search?q=' + encodeURIComponent(q) + '&limit=15');
+    const t = (r.data || []).filter(bon).sort((x, y) => (y.rank || 0) - (x.rank || 0))[0];
+    if (t) return info(t);
+  }
+  throw new Error('introuvable');
 }
 
 async function garderEveille() {
@@ -402,7 +486,7 @@ async function jouerSeul(n) {
   try { cards = await chargerCartes(); } catch (e) { erreur = 'Impossible de charger les cartes.'; return accueil(); }
   fermer();
   isHost = true; code = '';
-  engine = new OFQ.Engine({ cards, seul: true, send: (pid, msg) => { if (pid === 'local') recevoir(msg.state); } });
+  engine = new OFQ.Engine({ cards, seul: true, musique, send: (pid, msg) => { if (pid === 'local') recevoir(msg.state); } });
   engine.join('local', n);
   engine.start();
   garderEveille();
@@ -426,7 +510,7 @@ async function creer(n) {
     if (pret) return; // reconnexion : la partie continue
     pret = true; clearTimeout(echec);
     isHost = true;
-    engine = new OFQ.Engine({ cards, send: (pid, msg) => {
+    engine = new OFQ.Engine({ cards, musique, send: (pid, msg) => {
       if (pid === 'local') recevoir(msg.state);
       else ecrire(TOPIC(c, pid), msg);
     }});
