@@ -72,6 +72,7 @@ button.muet{width:44px;min-height:44px;padding:0;font-size:20px;border-radius:50
 .podium .p1{background:var(--or);border-color:#ffe48a;color:var(--nuit);padding-top:34px;box-shadow:0 0 22px #ffc72c66}
 .podium .p2{padding-top:20px}
 .err{background:var(--acc);color:#fff;border-radius:14px;padding:10px 14px;font-weight:700}
+.replique{font-size:26px;font-weight:800;font-style:italic;text-align:center;line-height:1.25;overflow-wrap:anywhere}
 .indices{display:flex;flex-direction:column;gap:6px}
 .indices span{background:#ffffff22;border-radius:14px;padding:6px 12px;font-weight:800;font-size:22px;text-align:center;overflow-wrap:anywhere}
 .essais{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
@@ -116,9 +117,9 @@ button.muet{width:44px;min-height:44px;padding:0;font-size:20px;border-radius:50
 <body>
 <main id="app"><div class="logo"><img class="logo-img" src="img/logo.jpg?v=1" width="1024" height="1024" alt="Mauvais Perdant : l’important c’est de participer… mais enfin presque !"><h1 class="sr">Mauvais Perdant</h1><p class="muted">Chargement…</p></div></main>
 <script src="mqtt.min.js?v=1"></script>
-<script src="game.js?v=12"></script>
+<script src="game.js?v=13"></script>
 <script src="minis.js?v=3"></script>
-<script src="sons.js?v=1"></script>
+<script src="sons.js?v=2"></script>
 <script>
 {
 const $app = document.getElementById('app');
@@ -284,7 +285,7 @@ function play() {
   if (m.mini) return entete() + (m.myAnswer !== undefined
     ? `<div class="card big" style="font-size:30px">Terminé ! ${m.mini === 'chrono' ? (m.myAnswer.ok ? (m.myAnswer.ms / 1000).toFixed(1).replace('.', ',') + ' s' : 'Raté') : m.myAnswer.score + ' pt'}</div>${enCours()}`
     : `<div class="mg" id="mg" data-round="${S.round}"></div><div id="encours">${enCours()}</div>`);
-  return entete() + ({ quiz: choix, vf: choix, emoji: choix, express: choix, blind: choix, quidenous: vote, onde, reflexe, bac })[m.type](m);
+  return entete() + ({ quiz: choix, replique: choix, stars: choix, vf: choix, emoji: choix, express: choix, blind: choix, quidenous: vote, onde, reflexe, bac })[m.type](m);
 }
 
 function listeIndices(m, vide) {
@@ -343,6 +344,10 @@ function choix(m) {
   const c = m.card || {};
   const q = m.type === 'blind' ? blindEntete()
     : m.type === 'emoji' || m.type === 'express' ? (c.categorie ? `<p class="muted" style="text-align:center">${esc(c.categorie)}</p>` : '') + `<div class="emojis" aria-label="Emojis">${esc(c.emojis)}</div>`
+    : m.type === 'replique' ? `<p class="muted" style="text-align:center;margin:0">${esc(c.question)}</p><div class="replique">« ${esc(c.replique)} »</div>`
+    : m.type === 'stars' ? `<p class="muted" style="text-align:center;margin:0">${esc(c.categorie)}</p><div class="emojis" aria-label="Emojis">${esc(c.emojis)}</div>
+      <div class="indices">${(c.indices || []).map((x) => `<span>${esc(x)}</span>`).join('')}</div>
+      ${m.myAnswer === undefined ? `<p class="muted" style="text-align:center;margin:0">${(c.indices || []).length < 3 ? 'Encore un indice dans quelques secondes · ' : ''}${Math.max(1, 4 - (c.indices || []).length)} pt${(c.indices || []).length < 3 ? 's' : ''} en jeu</p>` : ''}`
     : `<div class="big" style="font-size:28px">${esc(c.question || c.affirmation)}</div>`;
   const deja = m.myAnswer !== undefined;
   return `<div class="card stack">${q}</div>
@@ -647,7 +652,7 @@ let attenteHote = null;  // minuteur « salle introuvable »
 
 let cartes = null;
 async function chargerCartes() {
-  if (!cartes) cartes = await (await fetch('cartes.json')).json();
+  if (!cartes) cartes = await (await fetch('cartes.json?v=2')).json();
   return cartes;
 }
 

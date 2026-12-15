@@ -28,6 +28,10 @@
                 consigne: 'Écoute l\'extrait et trouve la chanson. Le plus rapide gagne un bonus !' },
     express:  { nom: 'Emoji express', solo: false, temps: 20, deck: 'emoji_express',
                 consigne: 'Quel film ou quelle expression se cache derrière ces emojis ?' },
+    replique: { nom: 'Répliques cultes', solo: false, temps: 20, deck: 'repliques',
+                consigne: 'Une réplique célèbre : qui l\'a dite, ou de quel film vient-elle ? Touche la bonne réponse, vite !' },
+    stars:    { nom: 'Films et personnalités en emojis', solo: false, temps: 24, deck: 'emoji_stars',
+                consigne: 'Des emojis et des indices qui arrivent un par un. Réponds tôt : 3 points avec un indice, 2 avec deux, 1 avec trois.' },
     // Mini-jeux : chaque téléphone joue la même grille et renvoie son temps ou son score.
     intrus:   { nom: 'Trouve l\'intrus', solo: false, temps: 20, mini: 'chrono',
                 consigne: 'Un emoji n\'est pas comme les autres. Touche-le vite ! Erreur : +2 s.' },
@@ -85,11 +89,14 @@
     fredonne: 'Fredonne l\'air au micro, sans chanter les paroles.',
   };
   // Le blind test compte double : il sort environ deux fois par partie normale.
-  const GROUPE = ['quiz', 'vf', 'emoji', 'express', 'quidenous', 'onde', 'reflexe', 'intrus', 'couleur', 'memoire', 'paires', 'compte', 'touche', 'cherche', 'bac', 'blind', 'blind'];
+  const GROUPE = ['quiz', 'replique', 'stars', 'vf', 'emoji', 'express', 'quidenous', 'onde', 'reflexe', 'intrus', 'couleur', 'memoire', 'paires', 'compte', 'touche', 'cherche', 'bac', 'blind', 'blind'];
   const DUREES = { courte: 12, normale: 24, longue: 36 };
-  // Partie seul : 17 missions mélangées (2 quiz, 2 vrai ou faux, 1 emoji chanson, 1 emoji express, 2 blind tests, 1 réflexe, 1 petit bac, 7 mini-jeux).
-  const SEUL = ['quiz','quiz','blind','vf','vf','emoji','express','blind','reflexe','bac','intrus','couleur','memoire','paires','compte','touche','cherche'];
+  // Partie seul : 19 missions mélangées (2 quiz, 1 réplique culte, 1 films et personnalités en emojis, 2 vrai ou faux,
+  // 1 emoji chanson, 1 emoji express, 2 blind tests, 1 réflexe, 1 petit bac, 7 mini-jeux).
+  const SEUL = ['quiz','quiz','replique','stars','blind','vf','vf','emoji','express','blind','reflexe','bac','intrus','couleur','memoire','paires','compte','touche','cherche'];
   // Points seul pour les mini-jeux : [seuil pour 3 points, seuil pour 2 points] (ms ou score).
+  // Films et personnalités en emojis : un indice de plus toutes les 8 secondes.
+  const STARS_PAS = 8000;
   const SEUILS = { intrus: [3000, 6000], couleur: [7000, 11000], paires: [25000, 40000], compte: [3000, 6000], memoire: [7, 5], touche: [12, 7], cherche: [15000, 30000] };
   const SEUL_TOTAL = SEUL.length;
 
@@ -250,10 +257,12 @@
       const m = { type, nom: def.nom, consigne: def.consigne, solo: def.solo, temps: def.temps,
                   active: active && active.id, answers: {}, card: null, options: null, goAt: null };
       if (def.deck) m.card = this.draw(def.deck);
+      if (def.deck && !m.card && type !== 'quiz') return this.lancer('quiz', null); // cartes pas encore chargées (cache)
       if (def.solo && this.lieu === 'ecrit' && ECRIT[type]) {
         Object.assign(m, ECRIT[type], { ecrit: true, indices: [], essais: [] });
       } else if (def.solo && this.lieu === 'appel' && APPEL[type]) m.consigne = APPEL[type];
-      if (type === 'quiz') m.options = shuffle([m.card.reponse, ...m.card.leurres], this.rng);
+      if (type === 'quiz' || type === 'replique' || type === 'stars') m.options = shuffle([m.card.reponse, ...m.card.leurres], this.rng);
+      if (type === 'stars') m.niveau = 1;
       if (type === 'vf') m.options = ['Vrai', 'Faux'];
       if (type === 'express') {
         const autres = shuffle((this.cards.emoji_express || []).filter((c) => c.id !== m.card.id && c.categorie === m.card.categorie), this.rng)
@@ -368,6 +377,15 @@
       } else {
         this.timer = this.later(() => this.resolve(), m.temps * 1000);
       }
+      if (m.type === 'stars') {
+        const montrer = () => {
+          if (this.mission !== m || this.phase !== 'play' || m.niveau >= m.card.indices.length) return;
+          m.niveau++;
+          this.broadcast();
+          this.later(montrer, STARS_PAS);
+        };
+        this.later(montrer, STARS_PAS);
+      }
     }
 
     // Actions envoyées par les téléphones.
@@ -412,6 +430,7 @@
           }
         }
       }
+      if (m.type === 'stars') v = String(v || '');
       if (m.mini) {
         v = { ok: !!(a.value && a.value.ok), ms: Math.max(0, Math.min(120000, Number(a.value && a.value.ms) || 0)),
               score: Math.max(0, Math.min(99, Math.round(Number(a.value && a.value.score) || 0))) };
@@ -537,14 +556,24 @@
         if (m.type === 'compte') r.lignes.unshift('Il y avait ' + m.data.n + ' ' + m.data.cible + '.');
         if (m.type === 'cherche') r.lignes.unshift('Il fallait trouver 5 ' + m.data.cible + ' dans ' + m.data.scene + '.');
         if (m.type === 'intrus') r.lignes.unshift('L\'intrus était ' + m.data.grid[m.data.pos] + '.');
-      } else if (m.type === 'quiz' || m.type === 'vf' || m.type === 'emoji' || m.type === 'express' || m.type === 'blind') {
-        const bonne = m.type === 'quiz' ? m.card.reponse : m.type === 'vf' ? (m.card.reponse ? 'Vrai' : 'Faux') : m.type === 'blind' ? m.bonne : m.card.titre;
+      } else if (m.type === 'stars') {
+        // Points selon le nombre d'indices visibles au moment de la réponse : 3, 2 puis 1.
+        const justes = Object.entries(m.answers).filter(([, a]) => a.v === m.card.reponse).sort((x, y) => x[1].t - y[1].t);
+        justes.forEach(([id, a]) => add(id, Math.max(1, 3 - Math.floor(a.t / STARS_PAS))));
+        r.titre = 'Réponse : ' + m.card.reponse;
+        r.reponse = m.card.reponse;
+        r.lignes.push(m.card.emojis);
+        if (this.seul) r.lignes.push(justes.length ? 'Bien joué !' : 'Raté !');
+        else r.lignes.push(...(justes.length ? justes.map(([id]) => nom(id) + ' : +' + gains[id]) : ['Personne n\'a trouvé.']));
+      } else if (m.type === 'quiz' || m.type === 'replique' || m.type === 'vf' || m.type === 'emoji' || m.type === 'express' || m.type === 'blind') {
+        const bonne = m.type === 'quiz' || m.type === 'replique' ? m.card.reponse : m.type === 'vf' ? (m.card.reponse ? 'Vrai' : 'Faux') : m.type === 'blind' ? m.bonne : m.card.titre;
         const justes = Object.entries(m.answers).filter(([, a]) => a.v === bonne).sort((x, y) => x[1].t - y[1].t);
         justes.forEach(([id]) => add(id, 1));
         // Bonus du plus rapide ; seul, le bonus récompense une réponse en moins de 5 secondes.
         if (justes.length && (!this.seul || justes[0][1].t < 5000)) add(justes[0][0], 1);
         r.titre = 'Réponse : ' + bonne;
         r.reponse = m.type === 'emoji' ? m.card.titre + ', ' + m.card.artiste : bonne;
+        if (m.type === 'replique') r.lignes.unshift('« ' + m.card.replique + ' »', m.card.source);
         if (m.type === 'blind') { r.titre = m.card.titre; r.reponse = null; r.lignes.unshift(m.card.artiste); r.cover = m.audio && m.audio.cover; }
         r.lignes.push(justes.length
           ? this.seul ? 'Bien joué !' + (gains[justes[0][0]] > 1 ? ' Réponse rapide : +1 bonus.' : '') : justes.length + ' bonne' + (justes.length > 1 ? 's' : '') + ' réponse' + (justes.length > 1 ? 's' : '') + '. ' + nom(justes[0][0]) + ' a été le plus rapide (+1 bonus).'
@@ -645,6 +674,8 @@
                      myAnswer: m.answers[p.id] ? m.answers[p.id].v : undefined };
         // La carte secrète n'est envoyée qu'au joueur actif.
         if (!m.solo) mv.card = m.type === 'quiz' ? { question: m.card.question }
+          : m.type === 'replique' ? { replique: m.card.replique, question: m.card.question }
+          : m.type === 'stars' ? { emojis: m.card.emojis, categorie: m.card.categorie, indices: m.card.indices.slice(0, m.niveau) }
           : m.type === 'vf' ? { affirmation: m.card.affirmation }
           : m.type === 'emoji' || m.type === 'express' ? { emojis: m.card.emojis, categorie: m.card.categorie }
           : m.mini || m.type === 'blind' ? null

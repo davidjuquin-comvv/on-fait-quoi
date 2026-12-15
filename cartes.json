@@ -2247,5 +2247,1073 @@
    "titre": "Let It Go",
    "artiste": "Idina Menzel"
   }
+ ],
+ "repliques": [
+  {
+   "id": "rp01",
+   "replique": "Non, je suis ton père.",
+   "question": "De quel film ?",
+   "reponse": "Star Wars : L'Empire contre-attaque",
+   "leurres": [
+    "Harry Potter à l'école des sorciers",
+    "Le Seigneur des anneaux",
+    "Retour vers le futur"
+   ],
+   "source": "Dark Vador à Luke Skywalker"
+  },
+  {
+   "id": "rp02",
+   "replique": "Vers l'infini et au-delà !",
+   "question": "Qui a dit ça ?",
+   "reponse": "Buzz l'Éclair",
+   "leurres": [
+    "Woody",
+    "Flash McQueen",
+    "Superman"
+   ],
+   "source": "Dans Toy Story"
+  },
+  {
+   "id": "rp03",
+   "replique": "Hakuna Matata !",
+   "question": "De quel film ?",
+   "reponse": "Le Roi lion",
+   "leurres": [
+    "Aladdin",
+    "Le Livre de la jungle",
+    "Tarzan"
+   ],
+   "source": "Timon et Pumbaa"
+  },
+  {
+   "id": "rp04",
+   "replique": "Quand un étranger vient vivre dans le Nord, il braille deux fois : quand il arrive et quand il repart.",
+   "question": "De quel film ?",
+   "reponse": "Bienvenue chez les Ch'tis",
+   "leurres": [
+    "Les Visiteurs",
+    "Le Dîner de cons",
+    "Intouchables"
+   ],
+   "source": "Antoine Bailleul (Dany Boon)"
+  },
+  {
+   "id": "rp05",
+   "replique": "Okaaaay !",
+   "question": "Qui a dit ça ?",
+   "reponse": "Jacquouille la Fripouille",
+   "leurres": [
+    "Godefroy de Montmirail",
+    "Obélix",
+    "Mr Bean"
+   ],
+   "source": "Dans Les Visiteurs"
+  },
+  {
+   "id": "rp06",
+   "replique": "Il s'appelle Juste Leblanc.",
+   "question": "De quel film ?",
+   "reponse": "Le Dîner de cons",
+   "leurres": [
+    "La Cité de la peur",
+    "Les Visiteurs",
+    "OSS 117 : Le Caire, nid d'espions"
+   ],
+   "source": "François Pignon (Jacques Villeret)"
+  },
+  {
+   "id": "rp07",
+   "replique": "Comment est votre blanquette ?",
+   "question": "De quel film ?",
+   "reponse": "OSS 117 : Le Caire, nid d'espions",
+   "leurres": [
+    "Le Dîner de cons",
+    "La Grande Vadrouille",
+    "Les Bronzés"
+   ],
+   "source": "Hubert Bonisseur de La Bath (Jean Dujardin)"
+  },
+  {
+   "id": "rp08",
+   "replique": "Sur un malentendu, ça peut marcher.",
+   "question": "Qui a dit ça ?",
+   "reponse": "Jean-Claude Dusse",
+   "leurres": [
+    "Popeye",
+    "Jacquouille la Fripouille",
+    "François Pignon"
+   ],
+   "source": "Dans Les Bronzés font du ski"
+  },
+  {
+   "id": "rp09",
+   "replique": "C'est une bonne situation, ça, scribe ?",
+   "question": "De quel film ?",
+   "reponse": "Astérix et Obélix : Mission Cléopâtre",
+   "leurres": [
+    "Les Visiteurs",
+    "La Cité de la peur",
+    "Kaamelott"
+   ],
+   "source": "Otis le scribe"
+  },
+  {
+   "id": "rp10",
+   "replique": "Je suis le roi du monde !",
+   "question": "De quel film ?",
+   "reponse": "Titanic",
+   "leurres": [
+    "Le Roi lion",
+    "Pirates des Caraïbes",
+    "Avatar"
+   ],
+   "source": "Jack (Leonardo DiCaprio) à la proue du bateau"
+  },
+  {
+   "id": "rp11",
+   "replique": "E.T. téléphone maison.",
+   "question": "Qui a dit ça ?",
+   "reponse": "E.T.",
+   "leurres": [
+    "Yoda",
+    "R2-D2",
+    "Wall-E"
+   ],
+   "source": "Dans E.T. l'extra-terrestre"
+  },
+  {
+   "id": "rp12",
+   "replique": "I'll be back.",
+   "question": "Qui a dit ça ?",
+   "reponse": "Terminator",
+   "leurres": [
+    "Rambo",
+    "Rocky",
+    "Robocop"
+   ],
+   "source": "Arnold Schwarzenegger dans Terminator"
+  },
+  {
+   "id": "rp13",
+   "replique": "Mon précieux…",
+   "question": "Qui a dit ça ?",
+   "reponse": "Gollum",
+   "leurres": [
+    "Gandalf",
+    "Dobby",
+    "Yoda"
+   ],
+   "source": "Dans Le Seigneur des anneaux"
+  },
+  {
+   "id": "rp14",
+   "replique": "Vous ne passerez pas !",
+   "question": "Qui a dit ça ?",
+   "reponse": "Gandalf",
+   "leurres": [
+    "Dumbledore",
+    "Merlin",
+    "Obi-Wan Kenobi"
+   ],
+   "source": "Dans Le Seigneur des anneaux"
+  },
+  {
+   "id": "rp15",
+   "replique": "Maman disait toujours : la vie, c'est comme une boîte de chocolats, on ne sait jamais sur quoi on va tomber.",
+   "question": "De quel film ?",
+   "reponse": "Forrest Gump",
+   "leurres": [
+    "Charlie et la Chocolaterie",
+    "Titanic",
+    "Rain Man"
+   ],
+   "source": "Forrest (Tom Hanks)"
+  },
+  {
+   "id": "rp16",
+   "replique": "On nage, on nage, on nage…",
+   "question": "Qui a dit ça ?",
+   "reponse": "Dory",
+   "leurres": [
+    "Nemo",
+    "Marin",
+    "Crush"
+   ],
+   "source": "Dans Le Monde de Nemo"
+  },
+  {
+   "id": "rp17",
+   "replique": "Les ogres, c'est comme les oignons !",
+   "question": "Qui a dit ça ?",
+   "reponse": "Shrek",
+   "leurres": [
+    "L'Âne",
+    "Le Chat Potté",
+    "Fiona"
+   ],
+   "source": "Dans Shrek"
+  },
+  {
+   "id": "rp18",
+   "replique": "Tu es un sorcier, Harry.",
+   "question": "Qui a dit ça ?",
+   "reponse": "Hagrid",
+   "leurres": [
+    "Dumbledore",
+    "Ron Weasley",
+    "Rogue"
+   ],
+   "source": "Dans Harry Potter à l'école des sorciers"
+  },
+  {
+   "id": "rp19",
+   "replique": "Que la Force soit avec toi.",
+   "question": "De quelle saga ?",
+   "reponse": "Star Wars",
+   "leurres": [
+    "Star Trek",
+    "Matrix",
+    "Harry Potter"
+   ],
+   "source": "La phrase fétiche des Jedi"
+  },
+  {
+   "id": "rp20",
+   "replique": "N'essaie pas ! Fais-le, ou ne le fais pas. Il n'y a pas d'essai.",
+   "question": "Qui a dit ça ?",
+   "reponse": "Yoda",
+   "leurres": [
+    "Obi-Wan Kenobi",
+    "Gandalf",
+    "Maître Shifu"
+   ],
+   "source": "Dans Star Wars : L'Empire contre-attaque"
+  },
+  {
+   "id": "rp21",
+   "replique": "Il n'y a pas d'ingrédient secret.",
+   "question": "De quel film ?",
+   "reponse": "Kung Fu Panda",
+   "leurres": [
+    "Ratatouille",
+    "Mulan",
+    "Les Indestructibles"
+   ],
+   "source": "Monsieur Ping, le papa de Po"
+  },
+  {
+   "id": "rp22",
+   "replique": "Tout le monde peut cuisiner !",
+   "question": "De quel film ?",
+   "reponse": "Ratatouille",
+   "leurres": [
+    "Kung Fu Panda",
+    "Le Monde de Nemo",
+    "Là-haut"
+   ],
+   "source": "La devise du chef Gusteau"
+  },
+  {
+   "id": "rp23",
+   "replique": "Souviens-toi qui tu es.",
+   "question": "Qui a dit ça ?",
+   "reponse": "Mufasa",
+   "leurres": [
+    "Rafiki",
+    "Simba",
+    "Scar"
+   ],
+   "source": "À Simba, dans Le Roi lion"
+  },
+  {
+   "id": "rp24",
+   "replique": "Nom de Zeus !",
+   "question": "Qui a dit ça ?",
+   "reponse": "Doc Brown",
+   "leurres": [
+    "Marty McFly",
+    "Le capitaine Haddock",
+    "Gandalf"
+   ],
+   "source": "Dans Retour vers le futur"
+  },
+  {
+   "id": "rp25",
+   "replique": "Mille milliards de mille sabords !",
+   "question": "Qui a dit ça ?",
+   "reponse": "Le capitaine Haddock",
+   "leurres": [
+    "Obélix",
+    "Jack Sparrow",
+    "Le professeur Tournesol"
+   ],
+   "source": "Dans Tintin"
+  },
+  {
+   "id": "rp26",
+   "replique": "Ils sont fous, ces Romains !",
+   "question": "Qui a dit ça ?",
+   "reponse": "Obélix",
+   "leurres": [
+    "Astérix",
+    "Panoramix",
+    "Abraracourcix"
+   ],
+   "source": "Dans Astérix"
+  },
+  {
+   "id": "rp27",
+   "replique": "C'est pas faux !",
+   "question": "Qui a dit ça ?",
+   "reponse": "Perceval",
+   "leurres": [
+    "Karadoc",
+    "Le roi Arthur",
+    "Merlin"
+   ],
+   "source": "Dans la série Kaamelott"
+  },
+  {
+   "id": "rp28",
+   "replique": "Salut, moi c'est Olaf, et j'aime les gros câlins !",
+   "question": "De quel film ?",
+   "reponse": "La Reine des neiges",
+   "leurres": [
+    "Raiponce",
+    "L'Âge de glace",
+    "Vaiana"
+   ],
+   "source": "Olaf le bonhomme de neige"
+  },
+  {
+   "id": "rp29",
+   "replique": "Pas de capes !",
+   "question": "Qui a dit ça ?",
+   "reponse": "Edna Mode",
+   "leurres": [
+    "Mr. Indestructible",
+    "Frozone",
+    "Syndrome"
+   ],
+   "source": "Dans Les Indestructibles"
+  },
+  {
+   "id": "rp30",
+   "replique": "Banana !",
+   "question": "Qui a dit ça ?",
+   "reponse": "Les Minions",
+   "leurres": [
+    "Les Lapins Crétins",
+    "Les Schtroumpfs",
+    "Les pingouins de Madagascar"
+   ],
+   "source": "Dans Moi, moche et méchant"
+  },
+  {
+   "id": "rp31",
+   "replique": "Adriaaaane !",
+   "question": "Qui a dit ça ?",
+   "reponse": "Rocky Balboa",
+   "leurres": [
+    "Rambo",
+    "Terminator",
+    "Superman"
+   ],
+   "source": "Sylvester Stallone dans Rocky"
+  },
+  {
+   "id": "rp32",
+   "replique": "On ne voit bien qu'avec le cœur. L'essentiel est invisible pour les yeux.",
+   "question": "De quel livre ?",
+   "reponse": "Le Petit Prince",
+   "leurres": [
+    "Les Misérables",
+    "Le Petit Nicolas",
+    "Alice au pays des merveilles"
+   ],
+   "source": "Le renard, chez Saint-Exupéry"
+  },
+  {
+   "id": "rp33",
+   "replique": "Ich bin ein Berliner.",
+   "question": "Qui a dit ça ?",
+   "reponse": "John F. Kennedy",
+   "leurres": [
+    "Charles de Gaulle",
+    "Barack Obama",
+    "Winston Churchill"
+   ],
+   "source": "À Berlin, en 1963"
+  },
+  {
+   "id": "rp34",
+   "replique": "I have a dream.",
+   "question": "Qui a dit ça ?",
+   "reponse": "Martin Luther King",
+   "leurres": [
+    "Nelson Mandela",
+    "Barack Obama",
+    "Gandhi"
+   ],
+   "source": "À Washington, en 1963"
+  },
+  {
+   "id": "rp35",
+   "replique": "C'est un petit pas pour l'homme, mais un bond de géant pour l'humanité.",
+   "question": "Qui a dit ça ?",
+   "reponse": "Neil Armstrong",
+   "leurres": [
+    "Youri Gagarine",
+    "Thomas Pesquet",
+    "Christophe Colomb"
+   ],
+   "source": "Premier pas sur la Lune, en 1969"
+  },
+  {
+   "id": "rp36",
+   "replique": "Je vous ai compris !",
+   "question": "Qui a dit ça ?",
+   "reponse": "Charles de Gaulle",
+   "leurres": [
+    "François Mitterrand",
+    "Jacques Chirac",
+    "Napoléon"
+   ],
+   "source": "À Alger, en 1958"
+  },
+  {
+   "id": "rp37",
+   "replique": "Eurêka !",
+   "question": "Qui a dit ça ?",
+   "reponse": "Archimède",
+   "leurres": [
+    "Pythagore",
+    "Albert Einstein",
+    "Isaac Newton"
+   ],
+   "source": "« J'ai trouvé ! », dans son bain, selon la légende"
+  },
+  {
+   "id": "rp38",
+   "replique": "Je pense, donc je suis.",
+   "question": "Qui a dit ça ?",
+   "reponse": "René Descartes",
+   "leurres": [
+    "Victor Hugo",
+    "Voltaire",
+    "Socrate"
+   ],
+   "source": "Dans le Discours de la méthode"
+  }
+ ],
+ "emoji_stars": [
+  {
+   "id": "es01",
+   "categorie": "Film",
+   "emojis": "❄️👸⛄",
+   "indices": [
+    "Deux sœurs, un royaume gelé",
+    "Un bonhomme de neige qui adore l'été",
+    "Elsa et Anna"
+   ],
+   "reponse": "La Reine des neiges",
+   "leurres": [
+    "Raiponce",
+    "Vaiana",
+    "Rebelle"
+   ]
+  },
+  {
+   "id": "es02",
+   "categorie": "Film",
+   "emojis": "🟢👹🧅",
+   "indices": [
+    "Il vit dans un marais",
+    "Son meilleur ami est un âne bavard",
+    "Il épouse la princesse Fiona"
+   ],
+   "reponse": "Shrek",
+   "leurres": [
+    "Monstres et Cie",
+    "Hôtel Transylvanie",
+    "Le Grinch"
+   ]
+  },
+  {
+   "id": "es03",
+   "categorie": "Film",
+   "emojis": "🐻🐍🐯🌴",
+   "indices": [
+    "Un petit d'homme élevé par des loups",
+    "Un ours qui chante « Il en faut peu pour être heureux »",
+    "Mowgli"
+   ],
+   "reponse": "Le Livre de la jungle",
+   "leurres": [
+    "Tarzan",
+    "Le Roi lion",
+    "Madagascar"
+   ]
+  },
+  {
+   "id": "es04",
+   "categorie": "Film",
+   "emojis": "👠🎃🕛",
+   "indices": [
+    "Une fée marraine",
+    "Il faut partir avant minuit",
+    "Une pantoufle de verre"
+   ],
+   "reponse": "Cendrillon",
+   "leurres": [
+    "Blanche-Neige",
+    "La Belle au bois dormant",
+    "Raiponce"
+   ]
+  },
+  {
+   "id": "es05",
+   "categorie": "Film",
+   "emojis": "🌹🐃🏰",
+   "indices": [
+    "Une rose sous une cloche de verre",
+    "Une théière et un chandelier qui parlent",
+    "Belle tombe amoureuse d'un prince transformé"
+   ],
+   "reponse": "La Belle et la Bête",
+   "leurres": [
+    "La Petite Sirène",
+    "Cendrillon",
+    "Raiponce"
+   ]
+  },
+  {
+   "id": "es06",
+   "categorie": "Film",
+   "emojis": "⚔️🕰️🏰",
+   "indices": [
+    "Un chevalier et son écuyer",
+    "Ils voyagent du Moyen Âge à 1993",
+    "« Okaaaay ! »"
+   ],
+   "reponse": "Les Visiteurs",
+   "leurres": [
+    "Kaamelott",
+    "Les Bronzés",
+    "La Grande Vadrouille"
+   ]
+  },
+  {
+   "id": "es07",
+   "categorie": "Film",
+   "emojis": "🚗⚡🕰️",
+   "indices": [
+    "Une voiture qui roule à 88 miles à l'heure",
+    "Un savant fou aux cheveux blancs",
+    "Marty McFly"
+   ],
+   "reponse": "Retour vers le futur",
+   "leurres": [
+    "Fast and Furious",
+    "Cars",
+    "Men in Black"
+   ]
+  },
+  {
+   "id": "es08",
+   "categorie": "Film",
+   "emojis": "🎈🏠👴",
+   "indices": [
+    "Une maison qui s'envole",
+    "Un vieux monsieur et un jeune scout",
+    "Des milliers de ballons"
+   ],
+   "reponse": "Là-haut",
+   "leurres": [
+    "Le Voyage d'Arlo",
+    "Toy Story",
+    "Coco"
+   ]
+  },
+  {
+   "id": "es09",
+   "categorie": "Film",
+   "emojis": "💀🎸🌼",
+   "indices": [
+    "La fête des morts au Mexique",
+    "Un garçon qui rêve d'être musicien",
+    "Miguel et son arrière-arrière-grand-père"
+   ],
+   "reponse": "Coco",
+   "leurres": [
+    "Encanto",
+    "Vaiana",
+    "Ratatouille"
+   ]
+  },
+  {
+   "id": "es10",
+   "categorie": "Film",
+   "emojis": "🌊🛶🐓",
+   "indices": [
+    "Une jeune fille de Polynésie",
+    "Un demi-dieu nommé Maui",
+    "Elle doit rendre son cœur à Te Fiti"
+   ],
+   "reponse": "Vaiana",
+   "leurres": [
+    "La Petite Sirène",
+    "Lilo et Stitch",
+    "Pocahontas"
+   ]
+  },
+  {
+   "id": "es11",
+   "categorie": "Film",
+   "emojis": "🚗🏁⚡",
+   "indices": [
+    "Une course de voitures qui parlent",
+    "Une petite ville sur la route 66",
+    "Flash McQueen"
+   ],
+   "reponse": "Cars",
+   "leurres": [
+    "Planes",
+    "Fast and Furious",
+    "Speed Racer"
+   ]
+  },
+  {
+   "id": "es12",
+   "categorie": "Film",
+   "emojis": "🤖🌱🪐",
+   "indices": [
+    "Un petit robot seul sur une Terre pleine de déchets",
+    "Il tombe amoureux d'Eve",
+    "Une plante qu'il faut protéger"
+   ],
+   "reponse": "Wall-E",
+   "leurres": [
+    "Le Géant de fer",
+    "Les Nouveaux Héros",
+    "Robots"
+   ]
+  },
+  {
+   "id": "es13",
+   "categorie": "Film",
+   "emojis": "👻🚫📞",
+   "indices": [
+    "« Who you gonna call ? »",
+    "Des chasseurs de fantômes à New York",
+    "Un géant en guimauve"
+   ],
+   "reponse": "SOS Fantômes",
+   "leurres": [
+    "Casper",
+    "Men in Black",
+    "Beetlejuice"
+   ]
+  },
+  {
+   "id": "es14",
+   "categorie": "Film",
+   "emojis": "☂️👜🧹",
+   "indices": [
+    "Une nounou magique",
+    "Elle arrive en volant avec son parapluie",
+    "« Supercalifragilisticexpialidocious »"
+   ],
+   "reponse": "Mary Poppins",
+   "leurres": [
+    "Nanny McPhee",
+    "Le Magicien d'Oz",
+    "Matilda"
+   ]
+  },
+  {
+   "id": "es15",
+   "categorie": "Film",
+   "emojis": "🪵👃🤥",
+   "indices": [
+    "Un pantin de bois",
+    "Un grillon lui sert de conscience",
+    "Son nez s'allonge quand il ment"
+   ],
+   "reponse": "Pinocchio",
+   "leurres": [
+    "Toy Story",
+    "Shrek",
+    "Peter Pan"
+   ]
+  },
+  {
+   "id": "es16",
+   "categorie": "Film",
+   "emojis": "🍎👸⛏️",
+   "indices": [
+    "Une méchante reine et son miroir magique",
+    "Sept petits amis qui travaillent à la mine",
+    "Une pomme empoisonnée"
+   ],
+   "reponse": "Blanche-Neige et les Sept Nains",
+   "leurres": [
+    "Cendrillon",
+    "La Belle au bois dormant",
+    "Raiponce"
+   ]
+  },
+  {
+   "id": "es17",
+   "categorie": "Film",
+   "emojis": "🐶⚫⚪",
+   "indices": [
+    "Des chiots enlevés",
+    "Une méchante qui veut un manteau de fourrure",
+    "Cruella"
+   ],
+   "reponse": "Les 101 Dalmatiens",
+   "leurres": [
+    "La Belle et le Clochard",
+    "Rox et Rouky",
+    "Volt"
+   ]
+  },
+  {
+   "id": "es18",
+   "categorie": "Film",
+   "emojis": "🧚‍♂️🏴‍☠️🐊",
+   "indices": [
+    "Un garçon qui ne veut pas grandir",
+    "Une fée minuscule appelée Fée Clochette",
+    "Le capitaine Crochet"
+   ],
+   "reponse": "Peter Pan",
+   "leurres": [
+    "Pinocchio",
+    "Hook",
+    "Pirates des Caraïbes"
+   ]
+  },
+  {
+   "id": "es19",
+   "categorie": "Film",
+   "emojis": "♿🤝😂",
+   "indices": [
+    "Une histoire vraie à Paris",
+    "Un aristocrate et son aide à domicile",
+    "Omar Sy et François Cluzet"
+   ],
+   "reponse": "Intouchables",
+   "leurres": [
+    "Le Dîner de cons",
+    "Les Visiteurs",
+    "Bienvenue chez les Ch'tis"
+   ]
+  },
+  {
+   "id": "es20",
+   "categorie": "Film",
+   "emojis": "🐿️🌰🧊",
+   "indices": [
+    "Un écureuil qui court après son gland",
+    "Un mammouth, un paresseux et un tigre à dents de sabre",
+    "La préhistoire"
+   ],
+   "reponse": "L'Âge de glace",
+   "leurres": [
+    "Madagascar",
+    "Rio",
+    "Les Croods"
+   ]
+  },
+  {
+   "id": "es21",
+   "categorie": "Personnalité",
+   "emojis": "🎩👑⚔️",
+   "indices": [
+    "Né en Corse",
+    "Empereur des Français",
+    "La bataille d'Austerlitz"
+   ],
+   "reponse": "Napoléon Bonaparte",
+   "leurres": [
+    "Louis XIV",
+    "Charlemagne",
+    "Jules César"
+   ]
+  },
+  {
+   "id": "es22",
+   "categorie": "Personnalité",
+   "emojis": "🔬☢️🏅",
+   "indices": [
+    "Deux prix Nobel",
+    "Née en Pologne",
+    "Elle a découvert le radium"
+   ],
+   "reponse": "Marie Curie",
+   "leurres": [
+    "Simone Veil",
+    "Louis Pasteur",
+    "Coco Chanel"
+   ]
+  },
+  {
+   "id": "es23",
+   "categorie": "Personnalité",
+   "emojis": "👅🧠💡",
+   "indices": [
+    "Ses cheveux en bataille",
+    "Il tire la langue sur une photo célèbre",
+    "E = mc²"
+   ],
+   "reponse": "Albert Einstein",
+   "leurres": [
+    "Isaac Newton",
+    "Stephen Hawking",
+    "Galilée"
+   ]
+  },
+  {
+   "id": "es24",
+   "categorie": "Personnalité",
+   "emojis": "⚽🏆🇫🇷",
+   "indices": [
+    "Né à Marseille",
+    "Champion du monde en 1998",
+    "Un coup de tête en finale en 2006"
+   ],
+   "reponse": "Zinédine Zidane",
+   "leurres": [
+    "Kylian Mbappé",
+    "Michel Platini",
+    "Thierry Henry"
+   ]
+  },
+  {
+   "id": "es25",
+   "categorie": "Personnalité",
+   "emojis": "🎹👶🎼",
+   "indices": [
+    "Il compose dès l'âge de 5 ans",
+    "Né à Salzbourg, en Autriche",
+    "La Flûte enchantée"
+   ],
+   "reponse": "Mozart",
+   "leurres": [
+    "Beethoven",
+    "Chopin",
+    "Bach"
+   ]
+  },
+  {
+   "id": "es26",
+   "categorie": "Personnalité",
+   "emojis": "🎨🖼️😏",
+   "indices": [
+    "Peintre et inventeur italien",
+    "Il dessinait des machines volantes",
+    "La Joconde"
+   ],
+   "reponse": "Léonard de Vinci",
+   "leurres": [
+    "Michel-Ange",
+    "Picasso",
+    "Van Gogh"
+   ]
+  },
+  {
+   "id": "es27",
+   "categorie": "Personnalité",
+   "emojis": "🐍👑🇪🇬",
+   "indices": [
+    "Reine d'Égypte",
+    "Amoureuse de Jules César",
+    "Un serpent, selon la légende"
+   ],
+   "reponse": "Cléopâtre",
+   "leurres": [
+    "Néfertiti",
+    "Marie-Antoinette",
+    "Joséphine de Beauharnais"
+   ]
+  },
+  {
+   "id": "es28",
+   "categorie": "Personnalité",
+   "emojis": "🚀🌍🇫🇷",
+   "indices": [
+    "Il a vécu des mois dans la Station spatiale",
+    "Il a joué du saxophone en orbite",
+    "Astronaute français"
+   ],
+   "reponse": "Thomas Pesquet",
+   "leurres": [
+    "Neil Armstrong",
+    "Youri Gagarine",
+    "Jean-Loup Chrétien"
+   ]
+  },
+  {
+   "id": "es29",
+   "categorie": "Personnalité",
+   "emojis": "👗👜🌹",
+   "indices": [
+    "Créatrice de mode française",
+    "Le parfum N°5",
+    "La petite robe noire"
+   ],
+   "reponse": "Coco Chanel",
+   "leurres": [
+    "Christian Dior",
+    "Yves Saint Laurent",
+    "Édith Piaf"
+   ]
+  },
+  {
+   "id": "es30",
+   "categorie": "Personnalité",
+   "emojis": "✍️🔔📚",
+   "indices": [
+    "Poète et écrivain du XIXe siècle",
+    "Notre-Dame de Paris",
+    "Les Misérables"
+   ],
+   "reponse": "Victor Hugo",
+   "leurres": [
+    "Émile Zola",
+    "Molière",
+    "Jules Verne"
+   ]
+  },
+  {
+   "id": "es31",
+   "categorie": "Personnalité",
+   "emojis": "🎤🐦🌹",
+   "indices": [
+    "Surnommée « la Môme »",
+    "Petite par la taille, immense par la voix",
+    "La Vie en rose"
+   ],
+   "reponse": "Édith Piaf",
+   "leurres": [
+    "Dalida",
+    "Barbara",
+    "Mylène Farmer"
+   ]
+  },
+  {
+   "id": "es32",
+   "categorie": "Personnalité",
+   "emojis": "⚡🏃‍♂️🇯🇲",
+   "indices": [
+    "L'homme le plus rapide du monde",
+    "8 médailles d'or olympiques",
+    "Sa pose de l'éclair"
+   ],
+   "reponse": "Usain Bolt",
+   "leurres": [
+    "Carl Lewis",
+    "Mohamed Ali",
+    "Michael Phelps"
+   ]
+  },
+  {
+   "id": "es33",
+   "categorie": "Personnalité",
+   "emojis": "🎩🦯👞",
+   "indices": [
+    "Une star du cinéma muet",
+    "Petite moustache et chapeau melon",
+    "Charlot"
+   ],
+   "reponse": "Charlie Chaplin",
+   "leurres": [
+    "Buster Keaton",
+    "Laurel et Hardy",
+    "Louis de Funès"
+   ]
+  },
+  {
+   "id": "es34",
+   "categorie": "Personnalité",
+   "emojis": "🧤🕺🌙",
+   "indices": [
+    "Le roi de la pop",
+    "Un seul gant blanc pailleté",
+    "Le moonwalk"
+   ],
+   "reponse": "Michael Jackson",
+   "leurres": [
+    "Elvis Presley",
+    "Prince",
+    "Freddie Mercury"
+   ]
+  },
+  {
+   "id": "es35",
+   "categorie": "Personnalité",
+   "emojis": "🎭📜👨‍⚕️",
+   "indices": [
+    "Auteur de théâtre du XVIIe siècle",
+    "Le français est souvent appelé « la langue de… » lui",
+    "Le Malade imaginaire"
+   ],
+   "reponse": "Molière",
+   "leurres": [
+    "Racine",
+    "Victor Hugo",
+    "La Fontaine"
+   ]
+  },
+  {
+   "id": "es36",
+   "categorie": "Personnalité",
+   "emojis": "🧪🐕💉",
+   "indices": [
+    "Un savant français du XIXe siècle",
+    "Le vaccin contre la rage",
+    "Il a donné son nom à une méthode pour conserver le lait"
+   ],
+   "reponse": "Louis Pasteur",
+   "leurres": [
+    "Marie Curie",
+    "Albert Einstein",
+    "Charles Darwin"
+   ]
+  },
+  {
+   "id": "es37",
+   "categorie": "Personnalité",
+   "emojis": "🥋🥇🇫🇷",
+   "indices": [
+    "Plus de 2 mètres, plus de 130 kilos",
+    "Plus de 10 titres de champion du monde",
+    "Le judo"
+   ],
+   "reponse": "Teddy Riner",
+   "leurres": [
+    "Tony Parker",
+    "Kylian Mbappé",
+    "Antoine Dupont"
+   ]
+  },
+  {
+   "id": "es38",
+   "categorie": "Personnalité",
+   "emojis": "🐐🦁🐦",
+   "indices": [
+    "Il a écrit des fables avec des animaux",
+    "Le Corbeau et le Renard",
+    "La Cigale et la Fourmi"
+   ],
+   "reponse": "Jean de La Fontaine",
+   "leurres": [
+    "Molière",
+    "Charles Perrault",
+    "Victor Hugo"
+   ]
+  }
  ]
 }
