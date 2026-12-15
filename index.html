@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffd23f">
-<title>On fait quoi !</title>
+<title>Mauvais Perdant</title>
+<meta name="apple-mobile-web-app-title" content="Mauvais Perdant">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
 <style>
@@ -88,9 +89,9 @@ button:disabled{opacity:.45}
 </style>
 </head>
 <body>
-<main id="app"><div class="logo"><h1>On fait quoi !</h1><p class="muted">Chargement…</p></div></main>
+<main id="app"><div class="logo"><h1>Mauvais Perdant</h1><p class="muted">Chargement…</p></div></main>
 <script src="mqtt.min.js?v=1"></script>
-<script src="game.js?v=7"></script>
+<script src="game.js?v=8"></script>
 <script src="minis.js?v=3"></script>
 <script>
 {
@@ -123,7 +124,7 @@ const LOGO = `<svg viewBox="0 0 240 120" role="img" aria-label="Trois téléphon
 function accueil() {
   const nom = store.get('nom');
   $app.innerHTML = `
-    <div class="logo">${LOGO}<h1>On fait quoi !</h1><p class="muted">Le jeu de soirée où chacun joue sur son téléphone.</p></div>
+    <div class="logo">${LOGO}<h1>Mauvais Perdant</h1><p class="muted">Le jeu de soirée où chacun joue sur son téléphone.</p></div>
     ${erreur ? `<div class="err" role="alert">${esc(erreur)}</div>` : ''}
     <div class="card stack">
       <div><label for="nom">Ton prénom</label><input id="nom" maxlength="16" autocomplete="given-name" value="${esc(nom)}"></div>
@@ -551,7 +552,7 @@ function bandeau(txt) {
 }
 
 if (typeof mqtt === 'undefined' || typeof OFQ === 'undefined' || !window.MINIS) {
-  $app.innerHTML = '<div class="logo"><h1>On fait quoi !</h1><div class="err">Le jeu n\'a pas pu se charger. Recharge la page.</div></div>';
+  $app.innerHTML = '<div class="logo"><h1>Mauvais Perdant</h1><div class="err">Le jeu n\'a pas pu se charger. Recharge la page.</div></div>';
 } else accueil();
 }
 </script>

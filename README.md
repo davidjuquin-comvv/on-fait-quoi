@@ -1,4 +1,4 @@
-# On fait quoi !
+# Mauvais Perdant
 
 Jeu de soirée où chaque joueur utilise son téléphone : mimes, mots à faire deviner, chansons (sans extrait audio), culture générale et missions tous ensemble.
 
