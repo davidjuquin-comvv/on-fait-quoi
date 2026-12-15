@@ -40,13 +40,35 @@
       maitre.gain.value = 0.9;
       maitre.connect(ctx.destination);
     }
-    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+    // « suspended » au départ, « interrupted » sur iPhone après un appel ou une mise en veille.
+    if (ctx.state !== 'running' && ctx.state !== 'closed') ctx.resume().catch(() => {});
     charger();
     return ctx;
+  }
+
+  // iPhone : Web Audio se tait quand le bouton silencieux est activé (iOS < 17), ou tant
+  // qu'aucun son « média » ne joue. Un élément <audio> silencieux qui tourne en boucle fait
+  // passer le téléphone en mode lecture média, comme pour une vidéo : nos sons sortent alors.
+  let silence = null;
+  function silenceEnBoucle() {
+    if (!silence) {
+      const sr = 8000, n = sr / 2, b = new ArrayBuffer(44 + n * 2), v = new DataView(b);
+      const w = (o, t) => { for (let i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); };
+      w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true);
+      v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true);
+      v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+      silence = document.createElement('audio');
+      silence.src = URL.createObjectURL(new Blob([b], { type: 'audio/wav' }));
+      silence.loop = true;
+      silence.setAttribute('playsinline', '');
+      silence.setAttribute('aria-hidden', 'true');
+    }
+    if (silence.paused) { const p = silence.play(); if (p) p.catch(() => {}); }
   }
   function debloquer() {
     const c = contexte();
     if (!c) return;
+    if (!muet) silenceEnBoucle();
     // Un son vide joué pendant le toucher suffit à débloquer iOS.
     const b = c.createBuffer(1, 1, 22050), s = c.createBufferSource();
     s.buffer = b; s.connect(maitre); s.start(0);
@@ -82,9 +104,10 @@
     mime: 'solo', fais: 'solo', fredonne: 'solo', raconte: 'solo', reflexe: 'reflexe', blind: 'blind',
   };
 
-  // Attend le morceau (chargé dès le premier toucher), 1,5 s au plus.
-  function quandPret(f, limite = 1.5) {
+  // Attend le morceau (chargé dès le premier toucher), 3 s au plus.
+  function quandPret(f, limite = 3) {
     if (!pret()) return;
+    if (silence) silenceEnBoucle(); // au cas où le téléphone l'aurait mis en pause
     const demande = ctx.currentTime;
     const go = () => { if (pret() && morceau && ctx.currentTime - demande < limite) f(ctx.currentTime + 0.03); };
     if (morceau) go(); else if (chargement) chargement.then(go);
@@ -164,7 +187,7 @@
   function setMuet(v) {
     muet = !!v;
     try { localStorage.setItem('ofq-muet', muet ? '1' : '0'); } catch (e) {}
-    if (muet) stopSuspense();
+    if (muet) { stopSuspense(); if (silence) silence.pause(); }
   }
 
   root.SONS = {
