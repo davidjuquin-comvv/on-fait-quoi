@@ -3,50 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ffd23f">
+<meta name="theme-color" content="#0a1045">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <title>Mauvais Perdant</title>
 <meta name="apple-mobile-web-app-title" content="Mauvais Perdant">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#17140f);--ink:light-dark(#1d1a16,#fff6d8);--card:light-dark(#fffdf5,#262119);--acc:#ff4b3e;--sup:light-dark(#0b8f8f,#3fd0c9);--soft:light-dark(#00000014,#ffffff1c)}
+:root{color-scheme:dark;--bg:#0a1045;--ink:#ffffff;--card:#18226a;--line:#3a4aa8;--acc:#ff2d8d;--acc-d:#b3105d;--or:#ffc72c;--or-d:#c98a00;--nuit:#0b1240;--violet:#8a3dff;--cyan:#38b6ff;--sup:#8a3dff;--soft:#ffffff1f;--neon:0 0 18px #ff2d8d66,0 0 34px #8a3dff40}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+html{background:#060a2e}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#1d2a8a 0%,#0a1045 55%,#060a2e 100%) fixed var(--bg);color:var(--ink);font:17px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 main{max-width:520px;margin:0 auto;min-height:100%;padding:calc(18px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px}
 h1,h2,.big{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;margin:0}
-h1{font-size:52px;font-weight:800}
+h1{font-size:52px;font-weight:800;color:var(--or);text-shadow:0 3px 0 var(--acc-d),0 0 22px #ff2d8d80}
 h2{font-size:34px;font-weight:800}
 .big{font-size:40px;font-weight:800;text-align:center;overflow-wrap:anywhere}
 p{margin:0}
 .muted{opacity:.72;font-size:15px}
-.card{background:var(--card);border-radius:22px;padding:18px;box-shadow:0 4px 0 #0000001f}
+.card{background:var(--card);border-radius:22px;padding:18px;border:2px solid var(--line);box-shadow:0 6px 0 #050826}
 label{font-weight:800;font-size:15px;display:block;margin-bottom:6px}
-input{width:100%;font:inherit;font-size:20px;padding:12px 14px;border-radius:14px;border:3px solid var(--ink);background:var(--card);color:var(--ink)}
+input{width:100%;font:inherit;font-size:20px;padding:12px 14px;border-radius:14px;border:3px solid var(--line);background:var(--nuit);color:var(--ink)}
+input:focus{border-color:var(--cyan);box-shadow:0 0 0 4px #38b6ff40;outline:none}
 input.code{text-transform:uppercase;letter-spacing:.3em;text-align:center;font-weight:800}
-button{font:inherit;font-weight:800;font-size:19px;min-height:54px;padding:10px 16px;border-radius:16px;border:3px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;width:100%;box-shadow:0 4px 0 var(--ink);transition:transform .05s}
-button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
-button.go{background:var(--acc);color:#fff}
-button.alt{background:var(--sup);color:#fff}
-button.sel{background:var(--ink);color:var(--bg)}
+button{font:inherit;font-weight:800;font-size:19px;min-height:54px;padding:10px 16px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;width:100%;box-shadow:0 4px 0 #050826;transition:transform .05s}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #050826}
+button.go{background:linear-gradient(180deg,#ff4fa3,var(--acc));border-color:#ff8cc4;color:#fff;box-shadow:0 4px 0 var(--acc-d),0 0 20px #ff2d8d70;text-shadow:0 1px 0 #0003}
+button.go:active{box-shadow:0 1px 0 var(--acc-d),0 0 20px #ff2d8d70}
+button.alt{background:linear-gradient(180deg,#ffd95a,var(--or));border-color:#ffe48a;color:var(--nuit);box-shadow:0 4px 0 var(--or-d),0 0 18px #ffc72c55}
+button.alt:active{box-shadow:0 1px 0 var(--or-d)}
+button.sel{background:var(--or);border-color:#ffe48a;color:var(--nuit)}
 button:disabled{opacity:.45}
-:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
 .stack{display:grid;gap:10px}
 .logo{display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 0 4px;text-align:center}
-.logo svg{width:min(62vw,240px);height:auto}
-.code-big{font-family:"Baloo 2";font-weight:800;font-size:64px;letter-spacing:.18em;text-align:center;line-height:1}
+.logo-img{width:min(86vw,360px);height:auto;aspect-ratio:1;border-radius:32px;display:block;margin:0 auto;box-shadow:0 0 0 2px #ffffff14,0 0 30px #8a3dff66,0 0 60px #ff2d8d33}
+.logo-mini{width:min(40vw,150px);border-radius:24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.code-big{font-family:"Baloo 2";font-weight:800;font-size:64px;letter-spacing:.18em;text-align:center;line-height:1;color:var(--or);text-shadow:0 0 18px #ffc72c80}
 .players{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.players li{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);border-radius:14px;padding:10px 14px;font-weight:700}
+.players li{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px;font-weight:700}
 .players li.off{opacity:.45}
 .tag{font-size:13px;font-weight:800;background:var(--soft);border-radius:99px;padding:2px 10px;white-space:nowrap}
-.tag.ok{background:var(--sup);color:#fff}
+.tag.ok{background:var(--or);color:var(--nuit)}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800}
 .timer{font-family:"Baloo 2";font-weight:800;font-size:30px;min-width:3ch;text-align:right}
 .timer.low{color:var(--acc)}
-.mission{background:var(--ink);color:var(--bg);border-radius:26px;padding:26px 20px;text-align:center;display:grid;gap:10px}
+.mission{background:linear-gradient(145deg,#5b2bd6,#8a3dff 45%,#d1258a);color:#fff;box-shadow:var(--neon);border:2px solid #ffffff2a;border-radius:26px;padding:26px 20px;text-align:center;display:grid;gap:10px}
 .mission .kind{font-weight:800;text-transform:none;font-size:16px;opacity:.85}
-.secret{background:var(--acc);color:#fff;border-radius:26px;padding:26px 18px;text-align:center;display:grid;gap:10px}
+.secret{background:linear-gradient(160deg,#ff4fa3,var(--acc));color:#fff;box-shadow:0 0 24px #ff2d8d66;border-radius:26px;padding:26px 18px;text-align:center;display:grid;gap:10px}
 .interdits{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .interdits span{background:#ffffff33;border-radius:99px;padding:4px 12px;font-weight:800;text-decoration:line-through}
 .emojis{font-size:64px;text-align:center;line-height:1.2}
@@ -54,48 +63,49 @@ button:disabled{opacity:.45}
 .reflexe.vert{background:#18a558}
 .score{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}
 .podium{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;gap:8px;text-align:center;font-weight:800}
-.podium div{background:var(--card);border-radius:16px 16px 6px 6px;padding:10px 6px;overflow-wrap:anywhere}
-.podium .p1{background:var(--acc);color:#fff;padding-top:34px}
+.podium div{background:var(--card);border:2px solid var(--line);border-radius:16px 16px 6px 6px;padding:10px 6px;overflow-wrap:anywhere}
+.podium .p1{background:var(--or);border-color:#ffe48a;color:var(--nuit);padding-top:34px;box-shadow:0 0 22px #ffc72c66}
 .podium .p2{padding-top:20px}
 .err{background:var(--acc);color:#fff;border-radius:14px;padding:10px 14px;font-weight:700}
-.gain{font-family:"Baloo 2";font-weight:800;font-size:28px;text-align:center}
+.gain{font-family:"Baloo 2";font-weight:800;font-size:28px;text-align:center;color:var(--or)}
 .mg{display:grid;gap:12px}
 .mg-grid{display:grid;gap:8px}
 .g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
-.mg-cell{min-height:64px;padding:0;font-size:34px;display:grid;place-items:center;box-shadow:0 3px 0 var(--ink)}
+.mg-cell{min-height:64px;padding:0;font-size:34px;display:grid;place-items:center;box-shadow:0 3px 0 #050826}
 .g2 .mg-cell{min-height:96px}.g3 .mg-cell{aspect-ratio:1}
 .mg-cell.coul{border-color:#0000}
-.mg-cell.mem{filter:brightness(.55) saturate(.8)}.mg-cell.mem.on{filter:none;transform:scale(1.06);box-shadow:0 0 0 5px var(--ink)}
+.mg-cell.mem{filter:brightness(.55) saturate(.8)}.mg-cell.mem.on{filter:none;transform:scale(1.06);box-shadow:0 0 0 5px #fff,0 0 24px #fff}
 .mg-cell.bon{background:#2e9e48;color:#fff}.mg-cell.faux{background:var(--acc);opacity:.6}
-.mg-cell.dos{background:var(--ink)}.mg-cell.dos span{visibility:hidden}
+.mg-cell.dos{background:linear-gradient(145deg,#5b2bd6,#d1258a)}.mg-cell.dos span{visibility:hidden}
 .mg-cell.vide{background:var(--card)}.mg-cell.vert{background:#2e9e48}.mg-cell.rouge{background:#d7263d}
 .mg-cell.num{font-family:"Baloo 2";font-weight:800}
+.card.mg-mot{background:#fff;border-color:#fff}
 .mg-mot{font-family:"Baloo 2";font-weight:800;font-size:46px;text-align:center;letter-spacing:.04em}
 .mg-titre{font-family:"Baloo 2";font-weight:800;font-size:26px;text-align:center}
 .mg-info{text-align:center}
-.mg-nuage{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;font-size:40px;background:var(--card);border-radius:22px;padding:16px}
+.mg-nuage{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;font-size:40px;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px}
 .emo-inline{font-size:1.2em}
 .disque{font-size:72px;text-align:center;line-height:1;animation:tourne 3s linear infinite}
 @keyframes tourne{to{transform:rotate(360deg)}}
 .pochette{width:min(60vw,220px);aspect-ratio:1;border-radius:18px;margin:4px auto 0;display:block;box-shadow:0 4px 0 #0000003a}
 .credit{font-size:13px;opacity:.6;text-align:center}
 .cs-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:"Baloo 2";font-weight:800;font-size:22px}
-.cs-scene{display:grid;grid-template-columns:repeat(8,1fr);gap:0;border-radius:22px;padding:6px;border:3px solid var(--ink);touch-action:manipulation}
+.cs-scene{display:grid;grid-template-columns:repeat(8,1fr);gap:0;border-radius:22px;padding:6px;border:3px solid var(--line);touch-action:manipulation}
 .cs-cell{all:unset;aspect-ratio:1;display:grid;place-items:center;font-size:27px;line-height:1;cursor:pointer;border-radius:50%;user-select:none;-webkit-user-select:none}
 .cs-cell span{display:block;transform:rotate(var(--r)) scale(var(--s))}
-.cs-cell.trouve{box-shadow:inset 0 0 0 4px #ff4b3e;background:#ffffffb0}
+.cs-cell.trouve{box-shadow:inset 0 0 0 4px var(--acc);background:#ffffffb0}
 .cs-cell.rate{animation:rate .3s}
 @keyframes rate{0%,100%{transform:none}33%{transform:translateX(-4px)}66%{transform:translateX(4px)}}
-.bac-lettre{font-family:"Baloo 2";font-weight:800;font-size:84px;line-height:1;text-align:center}
+.bac-lettre{font-family:"Baloo 2";font-weight:800;font-size:84px;line-height:1;text-align:center;color:var(--or);text-shadow:0 0 22px #ffc72c80}
 .bac-stop{background:var(--acc);color:#fff;border-radius:14px;padding:10px 14px;font-weight:800;text-align:center}
 @media (prefers-reduced-motion:reduce){.cs-cell.rate{animation:none}}
 @media (prefers-reduced-motion:reduce){button{transition:none}.disque{animation:none}}
 </style>
 </head>
 <body>
-<main id="app"><div class="logo"><h1>Mauvais Perdant</h1><p class="muted">Chargement…</p></div></main>
+<main id="app"><div class="logo"><img class="logo-img" src="img/logo.jpg?v=1" width="1024" height="1024" alt="Mauvais Perdant : l’important c’est de participer… mais enfin presque !"><h1 class="sr">Mauvais Perdant</h1><p class="muted">Chargement…</p></div></main>
 <script src="mqtt.min.js?v=1"></script>
-<script src="game.js?v=9"></script>
+<script src="game.js?v=10"></script>
 <script src="minis.js?v=3"></script>
 <script>
 {
@@ -114,21 +124,12 @@ let engine = null, isHost = false, code = '';
 let erreur = '';
 let wake = null;
 
-const LOGO = `<svg viewBox="0 0 240 120" role="img" aria-label="Trois téléphones qui jouent ensemble">
-  <g stroke="currentColor" stroke-width="5" stroke-linejoin="round">
-    <rect x="18" y="28" width="56" height="86" rx="12" fill="#ff4b3e" transform="rotate(-12 46 71)"/>
-    <rect x="92" y="10" width="56" height="94" rx="12" fill="#fffdf5"/>
-    <rect x="166" y="28" width="56" height="86" rx="12" fill="#0b8f8f" transform="rotate(12 194 71)"/>
-  </g>
-  <text x="120" y="70" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="46" fill="#1d1a16">?</text>
-  <circle cx="42" cy="66" r="9" fill="#fff"/><circle cx="198" cy="66" r="9" fill="#fff"/>
-</svg>`;
 
 // ---------- écrans ----------
 function accueil() {
   const nom = store.get('nom');
   $app.innerHTML = `
-    <div class="logo">${LOGO}<h1>Mauvais Perdant</h1><p class="muted">Le jeu de soirée où chacun joue sur son téléphone.</p></div>
+    <div class="logo"><img class="logo-img" src="img/logo.jpg?v=1" width="1024" height="1024" alt="Mauvais Perdant : l’important c’est de participer… mais enfin presque !"><h1 class="sr">Mauvais Perdant</h1><p class="muted">Le jeu de soirée où chacun joue sur son téléphone.</p></div>
     ${erreur ? `<div class="err" role="alert">${esc(erreur)}</div>` : ''}
     <div class="card stack">
       <div><label for="nom">Ton prénom</label><input id="nom" maxlength="16" autocomplete="given-name" value="${esc(nom)}"></div>
@@ -157,7 +158,7 @@ function accueil() {
 }
 
 function attente(msg) {
-  $app.innerHTML = `<div class="logo">${LOGO}<h2>${esc(msg)}</h2></div>
+  $app.innerHTML = `<div class="logo"><img class="logo-img logo-mini" src="img/logo.jpg?v=1" alt=""><h2>${esc(msg)}</h2></div>
     <button id="annuler">Annuler</button>`;
   document.getElementById('annuler').onclick = reset;
 }
