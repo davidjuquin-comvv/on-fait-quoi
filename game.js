@@ -2,6 +2,7 @@
 // Il garde l'état complet et envoie à chaque joueur la vue qui le concerne.
 (function (root) {
   'use strict';
+  const { Humour } = typeof module !== 'undefined' && module.exports ? require('./humour.js') : root.HUMOUR;
 
   const MISSIONS = {
     mime:     { nom: 'Mime', solo: true, temps: 60, deck: 'mime',
@@ -203,6 +204,8 @@
       this.decks = {};
       this.timer = null;
       this.seq = 0;
+      this.humour = new Humour(this.rng);
+      this.mots = null; // annotations du classement final
       this.dernierActif = null;  // dernier joueur passé seul devant les autres
       this.dernierSolo = null;   // dernière mission chacun son tour
       this.totalSolo = {};       // combien de fois chaque mission chacun son tour est sortie
@@ -265,6 +268,7 @@
       this.total = this.seul ? SEUL_TOTAL : DUREES[this.duree];
       this.round = 0;
       this.titres = new Set();
+      this.humour.reset(); this.mots = null;
       this.ordreSeul = this.ordrePourSeul();
       this.sac = []; this.sacPlein = false;
       this.nextMission();
@@ -781,7 +785,7 @@
         if (m.type === 'replique') r.lignes.unshift('« ' + m.card.replique + ' »', m.card.source);
         if (m.type === 'blind') { r.titre = m.card.titre; r.reponse = null; r.lignes.unshift(m.card.artiste); r.cover = m.audio && m.audio.cover; }
         r.lignes.push(justes.length
-          ? this.seul ? 'Bien joué !' + (gains[justes[0][0]] > 1 ? ' Réponse rapide : +1 bonus.' : '') : justes.length + ' bonne' + (justes.length > 1 ? 's' : '') + ' réponse' + (justes.length > 1 ? 's' : '') + '. ' + nom(justes[0][0]) + ' a été le plus rapide (+1 bonus).'
+          ? this.seul ? 'Bien joué !' + (gains[justes[0][0]] > 1 ? ' Réponse rapide : +1 bonus.' : '') : justes.length + ' bonne' + (justes.length > 1 ? 's' : '') + ' réponse' + (justes.length > 1 ? 's' : '') + '. ' + nom(justes[0][0]) + ' a répondu en premier (+1 bonus).'
           : this.seul ? 'Raté !' : 'Personne n\'a trouvé.');
       } else if (m.type === 'bac') {
         const L = m.data.lettre.toLowerCase();
@@ -833,7 +837,7 @@
         if (this.seul) ok.forEach(([id, a]) => add(id, a.v.ms < 300 ? 3 : a.v.ms < 450 ? 2 : 1));
         const premiers = this.seul ? [] : podium(ok, (a) => a.v.ms);
         r.titre = this.seul ? (ok.length ? 'Ton temps : ' + ok[0][1].v.ms + ' ms' : 'Trop tôt !')
-          : ok.length ? (premiers.length > 1 ? liste(premiers) + ' ex aequo !' : nom(ok[0][0]) + ' est le plus rapide !') : 'Personne n\'a été assez rapide';
+          : ok.length ? (premiers.length > 1 ? liste(premiers) + ' ex aequo !' : nom(ok[0][0]) + ' dégaine en premier !') : 'Personne n\'a été assez rapide';
         if (this.seul) { r.lignes = []; }
         else {
         r.lignes = ok.map(([id, a]) => nom(id) + ' : ' + a.v.ms + ' ms');
@@ -842,6 +846,7 @@
       }
 
       Object.entries(gains).forEach(([id, n]) => { const p = this.byId(id); if (p) p.score += n; });
+      if (!this.seul) r.commentaire = this.humour.mission(m.type, gains, this.players);
       this.result = r;
       this.phase = 'result';
       this.broadcast();
@@ -860,6 +865,7 @@
     finish() {
       this.cancel(this.timer);
       this.phase = 'end';
+      this.mots = this.seul ? null : this.humour.fin(this.players);
       this.mission = null;
       this.broadcast();
     }
@@ -873,7 +879,7 @@
         players: this.players.map((x) => ({ id: x.id, name: x.name, score: x.score, online: x.online, host: x.host,
           aime: Object.values(x.gouts || {}).filter((g) => g === 1).length, evite: Object.values(x.gouts || {}).filter((g) => g === -1).length,
           answered: !!(m && m.answers[x.id] !== undefined) })),
-        result: this.result,
+        result: this.result, mots: this.phase === 'end' ? this.mots : undefined,
       };
       if (m) {
         const mv = { type: m.type, nom: m.nom, consigne: m.consigne, solo: m.solo, temps: m.temps, mini: m.mini, data: m.data,
