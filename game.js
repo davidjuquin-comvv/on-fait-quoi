@@ -78,6 +78,8 @@
     paires: ['🐶','🐱','🦊','🐸','🐵','🐼','🦁','🐷','🐙','🦄','🐝','🐢','🍕','🍓','⚽','🎸','🚀','🌈'],
     compte: [['🐱','🐶','🐭'],['🍎','🍌','🍇'],['⚽','🏀','🎾'],['🌸','🌻','🌵'],['🚗','🚲','🚌'],['⭐','🌙','☀️']],
   };
+  // Paquets dont la réponse peut se retrouver dans un autre jeu.
+  const REPONSES_UNIQUES = new Set(['chanson', 'emoji_chanson', 'blind_test', 'emoji_express', 'emoji_stars', 'chanteurs', 'films_series']);
   const SOLO = ['mime', 'fais', 'fredonne', 'raconte'];
   // Où sont les joueurs : même pièce, à distance en appel téléphonique, en appel vidéo, ou sans appel.
   // Le mime ne sort que si tout le monde est dans la même pièce. Sans appel, les missions chacun
@@ -200,8 +202,15 @@
       this.result = null;
       this.decks = {};
       this.timer = null;
-      this.soloIndex = 0;
       this.seq = 0;
+      this.dernierActif = null;  // dernier joueur passé seul devant les autres
+      this.dernierSolo = null;   // dernière mission chacun son tour
+      this.totalSolo = {};       // combien de fois chaque mission chacun son tour est sortie
+      this.derniersGroupe = [];  // dernières missions tous ensemble
+      this.titres = new Set();   // réponses déjà vues dans la partie, tous paquets confondus
+      // Cartes déjà sorties lors des parties précédentes : { paquet: [id] }, gardées par la page.
+      this.vues = opts.vues && typeof opts.vues === 'object' ? opts.vues : {};
+      this.surVue = opts.surVue || null;
     }
 
     // ---------- joueurs ----------
@@ -217,7 +226,8 @@
           // On accepte les retardataires : ils jouent à partir de la mission suivante.
         }
         if (this.players.length >= 12) return { error: 'La salle est pleine (12 joueurs).' };
-        p = { id: 'p' + (++this.seq), peer: peerId, name, score: 0, online: true, host: this.players.length === 0, gouts: nettoyerGouts(gouts) };
+        p = { id: 'p' + (++this.seq), peer: peerId, name, score: 0, online: true, host: this.players.length === 0, gouts: nettoyerGouts(gouts), faits: {},
+              tours: this.players.length ? Math.min(...this.players.map((x) => x.tours)) : 0 }; // un retardataire n'a pas de tours à rattraper
         this.players.push(p);
       }
       this.broadcast();
@@ -254,7 +264,7 @@
       this.players.forEach((p) => (p.score = 0));
       this.total = this.seul ? SEUL_TOTAL : DUREES[this.duree];
       this.round = 0;
-      this.soloIndex = 0;
+      this.titres = new Set();
       this.ordreSeul = this.ordrePourSeul();
       this.sac = []; this.sacPlein = false;
       this.nextMission();
@@ -262,8 +272,28 @@
 
     draw(deckName) {
       const cle = deckName + '/' + this.age;
-      if (!this.decks[cle] || !this.decks[cle].length) this.decks[cle] = shuffle(this.cartes(deckName), this.rng);
-      return this.decks[cle].pop();
+      const vues = Array.isArray(this.vues[deckName]) ? this.vues[deckName] : (this.vues[deckName] = []);
+      if (!this.decks[cle] || !this.decks[cle].length) {
+        const toutes = this.cartes(deckName);
+        let neuves = toutes.filter((c) => !vues.includes(c.id));
+        if (!neuves.length) { // tout est passé : on repart avec le paquet entier
+          const ids = new Set(toutes.map((c) => c.id));
+          this.vues[deckName] = vues.filter((id) => !ids.has(id));
+          neuves = toutes;
+        }
+        this.decks[cle] = shuffle(neuves, this.rng);
+      }
+      const paquet = this.decks[cle];
+      // Une même chanson ou un même film existe dans plusieurs jeux : on évite de le revoir dans la partie.
+      const titre = (c) => normaliser(c.titre || c.reponse || c.mot || c.texte || '');
+      let i = paquet.length - 1;
+      if (REPONSES_UNIQUES.has(deckName)) while (i > 0 && this.titres.has(titre(paquet[i]))) i--;
+      const carte = paquet.splice(i, 1)[0];
+      if (!carte) return carte;
+      if (REPONSES_UNIQUES.has(deckName)) this.titres.add(titre(carte));
+      this.vues[deckName].push(carte.id);
+      if (this.surVue) this.surVue(this.vues);
+      return carte;
     }
 
     // Cartes d'un paquet qui conviennent à l'âge choisi.
@@ -302,24 +332,36 @@
     listeSolo() { return (this.lieu === 'ecrit' ? SOLO_ECRIT : this.lieu === 'piece' ? SOLO : SOLO_DISTANCE).filter((t) => this.permis(t)); }
     baseGroupe() { return GROUPE.filter((t) => this.permis(t) && (t !== 'blind' || this.musique)); }
 
-    // Chacun son tour : prochain joueur dans l'ordre qui accepte au moins une mission solo.
+    // Chacun son tour : le joueur qui est passé le moins souvent, parmi ceux qui acceptent au moins
+    // une mission solo. Jamais deux fois de suite le même, sauf s'il est le seul.
     prochainActif(players) {
       const liste = this.listeSolo();
-      for (let k = 0; k < players.length; k++) {
-        const p = players[this.soloIndex % players.length];
-        this.soloIndex++;
-        if (liste.some((t) => gout(p, t) !== -1)) return p;
-      }
-      return null;
+      let ok = players.filter((p) => liste.some((t) => gout(p, t) !== -1));
+      if (ok.length > 1) ok = ok.filter((p) => p.id !== this.dernierActif);
+      if (!ok.length) return null;
+      const min = Math.min(...ok.map((p) => p.tours));
+      const p = ok.find((x) => x.tours === min);
+      p.tours++;
+      this.dernierActif = p.id;
+      return p;
     }
 
-    // Tirage pondéré : j'adore = 3 chances, ça me va = 1, pas pour moi = jamais.
+    // Mission du joueur : jamais celle de son dernier passage, et il fait le tour de toutes ses missions
+    // avant d'en refaire une (une mission adorée revient deux fois plus vite). Parmi celles qui restent,
+    // on évite celle que le groupe vient de voir, puis on prend celle qu'il a le moins vue.
     tirerSolo(p) {
-      const liste = this.listeSolo().filter((t) => gout(p, t) !== -1);
-      const poids = liste.map((t) => (gout(p, t) === 1 ? 3 : 1));
-      let r = this.rng() * poids.reduce((a, b) => a + b, 0);
-      for (let i = 0; i < liste.length; i++) { r -= poids[i]; if (r < 0) return liste[i]; }
-      return liste[liste.length - 1];
+      let liste = this.listeSolo().filter((t) => gout(p, t) !== -1);
+      const garder = (f) => { const l = liste.filter(f); if (l.length) liste = l; };
+      const moins = (f) => { const min = Math.min(...liste.map(f)); liste = liste.filter((t) => f(t) === min); };
+      garder((t) => t !== p.dernier);
+      moins((t) => ((p.faits[t] || 0) + 1) / (gout(p, t) === 1 ? 2 : 1));
+      garder((t) => t !== this.dernierSolo);
+      moins((t) => this.totalSolo[t] || 0);
+      const t = liste[Math.floor(this.rng() * liste.length)];
+      p.faits[t] = (p.faits[t] || 0) + 1;
+      this.totalSolo[t] = (this.totalSolo[t] || 0) + 1;
+      p.dernier = this.dernierSolo = t;
+      return t;
     }
 
     // Sac des missions tous ensemble, ajusté aux goûts des joueurs présents.
@@ -348,7 +390,15 @@
         const choix = aimes.length ? [...aimes, ...aimes, ...ok] : ok;
         base = base.map((t) => (gout(p, t) === -1 ? choix[Math.floor(this.rng() * choix.length)] : t));
       }
-      return shuffle(base, this.rng);
+      // Les doublons (2 quiz, 2 blind tests…) peuvent finir côte à côte en bout de liste : on remélange alors.
+      let ordre;
+      for (let essai = 0; essai < 20; essai++) {
+        const reste = shuffle(base, this.rng);
+        ordre = [];
+        while (reste.length) ordre.push(this.prendreEspace(reste, ordre.slice(-3)));
+        if (!ordre.some((t, i) => i && t === ordre[i - 1])) break;
+      }
+      return ordre;
     }
 
     // Missions tous ensemble : tirées dans un sac mélangé, pour qu'une mission ne revienne
@@ -364,7 +414,16 @@
         }
       }
       // Sac vide : l'organisateur n'a gardé que des missions chacun son tour et personne n'en veut.
-      return this.sac.shift() || 'quiz';
+      const t = this.prendreEspace(this.sac, this.derniersGroupe) || 'quiz';
+      this.derniersGroupe = [...this.derniersGroupe, t].slice(-3);
+      return t;
+    }
+
+    // Retire de la liste la première mission qui n'est pas parmi les 3 dernières, à défaut pas la dernière.
+    prendreEspace(liste, recentes) {
+      let i = liste.findIndex((t) => !recentes.includes(t));
+      if (i < 0) i = liste.findIndex((t) => t !== recentes[recentes.length - 1]);
+      return liste.splice(Math.max(0, i), 1)[0];
     }
 
     // Remplace un blind test sans extrait, si possible par un jeu gardé par l'organisateur.

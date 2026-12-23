@@ -23,7 +23,7 @@ Missions QCM sans audio ni vidéo :
 Inviter à distance : dans la salle, le bouton « 📨 Envoyer le lien d'invitation » partage un lien `?salle=CODE` (menu Partager du téléphone, sinon copie). Ce lien ouvre le jeu avec le code déjà rempli et un bouton « Rejoindre la salle ». Le logo n'est pas cliquable (pas de visionneuse d'image au toucher ou à l'appui long). Si le jeu ne démarre pas en 12 s, un message le dit au lieu de rester sur le logo.
 
 Mes jeux préférés : chaque joueur règle ses goûts sur son téléphone (bouton « ❤️ Mes jeux préférés » à l'accueil et dans la salle), gardés dans le téléphone (`localStorage` `ofq-gouts`). Pour chaque mission : 😍 J'adore, 🙂 Ça va, 🚫 Pas pour moi.
-- **Chacun son tour** : une mission 🚫 ne tombe jamais sur ce joueur ; une mission 😍 sort 3 fois plus souvent pour lui. Un joueur qui refuse toutes les missions solo passe son tour (une mission tous ensemble à la place).
+- **Chacun son tour** : une mission 🚫 ne tombe jamais sur ce joueur ; une mission 😍 revient deux fois plus vite pour lui. Un joueur qui refuse toutes les missions solo passe son tour (une mission tous ensemble à la place).
 - **Tous ensemble** : une mission refusée par plus de la moitié des joueurs est retirée ; une mission adorée par au moins la moitié sort deux fois plus.
 - **Partie seul** : les missions 🚫 sont remplacées, de préférence par des missions 😍.
 
@@ -36,3 +36,8 @@ Jeux à indices (`chanteurs` et `films_series` dans `cartes.json`) : 6 indices, 
 Mime et Fredonne : le joueur dont c'est le tour peut toucher « Je préfère le faire deviner avec des mots » (ou « raconter la chanson »). Il garde sa carte et le chrono repart à 60 s.
 
 Petit bac : l'écran de résultat montre les réponses de chacun, catégorie par catégorie, et reste affiché jusqu'à ce que l'organisateur lance la suite.
+
+Pas de répétition :
+- **Chacun son tour** : c'est toujours au joueur qui est passé le moins souvent. Il fait toutes ses missions (mime, fredonne…) avant d'en refaire une, et jamais deux fois de suite la même. Le groupe évite aussi de voir la même mission deux fois d'affilée quand c'est possible.
+- **Tous ensemble** : un jeu ne revient pas dans les 3 suivants, si assez de jeux sont gardés.
+- **Cartes** : une carte ne revient que quand tout son paquet est passé, même d'une soirée à l'autre (`ofq-vues` sur le téléphone de l'organisateur). Une même chanson ou un même film n'est pas repris par deux jeux dans une partie.
