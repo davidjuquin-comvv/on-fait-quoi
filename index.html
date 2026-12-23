@@ -153,7 +153,7 @@ setTimeout(function () {
 }, 12000);
 </script>
 <script src="mqtt.min.js?v=1"></script>
-<script src="game.js?v=16"></script>
+<script src="game.js?v=17"></script>
 <script src="minis.js?v=3"></script>
 <script src="sons.js?v=6"></script>
 <script>
@@ -193,6 +193,9 @@ const AGES = [
 const monAge = () => { const a = store.get('age'); return AGES.some(([k]) => k === a) ? a : 'famille'; };
 // Jeux retirés par l'organisateur, gardés sur son téléphone pour la prochaine soirée.
 function mesExclus() { try { const l = JSON.parse(store.get('exclus') || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
+// Cartes déjà sorties sur ce téléphone, pour ne pas les revoir d'une soirée à l'autre.
+function cartesVues() { try { const v = JSON.parse(store.get('vues') || '{}'); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; } catch (e) { return {}; } }
+const garderVues = (v) => store.set('vues', JSON.stringify(v));
 let jeuxOuverts = false;
 const TOUS_JEUX = FAMILLES_GOUTS.flatMap(([, l]) => l.map(([t]) => t));
 const horsLieu = (t) => (t === 'mime' && S.lieu !== 'piece') || (t === 'fredonne' && S.lieu === 'ecrit');
@@ -868,7 +871,7 @@ async function jouerSeul(n) {
   try { cards = await chargerCartes(); } catch (e) { erreur = 'Impossible de charger les cartes.'; return accueil(); }
   fermer();
   isHost = true; code = '';
-  engine = new OFQ.Engine({ cards, seul: true, age: monAge(), musique, send: (pid, msg) => { if (pid === 'local') message(msg); } });
+  engine = new OFQ.Engine({ cards, seul: true, age: monAge(), vues: cartesVues(), surVue: garderVues, musique, send: (pid, msg) => { if (pid === 'local') message(msg); } });
   engine.join('local', n, mesGouts());
   engine.start();
   garderEveille();
@@ -892,7 +895,7 @@ async function creer(n) {
     if (pret) return; // reconnexion : la partie continue
     pret = true; clearTimeout(echec);
     isHost = true;
-    engine = new OFQ.Engine({ cards, age: monAge(), exclus: mesExclus(), musique, send: (pid, msg) => {
+    engine = new OFQ.Engine({ cards, age: monAge(), vues: cartesVues(), surVue: garderVues, exclus: mesExclus(), musique, send: (pid, msg) => {
       if (pid === 'local') message(msg);
       else ecrire(TOPIC(c, pid), msg);
     }});
