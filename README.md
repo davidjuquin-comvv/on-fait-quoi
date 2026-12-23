@@ -37,6 +37,8 @@ Mime et Fredonne : le joueur dont c'est le tour peut toucher « Je préfère le 
 
 Petit bac : l'écran de résultat montre les réponses de chacun, catégorie par catégorie, et reste affiché jusqu'à ce que l'organisateur lance la suite.
 
+Classement : à égalité de points, les joueurs ont le même rang (« 1er ex aequo ») et la même marche du podium ; le rang suivant saute d'autant (1er, 1er, 3e). Dans les mini-jeux, même résultat = mêmes points.
+
 Pas de répétition :
 - **Chacun son tour** : c'est toujours au joueur qui est passé le moins souvent. Il fait toutes ses missions (mime, fredonne…) avant d'en refaire une, et jamais deux fois de suite la même. Le groupe évite aussi de voir la même mission deux fois d'affilée quand c'est possible.
 - **Tous ensemble** : un jeu ne revient pas dans les 3 suivants, si assez de jeux sont gardés.

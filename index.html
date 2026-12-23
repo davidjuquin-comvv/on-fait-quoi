@@ -71,10 +71,13 @@ button.muet{width:44px;min-height:44px;padding:0;font-size:20px;border-radius:50
 .reflexe{flex:1;min-height:60vh;border-radius:28px;display:grid;place-items:center;font-family:"Baloo 2";font-weight:800;font-size:40px;color:#fff;background:#d7263d;border:0;box-shadow:none;text-align:center;padding:20px}
 .reflexe.vert{background:#18a558}
 .score{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}
-.podium{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;gap:8px;text-align:center;font-weight:800}
+.podium{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:stretch;gap:8px;text-align:center;font-weight:800}
 .podium div{background:var(--card);border:2px solid var(--line);border-radius:16px 16px 6px 6px;padding:10px 6px;overflow-wrap:anywhere}
 .podium .p1{background:var(--or);border-color:#ffe48a;color:var(--nuit);padding-top:34px;box-shadow:0 0 22px #ffc72c66}
-.podium .p2{padding-top:20px}
+.rang{color:var(--or);margin-right:4px}
+.podium .rang{color:inherit;font-size:14px;margin:0}
+.podium .p2{margin-top:22px}
+.podium .p3{margin-top:40px}
 .err{background:var(--acc);color:#fff;border-radius:14px;padding:10px 14px;font-weight:700}
 .replique{font-size:26px;font-weight:800;font-style:italic;text-align:center;line-height:1.25;overflow-wrap:anywhere}
 .indices{display:flex;flex-direction:column;gap:6px}
@@ -153,7 +156,7 @@ setTimeout(function () {
 }, 12000);
 </script>
 <script src="mqtt.min.js?v=1"></script>
-<script src="game.js?v=17"></script>
+<script src="game.js?v=18"></script>
 <script src="minis.js?v=3"></script>
 <script src="sons.js?v=6"></script>
 <script>
@@ -587,10 +590,18 @@ function tableauBac(r) {
     `<div class="bac-rep"><span>${esc(nom(x.id))}</span><span class="mot ${x.mot && !x.pts ? 'non' : ''}">${esc(x.mot || '—')}</span><span class="tag ${x.pts ? 'ok' : ''}">${x.pts ? '+' + x.pts : x.mot ? 'refusé' : '0'}</span></div>`).join('') : '<p class="muted">Pas de réponse</p>'}</section>`).join('');
 }
 
+// Classement : à égalité de points, même rang (1er ex aequo, 1er ex aequo, 3e). Entre ex aequo, ordre alphabétique.
+function classer(players) {
+  return players.map((p) => ({ ...p, rang: 1 + players.filter((x) => x.score > p.score).length, ex: players.filter((x) => x.score === p.score).length > 1 }))
+    .sort((a, b) => a.rang - b.rang || a.name.localeCompare(b.name, 'fr'));
+}
+const rangTxt = (p) => (p.rang === 1 ? '1er' : p.rang + 'e') + (p.ex ? ' ex aequo' : '');
+const ligneRang = (p) => `<span><strong class="rang">${rangTxt(p)}</strong> ${esc(p.name)}</span>`;
+
 function result() {
   const r = S.result, me = moi();
   const g = r.gains[S.me] || 0;
-  const classement = [...S.players].sort((a, b) => b.score - a.score);
+  const classement = classer(S.players);
   return `${entete()}
     <div class="mission"><span class="kind">${esc(S.mission.nom)}</span><div class="big" style="font-size:32px">${esc(r.titre)}</div>
       ${r.cover ? `<img class="pochette" src="${esc(r.cover)}" alt="">` : ''}
@@ -599,7 +610,7 @@ function result() {
     ${r.bac ? tableauBac(r) : ''}
     ${r.type === 'blind' ? '<p class="credit">Extrait musical : Deezer</p>' : ''}
     <div class="gain">${g > 0 ? '+' + g + ' pour toi !' : g < 0 ? g + ' pour toi' : 'Pas de point pour toi'}</div>
-    ${S.seul ? `<p class="gain" style="font-size:22px">Score : ${me.score} pt</p>` : `<ul class="players">${classement.map((p, i) => `<li class="${p.online ? '' : 'off'}"><span>${i + 1}. ${esc(p.name)}</span><span class="tag ${r.gains[p.id] > 0 ? 'ok' : ''}">${p.score} pt${r.gains[p.id] ? ' (' + (r.gains[p.id] > 0 ? '+' : '') + r.gains[p.id] + ')' : ''}</span></li>`).join('')}</ul>`}
+    ${S.seul ? `<p class="gain" style="font-size:22px">Score : ${me.score} pt</p>` : `<ul class="players">${classement.map((p) => `<li class="${p.online ? '' : 'off'}">${ligneRang(p)}<span class="tag ${r.gains[p.id] > 0 ? 'ok' : ''}">${p.score} pt${r.gains[p.id] ? ' (' + (r.gains[p.id] > 0 ? '+' : '') + r.gains[p.id] + ')' : ''}</span></li>`).join('')}</ul>`}
     ${r.bac && !S.seul ? `<p class="muted" style="text-align:center">Prenez le temps de comparer. ${S.host ? 'La partie reprend quand tu touches le bouton.' : esc((S.players.find((p) => p.host) || {}).name || 'L\'organisateur') + ' lancera la suite.'}</p>` : ''}
     ${S.host ? '<button class="go" data-act="suivant">Mission suivante</button>' : r.bac ? '' : '<p class="muted" style="text-align:center">La mission suivante arrive…</p>'}`;
 }
@@ -615,11 +626,16 @@ function end() {
         <p>${nouveau ? 'Nouveau record !' : 'Ton record : ' + best + ' pt'}</p></div>
       <button class="go" id="encore">Rejouer seul</button><button id="quitter">Retour à l'accueil</button>`;
   }
-  const c = [...S.players].sort((a, b) => b.score - a.score);
-  const pod = (p, k) => p ? `<div class="${k}">${esc(p.name)}<br>${p.score} pt</div>` : '<div style="visibility:hidden"></div>';
-  return `<div class="logo"><h1>Fin de partie !</h1><p class="muted">${c[0] && c[1] && c[0].score === c[1].score ? 'Égalité en tête !' : esc(c[0] ? c[0].name : '') + ' gagne !'}</p></div>
-    <div class="podium">${pod(c[1], 'p2')}${pod(c[0], 'p1')}${pod(c[2], 'p3')}</div>
-    <ul class="players">${c.map((p, i) => `<li><span>${i + 1}. ${esc(p.name)}</span><span class="tag">${p.score} pt</span></li>`).join('')}</ul>
+  const c = classer(S.players);
+  // Une marche par rang : les ex aequo sont ensemble sur la même.
+  const pod = (rang) => {
+    const l = c.filter((p) => p.rang === rang);
+    return l.length ? `<div class="p${rang}"><span class="rang">${rangTxt(l[0])}</span>${l.map((p) => `<br>${esc(p.name)}`).join('')}<br>${l[0].score} pt</div>` : '<div style="visibility:hidden"></div>';
+  };
+  const tete = c.filter((p) => p.rang === 1).map((p) => p.name);
+  return `<div class="logo"><h1>Fin de partie !</h1><p class="muted">${esc(tete.join(', ').replace(/, ([^,]*)$/, ' et $1'))} ${tete.length > 1 ? 'gagnent ex aequo !' : 'gagne !'}</p></div>
+    <div class="podium">${pod(2)}${pod(1)}${pod(3)}</div>
+    <ul class="players">${c.map((p) => `<li>${ligneRang(p)}<span class="tag">${p.score} pt</span></li>`).join('')}</ul>
     ${S.host ? '<button class="go" data-act="rejouer">Revanche avec les mêmes joueurs</button>' : '<p class="muted" style="text-align:center">L\'organisateur peut lancer une revanche.</p>'}
     <button id="quitter">Quitter</button>`;
 }
