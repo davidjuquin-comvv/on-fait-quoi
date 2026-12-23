@@ -120,6 +120,22 @@ button.muet{width:44px;min-height:44px;padding:0;font-size:20px;border-radius:50
 .gout-choix button{min-height:46px;font-size:15px;padding:6px 4px;box-shadow:0 3px 0 #050826}
 .gout-choix button.oui{background:#2e9e48;border-color:#7be08f;color:#fff}
 .gout-choix button.non{background:var(--acc);border-color:#ff8cc4;color:#fff}
+.jeux{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.jeux button{font-size:15px;line-height:1.2;min-height:56px;padding:8px;text-align:left;box-shadow:0 3px 0 #050826}
+.jeux button[aria-pressed=true]{background:#1d5c3a;border-color:#7be08f}
+.jeux button[aria-pressed=false]{opacity:.6}
+.jeux-tete{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.jeux-tete p{font-weight:800}
+.jeux-tete button{width:auto;flex-shrink:0;min-height:44px;font-size:14px;padding:4px 12px;box-shadow:none;white-space:nowrap}
+.ages{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ages button{font-size:16px}
+select{width:100%;font:inherit;font-weight:700;min-height:54px;padding:10px 14px;border-radius:14px;border:3px solid var(--line);background:var(--nuit);color:var(--ink)}
+.indices.six span{font-size:18px;padding:5px 12px}
+.bac-cat{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px;display:grid;gap:6px}
+.bac-cat h3{margin:0;font-size:17px;color:var(--or)}
+.bac-rep{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr) auto;gap:8px;align-items:baseline}
+.bac-rep .mot{font-weight:800;overflow-wrap:anywhere}
+.bac-rep .non{text-decoration:line-through;opacity:.6}
 .bac-stop{background:var(--acc);color:#fff;border-radius:14px;padding:10px 14px;font-weight:800;text-align:center}
 @media (prefers-reduced-motion:reduce){.cs-cell.rate{animation:none}}
 @media (prefers-reduced-motion:reduce){button{transition:none}.disque{animation:none}}
@@ -137,9 +153,9 @@ setTimeout(function () {
 }, 12000);
 </script>
 <script src="mqtt.min.js?v=1"></script>
-<script src="game.js?v=15"></script>
+<script src="game.js?v=16"></script>
 <script src="minis.js?v=3"></script>
-<script src="sons.js?v=5"></script>
+<script src="sons.js?v=6"></script>
 <script>
 {
 const $app = document.getElementById('app');
@@ -162,10 +178,49 @@ let wake = null;
 // Pour chaque mission : 1 = j'adore, -1 = pas pour moi, rien = ça me va.
 const FAMILLES_GOUTS = [
   ['🎭 À toi de jouer devant les autres', [['mime','🤐'],['fais','🗣️'],['fredonne','🎵'],['raconte','📖']]],
-  ['❓ Questions', [['quiz','🧠'],['vf','✅'],['blind','🎧'],['emoji','🎶'],['express','🎬'],['replique','💬'],['stars','⭐']]],
+  ['❓ Questions', [['quiz','🧠'],['vf','⚖️'],['express','🎬'],['film','🍿'],['replique','💬'],['stars','⭐']]],
+  ['🎵 Musique', [['chanteur','🎤'],['blind','🎧'],['musique','🎼'],['emoji','🎶']]],
   ['👥 Entre nous', [['quidenous','👉'],['onde','〰️'],['bac','📝']]],
   ['⚡ Mini-jeux', [['reflexe','⚡'],['intrus','🔍'],['couleur','🎨'],['memoire','🧩'],['paires','🃏'],['compte','🔢'],['touche','🟩'],['cherche','🔎']]],
 ];
+// Âge des joueurs : règle les cartes tirées (voir AGES dans game.js).
+const AGES = [
+  ['famille', '👨‍👩‍👧 En famille', 'Tous les âges mélangés, sans les cartes réservées aux adultes.'],
+  ['enfants', '🧒 Enfants', 'Jusqu\'à 11 ans environ : cartes faciles, et plus de temps pour lire les indices.'],
+  ['ados', '🎧 Ados', 'De 12 à 17 ans environ : plus de musique et de séries récentes.'],
+  ['adultes', '🥂 Adultes', 'Avec les classiques des années 60 à 2000 et quelques cartes réservées aux adultes.'],
+];
+const monAge = () => { const a = store.get('age'); return AGES.some(([k]) => k === a) ? a : 'famille'; };
+// Jeux retirés par l'organisateur, gardés sur son téléphone pour la prochaine soirée.
+function mesExclus() { try { const l = JSON.parse(store.get('exclus') || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
+let jeuxOuverts = false;
+const TOUS_JEUX = FAMILLES_GOUTS.flatMap(([, l]) => l.map(([t]) => t));
+const horsLieu = (t) => (t === 'mime' && S.lieu !== 'piece') || (t === 'fredonne' && S.lieu === 'ecrit');
+function ecranJeux() {
+  const ex = S.exclus;
+  return `<h2>🎮 Les jeux de la partie</h2>
+    <p class="muted">Touche un jeu pour le retirer ou le remettre. Ton choix vaut pour toute la salle.</p>
+    ${FAMILLES_GOUTS.map(([titre, liste], i) => {
+      const tout = liste.every(([t]) => !ex.includes(t));
+      return `<div class="jeux-tete"><p>${titre}</p><button data-famille="${i}" aria-label="${tout ? 'Tout retirer' : 'Tout remettre'} : ${titre}">${tout ? 'Tout retirer' : 'Tout remettre'}</button></div>
+      <div class="jeux">${liste.map(([t, e]) => `<button data-jeu="${t}" aria-pressed="${!ex.includes(t)}">${ex.includes(t) ? '⬜' : '✅'} ${e} ${esc(OFQ.MISSIONS[t].nom)}${horsLieu(t) ? '<br><small>pas à distance</small>' : ''}</button>`).join('')}</div>`; }).join('')}
+    ${S.pret ? '' : '<div class="err" role="alert">Garde au moins un jeu pour pouvoir lancer la partie.</div>'}
+    <button class="go" data-jeux-ok>C'est bon !</button>`;
+}
+function bindJeux() {
+  const envoyer = (ex) => { store.set('exclus', JSON.stringify(ex)); const y = window.scrollY; act({ type: 'jeux', exclus: ex }); window.scrollTo(0, y); };
+  $app.querySelectorAll('[data-jeu]').forEach((b) => b.onclick = () => {
+    const t = b.dataset.jeu;
+    envoyer(S.exclus.includes(t) ? S.exclus.filter((x) => x !== t) : [...S.exclus, t]);
+  });
+  $app.querySelectorAll('[data-famille]').forEach((b) => b.onclick = () => {
+    const l = FAMILLES_GOUTS[b.dataset.famille][1].map(([t]) => t);
+    const tout = l.every((t) => !S.exclus.includes(t));
+    envoyer(tout ? [...S.exclus, ...l] : S.exclus.filter((t) => !l.includes(t)));
+  });
+  const ok = $app.querySelector('[data-jeux-ok]');
+  if (ok) ok.onclick = () => { jeuxOuverts = false; render(); window.scrollTo(0, 0); };
+}
 function mesGouts() { try { const g = JSON.parse(store.get('gouts') || '{}'); return g && typeof g === 'object' ? g : {}; } catch (e) { return {}; } }
 let goutsOuverts = false;
 function ecranGouts() {
@@ -213,6 +268,7 @@ function accueil() {
       ${codeLien ? '<button class="go" id="rejoindre-lien">Rejoindre la salle</button>' : ''}
       <button class="go" id="creer">Créer une partie à plusieurs</button>
       <button id="seul">Jouer seul</button>
+      <div><label for="age">Âge des joueurs</label><select id="age">${AGES.map(([k, lib]) => `<option value="${k}" ${monAge() === k ? 'selected' : ''}>${lib}</option>`).join('')}</select></div>
       <button id="gouts">❤️ Mes jeux préférés${resumeGouts(mesGouts()) ? ' · ' + resumeGouts(mesGouts()) : ''}</button>
     </div>
     <div class="card stack">
@@ -226,6 +282,7 @@ function accueil() {
     if (!n) { erreur = 'Écris ton prénom pour jouer.'; accueil(); return null; }
     store.set('nom', n); return n;
   };
+  document.getElementById('age').onchange = (e) => store.set('age', e.target.value);
   document.getElementById('creer').onclick = () => { const n = getNom(); if (n) creer(n); };
   document.getElementById('seul').onclick = () => { debloquerSon(); const n = getNom(); if (n) jouerSeul(n); };
   document.getElementById('gouts').onclick = () => { const x = document.getElementById('nom').value.trim(); if (x) store.set('nom', x); accueilGouts(); window.scrollTo(0, 0); };
@@ -248,7 +305,7 @@ function attente(msg) {
 
 function reset() {
   fermer(); stopMini(); clearTimeout(bacH); couperSon(); window.SONS.stopSuspense();
-  engine = null; isHost = false; S = null; goutsOuverts = false;
+  engine = null; isHost = false; S = null; goutsOuverts = false; jeuxOuverts = false;
   accueil();
 }
 
@@ -260,7 +317,7 @@ function stopMini() { if (mg) { try { mg.ctrl.stop(); } catch (e) {} clearTimeou
 
 function render() {
   if (!S) return;
-  if (S.phase !== 'lobby') goutsOuverts = false;
+  if (S.phase !== 'lobby') goutsOuverts = jeuxOuverts = false;
   const m = S.mission;
   const enJeu = S.phase === 'play' && m && m.mini && m.myAnswer === undefined;
   // Un mini-jeu en cours n'est pas redessiné quand les autres répondent.
@@ -284,6 +341,14 @@ function render() {
   if (S.phase === 'play' && m && m.ecrit && fe && Number(fe.dataset.round) === S.round) {
     const zi = document.getElementById('zind'); if (zi) zi.innerHTML = listeIndices(m, zi.dataset.vide);
     const ze = document.getElementById('zess'); if (ze) ze.innerHTML = listeEssais(m);
+    tick();
+    return;
+  }
+  // Jeux à indices : on n'ajoute que le nouvel indice, sans redessiner les réponses sous le doigt.
+  const zp = document.getElementById('zpas');
+  if (S.phase === 'play' && m && m.pas && m.myAnswer === undefined && zp && Number(zp.dataset.round) === S.round) {
+    zp.innerHTML = indicesPas(m);
+    const ec = document.getElementById('encours'); if (ec) ec.innerHTML = enCours();
     tick();
     return;
   }
@@ -315,6 +380,10 @@ const boutonMuet = () => {
 
 function lobby() {
   if (goutsOuverts) return ecranGouts();
+  if (jeuxOuverts && S.host) return ecranJeux();
+  const age = AGES.find(([k]) => k === S.age) || AGES[0];
+  const retires = TOUS_JEUX.filter((t) => S.exclus.includes(t));
+  const nbJeux = `${TOUS_JEUX.length - retires.length} jeux sur ${TOUS_JEUX.length}`;
   const dur = ['courte','normale','longue'];
   const lib = { courte:'Courte · 12 missions', normale:'Normale · 24 missions', longue:'Longue · 36 missions' };
   const lieux = { piece: '🛋️ Tous dans la même pièce', vocal: '📞 À distance, en appel téléphone', appel: '📹 À distance, en appel vidéo', ecrit: '💬 À distance, sans appel' };
@@ -331,15 +400,20 @@ function lobby() {
     <ul class="players">${S.players.map((p) => `<li class="${p.online ? '' : 'off'}"><span>${esc(p.name)}${p.id === S.me ? ' (toi)' : ''}</span><span>${p.aime || p.evite ? `<span class="tag">${p.aime ? '😍 ' + p.aime : ''}${p.aime && p.evite ? ' · ' : ''}${p.evite ? '🚫 ' + p.evite : ''}</span> ` : ''}${p.host ? '<span class="tag">organise</span>' : ''}</span></li>`).join('')}</ul>
     <button data-gouts-ouvrir>❤️ Mes jeux préférés</button>
     ${S.host ? `
+      <button class="alt" data-jeux-ouvrir>🎮 Choisir les jeux · ${nbJeux}</button>
+      <p style="font-weight:800;margin-bottom:0">Âge des joueurs</p>
+      <div class="ages" role="group" aria-label="Âge des joueurs">${AGES.map(([k, l]) => `<button data-age="${k}" class="${S.age === k ? 'sel' : ''}" aria-pressed="${S.age === k}">${l}</button>`).join('')}</div>
+      <p class="muted">${esc(age[2])}</p>
       <p style="font-weight:800;margin-bottom:0">Où êtes-vous ?</p>
       <div class="stack" role="group" aria-label="Où êtes-vous ?">${Object.keys(lieux).map((l) => `<button data-lieu="${l}" class="${S.lieu === l ? 'sel' : ''}">${lieux[l]}</button>`).join('')}</div>
       <p class="muted">${esc(AIDE_LIEU[S.lieu] || '')}</p>
       <p style="font-weight:800;margin-bottom:0">Durée</p>
       <div class="stack" role="group" aria-label="Durée">${dur.map((d) => `<button data-duree="${d}" class="${S.duree === d ? 'sel' : ''}">${lib[d]}</button>`).join('')}</div>
       <button data-muet aria-pressed="${window.SONS.estMuet()}">${window.SONS.estMuet() ? '🔇 Jingles et chrono sonore : coupés' : '🔊 Jingles et chrono sonore : activés'}</button>
-      <button class="go" data-act="start" ${S.players.length < 2 ? 'disabled' : ''}>Lancer la partie</button>
+      <button class="go" data-act="start" ${S.players.length < 2 || !S.pret ? 'disabled' : ''}>Lancer la partie</button>
+      ${S.pret ? '' : '<div class="err" role="alert">Aucun jeu possible avec ces réglages. Touche « Choisir les jeux » pour en remettre.</div>'}
       ${S.players.length < 2 ? '<p class="muted">Il faut au moins 2 joueurs pour une partie à plusieurs. Personne d\'autre ? Joue seul :</p><button id="seulsalle">Jouer seul</button>' : ''}`
-    : `<p class="muted" style="text-align:center">Partie ${esc(S.duree)} · ${esc(lieux[S.lieu] || '')}</p><p class="muted" style="text-align:center">${esc(AIDE_LIEU[S.lieu] || '')}</p><p class="muted" style="text-align:center">En attente du lancement par l'organisateur…</p>`}`;
+    : `<p class="muted" style="text-align:center">Partie ${esc(S.duree)} · ${esc(age[1])} · ${esc(lieux[S.lieu] || '')}</p><p class="muted" style="text-align:center">🎮 ${nbJeux}${retires.length ? '. Sans : ' + esc(retires.map((t) => OFQ.MISSIONS[t].nom).join(', ')) : ''}</p><p class="muted" style="text-align:center">${esc(AIDE_LIEU[S.lieu] || '')}</p><p class="muted" style="text-align:center">En attente du lancement par l'organisateur…</p>`}`;
 }
 const AIDE_LIEU = {
   piece: 'On se voit et on s\'entend : avec les mimes, et le blind test sur le téléphone de l\'organisateur.',
@@ -364,7 +438,7 @@ function play() {
   if (m.mini) return entete() + (m.myAnswer !== undefined
     ? `<div class="card big" style="font-size:30px">Terminé ! ${m.mini === 'chrono' ? (m.myAnswer.ok ? (m.myAnswer.ms / 1000).toFixed(1).replace('.', ',') + ' s' : 'Raté') : m.myAnswer.score + ' pt'}</div>${enCours()}`
     : `<div class="mg" id="mg" data-round="${S.round}"></div><div id="encours">${enCours()}</div>`);
-  return entete() + ({ quiz: choix, replique: choix, stars: choix, vf: choix, emoji: choix, express: choix, blind: choix, quidenous: vote, onde, reflexe, bac })[m.type](m);
+  return entete() + ({ quiz: choix, musique: choix, chanteur: choix, film: choix, replique: choix, stars: choix, vf: choix, emoji: choix, express: choix, blind: choix, quidenous: vote, onde, reflexe, bac })[m.type](m);
 }
 
 function listeIndices(m, vide) {
@@ -377,7 +451,7 @@ function listeEssais(m) {
 function soloActif(m) {
   const c = m.card || {};
   let secret = '';
-  if (m.type === 'mime') secret = `<div class="big">${esc(c.texte)}</div>`;
+  if (m.type === 'mime') secret = `<div class="big">${esc(c.texte)}</div>${m.mots ? '<p>Parle autant que tu veux, sans dire les mots de la carte.</p>' : ''}`;
   if (m.type === 'fais') secret = `<div class="big">${esc(c.mot)}</div><p>Mots interdits :</p><div class="interdits">${(c.interdits || []).map((x) => `<span>${esc(x)}</span>`).join('')}</div>`;
   if (m.type === 'fredonne' || m.type === 'raconte') secret = `<div class="big">${esc(c.titre)}</div><p>${esc(c.artiste)}</p>`;
   const autres = S.players.filter((p) => p.id !== S.me && p.online);
@@ -395,11 +469,12 @@ function soloActif(m) {
     <p style="font-weight:800">Qui a trouvé ?</p>
     <div class="row">${autres.map((p) => `<button class="alt" data-trouve="${esc(p.id)}">${esc(p.name)}</button>`).join('')}</div>
     <button data-trouve="">Personne</button>
-    ${m.type === 'fais' ? '<button class="go" data-act="interdit">J\'ai dit un mot interdit</button>' : ''}`;
+    ${m.type === 'fais' || (m.mots && m.type === 'mime') ? '<button class="go" data-act="interdit">J\'ai dit un mot interdit</button>' : ''}
+    ${!m.mots && (m.type === 'mime' || m.type === 'fredonne') ? `<button data-act="mots">🗣️ Je préfère ${m.type === 'mime' ? 'le faire deviner avec des mots' : 'raconter la chanson'}</button>` : ''}`;
 }
 
 function soloAutres(m) {
-  const verbe = { mime: 'mime', fais: 'fait deviner un mot', fredonne: 'fredonne une chanson', raconte: 'raconte une chanson' }[m.type];
+  const verbe = { mime: 'mime', fais: 'fait deviner un mot', fredonne: 'fredonne une chanson', raconte: 'raconte une chanson' }[!m.mots ? m.type : m.type === 'mime' ? 'fais' : 'raconte'];
   if (m.ecrit) {
     const quoi = { mime: 'Qu\'est-ce que ça mime ?', fais: 'Quel est le mot ?', raconte: 'Quel est le titre de la chanson ?' }[m.type];
     return `${entete()}
@@ -418,19 +493,23 @@ function enCours() {
   return `<p class="muted" style="text-align:center">${ok} / ${tot} ont répondu</p>`;
 }
 
+function indicesPas(m) {
+  const l = (m.card && m.card.indices) || [], reste = m.nbIndices - l.length;
+  return `<div class="indices ${m.nbIndices > 3 ? 'six' : ''}">${l.map((x) => `<span>${esc(x)}</span>`).join('')}</div>
+    ${m.myAnswer === undefined ? `<p class="muted" style="text-align:center;margin:0">${reste ? 'Encore ' + reste + ' indice' + (reste > 1 ? 's' : '') + ' · ' : ''}${m.enJeu} pt${m.enJeu > 1 ? 's' : ''} en jeu</p>` : ''}`;
+}
+
 function choix(m) {
   const c = m.card || {};
   const q = m.type === 'blind' ? blindEntete()
     : m.type === 'emoji' || m.type === 'express' ? (c.categorie ? `<p class="muted" style="text-align:center">${esc(c.categorie)}</p>` : '') + `<div class="emojis" aria-label="Emojis">${esc(c.emojis)}</div>`
     : m.type === 'replique' ? `<p class="muted" style="text-align:center;margin:0">${esc(c.question)}</p><div class="replique">« ${esc(c.replique)} »</div>`
-    : m.type === 'stars' ? `<p class="muted" style="text-align:center;margin:0">${esc(c.categorie)}</p><div class="emojis" aria-label="Emojis">${esc(c.emojis)}</div>
-      <div class="indices">${(c.indices || []).map((x) => `<span>${esc(x)}</span>`).join('')}</div>
-      ${m.myAnswer === undefined ? `<p class="muted" style="text-align:center;margin:0">${(c.indices || []).length < 3 ? 'Encore un indice dans quelques secondes · ' : ''}${Math.max(1, 4 - (c.indices || []).length)} pt${(c.indices || []).length < 3 ? 's' : ''} en jeu</p>` : ''}`
+    : m.pas ? `<p class="muted" style="text-align:center;margin:0">${esc(c.categorie)}</p>${c.emojis ? `<div class="emojis" aria-label="Emojis">${esc(c.emojis)}</div>` : ''}<div class="stack" id="zpas" data-round="${S.round}" aria-live="polite">${indicesPas(m)}</div>`
     : `<div class="big" style="font-size:28px">${esc(c.question || c.affirmation)}</div>`;
   const deja = m.myAnswer !== undefined;
   return `<div class="card stack">${q}</div>
     <div class="stack">${m.options.map((o) => `<button data-rep="${esc(o)}" class="${m.myAnswer === o ? 'sel' : ''}" ${deja ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>
-    ${enCours()}`;
+    <div id="encours">${enCours()}</div>`;
 }
 
 function blindEntete() {
@@ -499,6 +578,12 @@ function reflexe(m) {
   return `<button class="reflexe ${m.go ? 'vert' : ''}" id="reflexe">${m.go ? 'TOUCHE !' : 'Attends le vert…'}</button>`;
 }
 
+// Petit bac : toutes les réponses, catégorie par catégorie.
+function tableauBac(r) {
+  return r.bac.map(({ cat, reps }) => `<section class="bac-cat"><h3>${esc(cat)}</h3>${reps.length ? reps.map((x) =>
+    `<div class="bac-rep"><span>${esc(nom(x.id))}</span><span class="mot ${x.mot && !x.pts ? 'non' : ''}">${esc(x.mot || '—')}</span><span class="tag ${x.pts ? 'ok' : ''}">${x.pts ? '+' + x.pts : x.mot ? 'refusé' : '0'}</span></div>`).join('') : '<p class="muted">Pas de réponse</p>'}</section>`).join('');
+}
+
 function result() {
   const r = S.result, me = moi();
   const g = r.gains[S.me] || 0;
@@ -508,10 +593,12 @@ function result() {
       ${r.cover ? `<img class="pochette" src="${esc(r.cover)}" alt="">` : ''}
       ${r.reponse && r.reponse !== r.titre.replace('Réponse : ','') ? `<p>C'était : <strong>${esc(r.reponse)}</strong></p>` : ''}
       ${r.lignes.map((l) => `<p>${esc(l)}</p>`).join('')}</div>
+    ${r.bac ? tableauBac(r) : ''}
     ${r.type === 'blind' ? '<p class="credit">Extrait musical : Deezer</p>' : ''}
     <div class="gain">${g > 0 ? '+' + g + ' pour toi !' : g < 0 ? g + ' pour toi' : 'Pas de point pour toi'}</div>
     ${S.seul ? `<p class="gain" style="font-size:22px">Score : ${me.score} pt</p>` : `<ul class="players">${classement.map((p, i) => `<li class="${p.online ? '' : 'off'}"><span>${i + 1}. ${esc(p.name)}</span><span class="tag ${r.gains[p.id] > 0 ? 'ok' : ''}">${p.score} pt${r.gains[p.id] ? ' (' + (r.gains[p.id] > 0 ? '+' : '') + r.gains[p.id] + ')' : ''}</span></li>`).join('')}</ul>`}
-    ${S.host ? '<button class="go" data-act="suivant">Mission suivante</button>' : '<p class="muted" style="text-align:center">La mission suivante arrive…</p>'}`;
+    ${r.bac && !S.seul ? `<p class="muted" style="text-align:center">Prenez le temps de comparer. ${S.host ? 'La partie reprend quand tu touches le bouton.' : esc((S.players.find((p) => p.host) || {}).name || 'L\'organisateur') + ' lancera la suite.'}</p>` : ''}
+    ${S.host ? '<button class="go" data-act="suivant">Mission suivante</button>' : r.bac ? '' : '<p class="muted" style="text-align:center">La mission suivante arrive…</p>'}`;
 }
 
 function end() {
@@ -544,6 +631,10 @@ function bind() {
   const go = $app.querySelector('[data-gouts-ouvrir]');
   if (go) go.onclick = () => { goutsOuverts = true; render(); window.scrollTo(0, 0); };
   if (goutsOuverts && S && S.phase === 'lobby') bindGouts((g) => { act({ type: 'gouts', value: g }); render(); }, () => { goutsOuverts = false; render(); });
+  const jo = $app.querySelector('[data-jeux-ouvrir]');
+  if (jo) jo.onclick = () => { jeuxOuverts = true; render(); window.scrollTo(0, 0); };
+  if (jeuxOuverts && S && S.phase === 'lobby') bindJeux();
+  $app.querySelectorAll('[data-age]').forEach((b) => b.onclick = () => { store.set('age', b.dataset.age); act({ type: 'age', value: b.dataset.age }); });
   $app.querySelectorAll('[data-duree]').forEach((b) => b.onclick = () => act({ type: 'duree', value: b.dataset.duree }));
   $app.querySelectorAll('[data-lieu]').forEach((b) => b.onclick = () => act({ type: 'lieu', value: b.dataset.lieu }));
   [['find', 'ind', 'indice'], ['fdev', 'dev', 'devine']].forEach(([fid, iid, type]) => {
@@ -640,6 +731,7 @@ function recevoir(state) {
   if (state.mission && state.mission.go && !(avant && avant.mission && avant.mission.go && avant.round === state.round)) goSeenAt = performance.now();
   S = state;
   render();
+  if (state.phase === 'result' && state.result && state.result.bac && !(avant && avant.phase === 'result')) window.scrollTo(0, 0);
   gererSon();
   ambiance(avant, state);
 }
@@ -654,7 +746,9 @@ function ambiance(avant, st) {
   if (nouvelle('intro') && m) sons.jingle(m.type);
   // Pas de tic-tac sur le blind test (on écoute l'extrait) ni sur Réflexe (pas de chrono).
   const chrono = m && m.endsAt && m.type !== 'blind' && m.type !== 'reflexe';
-  if (nouvelle('play') && chrono) sons.suspense(m.endsAt - offset);
+  // Le chrono peut changer en route (STOP au petit bac, mime remplacé par des mots) : la musique se recale.
+  const recale = st.phase === 'play' && avant && avant.phase === 'play' && avant.round === st.round && avant.mission.endsAt !== m.endsAt;
+  if ((nouvelle('play') || recale) && chrono) sons.suspense(m.endsAt - offset);
   if (avant && avant.phase === 'play' && st.phase !== 'play') {
     const am = avant.mission;
     if (am && am.endsAt && am.type !== 'blind' && am.type !== 'reflexe' && st.phase === 'result')
@@ -749,7 +843,7 @@ let attenteHote = null;  // minuteur « salle introuvable »
 
 let cartes = null;
 async function chargerCartes() {
-  if (!cartes) cartes = await (await fetch('cartes.json?v=2')).json();
+  if (!cartes) cartes = await (await fetch('cartes.json?v=3')).json();
   return cartes;
 }
 
@@ -774,7 +868,7 @@ async function jouerSeul(n) {
   try { cards = await chargerCartes(); } catch (e) { erreur = 'Impossible de charger les cartes.'; return accueil(); }
   fermer();
   isHost = true; code = '';
-  engine = new OFQ.Engine({ cards, seul: true, musique, send: (pid, msg) => { if (pid === 'local') message(msg); } });
+  engine = new OFQ.Engine({ cards, seul: true, age: monAge(), musique, send: (pid, msg) => { if (pid === 'local') message(msg); } });
   engine.join('local', n, mesGouts());
   engine.start();
   garderEveille();
@@ -798,7 +892,7 @@ async function creer(n) {
     if (pret) return; // reconnexion : la partie continue
     pret = true; clearTimeout(echec);
     isHost = true;
-    engine = new OFQ.Engine({ cards, musique, send: (pid, msg) => {
+    engine = new OFQ.Engine({ cards, age: monAge(), exclus: mesExclus(), musique, send: (pid, msg) => {
       if (pid === 'local') message(msg);
       else ecrire(TOPIC(c, pid), msg);
     }});

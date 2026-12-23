@@ -76,7 +76,7 @@
     solo: 48.24, reflexe: 15.6, blind: 30.96, fin: 61.68,
   };
   const FAMILLE = {
-    quiz: 'question', replique: 'question', stars: 'question', emoji: 'question', express: 'question', quidenous: 'question', onde: 'question', vf: 'vraifaux',
+    quiz: 'question', musique: 'question', chanteur: 'question', film: 'question', replique: 'question', stars: 'question', emoji: 'question', express: 'question', quidenous: 'question', onde: 'question', vf: 'vraifaux',
     bac: 'bac', couleur: 'couleurs', memoire: 'couleurs',
     intrus: 'arcade', paires: 'arcade', compte: 'arcade', touche: 'arcade', cherche: 'arcade',
     mime: 'solo', fais: 'solo', fredonne: 'solo', raconte: 'solo', reflexe: 'reflexe', blind: 'blind',
