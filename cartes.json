@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "langue": "fr",
  "public": "tout public",
  "mime": [
@@ -162,6 +162,217 @@
   {
    "id": "mi40",
    "texte": "Un pirate"
+  },
+  {
+   "id": "mi41",
+   "texte": "Un influenceur qui se filme"
+  },
+  {
+   "id": "mi42",
+   "texte": "Quelqu'un qui n'a plus de batterie"
+  },
+  {
+   "id": "mi43",
+   "texte": "Jouer à un jeu vidéo"
+  },
+  {
+   "id": "mi44",
+   "texte": "Danser comme sur TikTok"
+  },
+  {
+   "id": "mi45",
+   "texte": "Faire une visio avec la caméra coupée",
+   "pour": "ag"
+  },
+  {
+   "id": "mi46",
+   "texte": "Un livreur de pizza"
+  },
+  {
+   "id": "mi47",
+   "texte": "Rater sa mise à jour de téléphone",
+   "pour": "ag"
+  },
+  {
+   "id": "mi48",
+   "texte": "Chercher du réseau"
+  },
+  {
+   "id": "mi49",
+   "texte": "Essayer un casque de réalité virtuelle",
+   "pour": "ag"
+  },
+  {
+   "id": "mi50",
+   "texte": "Faire de la trottinette électrique"
+  },
+  {
+   "id": "mi51",
+   "texte": "Un arbitre de foot"
+  },
+  {
+   "id": "mi52",
+   "texte": "Un gardien de but"
+  },
+  {
+   "id": "mi53",
+   "texte": "Kylian Mbappé qui marque un but"
+  },
+  {
+   "id": "mi54",
+   "texte": "Un judoka"
+  },
+  {
+   "id": "mi55",
+   "texte": "Faire de l'escalade"
+  },
+  {
+   "id": "mi56",
+   "texte": "Un skateur"
+  },
+  {
+   "id": "mi57",
+   "texte": "Un karatéka"
+  },
+  {
+   "id": "mi58",
+   "texte": "Un nageur qui plonge"
+  },
+  {
+   "id": "mi59",
+   "texte": "Marcher sur un Lego"
+  },
+  {
+   "id": "mi60",
+   "texte": "Se réveiller en retard"
+  },
+  {
+   "id": "mi61",
+   "texte": "Monter un meuble en kit",
+   "pour": "ag"
+  },
+  {
+   "id": "mi62",
+   "texte": "Un DJ"
+  },
+  {
+   "id": "mi63",
+   "texte": "Une rock star"
+  },
+  {
+   "id": "mi64",
+   "texte": "Un candidat de Koh-Lanta"
+  },
+  {
+   "id": "mi65",
+   "texte": "Un chef étoilé qui goûte un plat",
+   "pour": "ag"
+  },
+  {
+   "id": "mi66",
+   "texte": "Se faire piquer par un moustique"
+  },
+  {
+   "id": "mi67",
+   "texte": "Manger des spaghettis"
+  },
+  {
+   "id": "mi68",
+   "texte": "Manger quelque chose de trop piquant"
+  },
+  {
+   "id": "mi69",
+   "texte": "Ouvrir un cadeau décevant"
+  },
+  {
+   "id": "mi70",
+   "texte": "Prendre une douche froide"
+  },
+  {
+   "id": "mi71",
+   "texte": "Un bébé qui apprend à marcher"
+  },
+  {
+   "id": "mi72",
+   "texte": "Une grenouille"
+  },
+  {
+   "id": "mi73",
+   "texte": "Une poule qui pond"
+  },
+  {
+   "id": "mi74",
+   "texte": "Un crabe"
+  },
+  {
+   "id": "mi75",
+   "texte": "Une autruche"
+  },
+  {
+   "id": "mi76",
+   "texte": "Un paresseux"
+  },
+  {
+   "id": "mi77",
+   "texte": "Un chien qui veut sortir"
+  },
+  {
+   "id": "mi78",
+   "texte": "Un dinosaure"
+  },
+  {
+   "id": "mi79",
+   "texte": "Un vampire"
+  },
+  {
+   "id": "mi80",
+   "texte": "Une sirène"
+  },
+  {
+   "id": "mi81",
+   "texte": "Spider-Man"
+  },
+  {
+   "id": "mi82",
+   "texte": "Harry Potter qui lance un sort"
+  },
+  {
+   "id": "mi83",
+   "texte": "Un Minion"
+  },
+  {
+   "id": "mi84",
+   "texte": "Mario qui saute"
+  },
+  {
+   "id": "mi85",
+   "texte": "Essayer un jean trop petit",
+   "pour": "ag"
+  },
+  {
+   "id": "mi86",
+   "texte": "Passer un entretien d'embauche",
+   "pour": "g"
+  },
+  {
+   "id": "mi87",
+   "texte": "Assembler une poussette",
+   "pour": "g"
+  },
+  {
+   "id": "mi88",
+   "texte": "Un lundi matin au bureau",
+   "pour": "g"
+  },
+  {
+   "id": "mi89",
+   "texte": "Chercher ses lunettes sur sa tête",
+   "pour": "ag"
+  },
+  {
+   "id": "mi90",
+   "texte": "Se garer dans une toute petite place",
+   "pour": "ag"
   }
  ],
  "fais_deviner": [
@@ -524,13 +735,548 @@
     "couche",
     "biberon"
    ]
+  },
+  {
+   "id": "fd41",
+   "mot": "TikTok",
+   "interdits": [
+    "vidéo",
+    "téléphone",
+    "danse"
+   ]
+  },
+  {
+   "id": "fd42",
+   "mot": "Netflix",
+   "interdits": [
+    "série",
+    "film",
+    "télé"
+   ]
+  },
+  {
+   "id": "fd43",
+   "mot": "Selfie",
+   "interdits": [
+    "photo",
+    "téléphone",
+    "visage"
+   ]
+  },
+  {
+   "id": "fd44",
+   "mot": "Trottinette",
+   "interdits": [
+    "roue",
+    "électrique",
+    "rouler"
+   ]
+  },
+  {
+   "id": "fd45",
+   "mot": "Wifi",
+   "interdits": [
+    "Internet",
+    "box",
+    "connexion"
+   ]
+  },
+  {
+   "id": "fd46",
+   "mot": "Emoji",
+   "interdits": [
+    "smiley",
+    "message",
+    "visage"
+   ]
+  },
+  {
+   "id": "fd47",
+   "mot": "Influenceur",
+   "interdits": [
+    "Instagram",
+    "abonnés",
+    "vidéo"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "fd48",
+   "mot": "Batterie",
+   "interdits": [
+    "téléphone",
+    "charger",
+    "musique"
+   ]
+  },
+  {
+   "id": "fd49",
+   "mot": "Drone",
+   "interdits": [
+    "voler",
+    "caméra",
+    "hélice"
+   ]
+  },
+  {
+   "id": "fd50",
+   "mot": "Robot",
+   "interdits": [
+    "machine",
+    "métal",
+    "automatique"
+   ]
+  },
+  {
+   "id": "fd51",
+   "mot": "Manette",
+   "interdits": [
+    "jeu",
+    "console",
+    "boutons"
+   ]
+  },
+  {
+   "id": "fd52",
+   "mot": "Minecraft",
+   "interdits": [
+    "cubes",
+    "jeu",
+    "blocs"
+   ]
+  },
+  {
+   "id": "fd53",
+   "mot": "Pokémon",
+   "interdits": [
+    "Pikachu",
+    "attraper",
+    "cartes"
+   ]
+  },
+  {
+   "id": "fd54",
+   "mot": "YouTube",
+   "interdits": [
+    "vidéo",
+    "chaîne",
+    "regarder"
+   ]
+  },
+  {
+   "id": "fd55",
+   "mot": "Télétravail",
+   "interdits": [
+    "maison",
+    "bureau",
+    "ordinateur"
+   ],
+   "pour": "g"
+  },
+  {
+   "id": "fd56",
+   "mot": "Podcast",
+   "interdits": [
+    "écouter",
+    "émission",
+    "audio"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "fd57",
+   "mot": "Covoiturage",
+   "interdits": [
+    "voiture",
+    "trajet",
+    "partager"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "fd58",
+   "mot": "Mot de passe",
+   "interdits": [
+    "secret",
+    "code",
+    "compte"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "fd59",
+   "mot": "Burger",
+   "interdits": [
+    "pain",
+    "steak",
+    "frites"
+   ]
+  },
+  {
+   "id": "fd60",
+   "mot": "Sushi",
+   "interdits": [
+    "poisson",
+    "riz",
+    "Japon"
+   ]
+  },
+  {
+   "id": "fd61",
+   "mot": "Kebab",
+   "interdits": [
+    "pain",
+    "viande",
+    "sauce blanche"
+   ]
+  },
+  {
+   "id": "fd62",
+   "mot": "Pop-corn",
+   "interdits": [
+    "cinéma",
+    "maïs",
+    "film"
+   ]
+  },
+  {
+   "id": "fd63",
+   "mot": "Barbecue",
+   "interdits": [
+    "viande",
+    "feu",
+    "été"
+   ]
+  },
+  {
+   "id": "fd64",
+   "mot": "Raclette",
+   "interdits": [
+    "fromage",
+    "pommes de terre",
+    "hiver"
+   ]
+  },
+  {
+   "id": "fd65",
+   "mot": "Licorne",
+   "interdits": [
+    "cheval",
+    "corne",
+    "magie"
+   ]
+  },
+  {
+   "id": "fd66",
+   "mot": "Sirène",
+   "interdits": [
+    "poisson",
+    "queue",
+    "mer"
+   ]
+  },
+  {
+   "id": "fd67",
+   "mot": "Super-héros",
+   "interdits": [
+    "cape",
+    "pouvoirs",
+    "sauver"
+   ]
+  },
+  {
+   "id": "fd68",
+   "mot": "Fantôme",
+   "interdits": [
+    "drap",
+    "maison",
+    "peur"
+   ]
+  },
+  {
+   "id": "fd69",
+   "mot": "Princesse",
+   "interdits": [
+    "roi",
+    "château",
+    "robe"
+   ]
+  },
+  {
+   "id": "fd70",
+   "mot": "Dragon",
+   "interdits": [
+    "feu",
+    "voler",
+    "monstre"
+   ]
+  },
+  {
+   "id": "fd71",
+   "mot": "Toboggan",
+   "interdits": [
+    "glisser",
+    "jardin",
+    "enfants"
+   ]
+  },
+  {
+   "id": "fd72",
+   "mot": "Doudou",
+   "interdits": [
+    "peluche",
+    "dormir",
+    "bébé"
+   ]
+  },
+  {
+   "id": "fd73",
+   "mot": "Récréation",
+   "interdits": [
+    "école",
+    "cour",
+    "jouer"
+   ]
+  },
+  {
+   "id": "fd74",
+   "mot": "Bonhomme de neige",
+   "interdits": [
+    "carotte",
+    "hiver",
+    "froid"
+   ]
+  },
+  {
+   "id": "fd75",
+   "mot": "Trampoline",
+   "interdits": [
+    "sauter",
+    "rebondir",
+    "jardin"
+   ]
+  },
+  {
+   "id": "fd76",
+   "mot": "Kangourou",
+   "interdits": [
+    "Australie",
+    "poche",
+    "sauter"
+   ]
+  },
+  {
+   "id": "fd77",
+   "mot": "Girafe",
+   "interdits": [
+    "cou",
+    "long",
+    "Afrique"
+   ]
+  },
+  {
+   "id": "fd78",
+   "mot": "Pingouin",
+   "interdits": [
+    "froid",
+    "banquise",
+    "noir"
+   ]
+  },
+  {
+   "id": "fd79",
+   "mot": "Koala",
+   "interdits": [
+    "Australie",
+    "eucalyptus",
+    "arbre"
+   ]
+  },
+  {
+   "id": "fd80",
+   "mot": "Requin",
+   "interdits": [
+    "dents",
+    "mer",
+    "aileron"
+   ]
+  },
+  {
+   "id": "fd81",
+   "mot": "Koh-Lanta",
+   "interdits": [
+    "île",
+    "aventuriers",
+    "Denis Brogniart"
+   ]
+  },
+  {
+   "id": "fd82",
+   "mot": "The Voice",
+   "interdits": [
+    "chanter",
+    "fauteuil",
+    "coach"
+   ]
+  },
+  {
+   "id": "fd83",
+   "mot": "Tour Eiffel",
+   "interdits": [
+    "Paris",
+    "fer",
+    "monument"
+   ]
+  },
+  {
+   "id": "fd84",
+   "mot": "Notre-Dame",
+   "interdits": [
+    "Paris",
+    "cathédrale",
+    "incendie"
+   ]
+  },
+  {
+   "id": "fd85",
+   "mot": "Jeux olympiques",
+   "interdits": [
+    "sport",
+    "médaille",
+    "anneaux"
+   ]
+  },
+  {
+   "id": "fd86",
+   "mot": "Tour de France",
+   "interdits": [
+    "vélo",
+    "maillot jaune",
+    "étape"
+   ]
+  },
+  {
+   "id": "fd87",
+   "mot": "Karaoké",
+   "interdits": [
+    "chanter",
+    "micro",
+    "paroles"
+   ]
+  },
+  {
+   "id": "fd88",
+   "mot": "Escape game",
+   "interdits": [
+    "énigme",
+    "salle",
+    "sortir"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "fd89",
+   "mot": "Festival",
+   "interdits": [
+    "musique",
+    "concert",
+    "été"
+   ]
+  },
+  {
+   "id": "fd90",
+   "mot": "Impôts",
+   "interdits": [
+    "payer",
+    "État",
+    "argent"
+   ],
+   "pour": "g"
+  },
+  {
+   "id": "fd91",
+   "mot": "Belle-mère",
+   "interdits": [
+    "mari",
+    "femme",
+    "famille"
+   ],
+   "pour": "g"
+  },
+  {
+   "id": "fd92",
+   "mot": "Crédit",
+   "interdits": [
+    "banque",
+    "maison",
+    "rembourser"
+   ],
+   "pour": "g"
+  },
+  {
+   "id": "fd93",
+   "mot": "Contrôle technique",
+   "interdits": [
+    "voiture",
+    "garage",
+    "deux ans"
+   ],
+   "pour": "g"
+  },
+  {
+   "id": "fd94",
+   "mot": "Embouteillage",
+   "interdits": [
+    "voiture",
+    "attendre",
+    "route"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "fd95",
+   "mot": "Déménagement",
+   "interdits": [
+    "cartons",
+    "maison",
+    "camion"
+   ]
+  },
+  {
+   "id": "fd96",
+   "mot": "Coup de soleil",
+   "interdits": [
+    "rouge",
+    "crème",
+    "plage"
+   ]
+  },
+  {
+   "id": "fd97",
+   "mot": "Insomnie",
+   "interdits": [
+    "dormir",
+    "nuit",
+    "lit"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "fd98",
+   "mot": "Boule à neige",
+   "interdits": [
+    "secouer",
+    "souvenir",
+    "verre"
+   ]
   }
  ],
  "chanson": [
   {
    "id": "ch01",
    "titre": "La Bohème",
-   "artiste": "Charles Aznavour"
+   "artiste": "Charles Aznavour",
+   "pour": "ag"
   },
   {
    "id": "ch02",
@@ -540,62 +1286,74 @@
   {
    "id": "ch03",
    "titre": "Alors on danse",
-   "artiste": "Stromae"
+   "artiste": "Stromae",
+   "pour": "ag"
   },
   {
    "id": "ch04",
    "titre": "Je veux",
-   "artiste": "Zaz"
+   "artiste": "Zaz",
+   "pour": "ag"
   },
   {
    "id": "ch05",
    "titre": "L'Aventurier",
-   "artiste": "Indochine"
+   "artiste": "Indochine",
+   "pour": "ag"
   },
   {
    "id": "ch06",
    "titre": "Ne me quitte pas",
-   "artiste": "Jacques Brel"
+   "artiste": "Jacques Brel",
+   "pour": "g"
   },
   {
    "id": "ch07",
    "titre": "Djadja",
-   "artiste": "Aya Nakamura"
+   "artiste": "Aya Nakamura",
+   "pour": "ag"
   },
   {
    "id": "ch08",
    "titre": "Bohemian Rhapsody",
-   "artiste": "Queen"
+   "artiste": "Queen",
+   "pour": "ag"
   },
   {
    "id": "ch09",
    "titre": "Thriller",
-   "artiste": "Michael Jackson"
+   "artiste": "Michael Jackson",
+   "pour": "ag"
   },
   {
    "id": "ch10",
    "titre": "Let It Be",
-   "artiste": "The Beatles"
+   "artiste": "The Beatles",
+   "pour": "ag"
   },
   {
    "id": "ch11",
    "titre": "La Vie en rose",
-   "artiste": "Édith Piaf"
+   "artiste": "Édith Piaf",
+   "pour": "ag"
   },
   {
    "id": "ch12",
    "titre": "Formidable",
-   "artiste": "Stromae"
+   "artiste": "Stromae",
+   "pour": "ag"
   },
   {
    "id": "ch13",
    "titre": "Les lacs du Connemara",
-   "artiste": "Michel Sardou"
+   "artiste": "Michel Sardou",
+   "pour": "ag"
   },
   {
    "id": "ch14",
    "titre": "Femme like U",
-   "artiste": "K-Maro"
+   "artiste": "K-Maro",
+   "pour": "g"
   },
   {
    "id": "ch15",
@@ -610,62 +1368,74 @@
   {
    "id": "ch17",
    "titre": "Le Sud",
-   "artiste": "Nino Ferrer"
+   "artiste": "Nino Ferrer",
+   "pour": "g"
   },
   {
    "id": "ch18",
    "titre": "Alexandrie Alexandra",
-   "artiste": "Claude François"
+   "artiste": "Claude François",
+   "pour": "g"
   },
   {
    "id": "ch19",
    "titre": "Comme d'habitude",
-   "artiste": "Claude François"
+   "artiste": "Claude François",
+   "pour": "g"
   },
   {
    "id": "ch20",
    "titre": "Foule sentimentale",
-   "artiste": "Alain Souchon"
+   "artiste": "Alain Souchon",
+   "pour": "g"
   },
   {
    "id": "ch21",
    "titre": "Mistral gagnant",
-   "artiste": "Renaud"
+   "artiste": "Renaud",
+   "pour": "ag"
   },
   {
    "id": "ch22",
    "titre": "Allumer le feu",
-   "artiste": "Johnny Hallyday"
+   "artiste": "Johnny Hallyday",
+   "pour": "ag"
   },
   {
    "id": "ch23",
    "titre": "Joe le taxi",
-   "artiste": "Vanessa Paradis"
+   "artiste": "Vanessa Paradis",
+   "pour": "g"
   },
   {
    "id": "ch24",
    "titre": "Ella, elle l'a",
-   "artiste": "France Gall"
+   "artiste": "France Gall",
+   "pour": "g"
   },
   {
    "id": "ch25",
    "titre": "Billie Jean",
-   "artiste": "Michael Jackson"
+   "artiste": "Michael Jackson",
+   "pour": "ag"
   },
   {
    "id": "ch26",
    "titre": "Imagine",
-   "artiste": "John Lennon"
+   "artiste": "John Lennon",
+   "pour": "ag"
   },
   {
    "id": "ch27",
    "titre": "Hey Jude",
-   "artiste": "The Beatles"
+   "artiste": "The Beatles",
+   "pour": "ag"
   },
   {
    "id": "ch28",
    "titre": "Wonderwall",
-   "artiste": "Oasis"
+   "artiste": "Oasis",
+   "pour": "ag"
   },
   {
    "id": "ch29",
@@ -680,12 +1450,14 @@
   {
    "id": "ch31",
    "titre": "Rolling in the Deep",
-   "artiste": "Adele"
+   "artiste": "Adele",
+   "pour": "ag"
   },
   {
    "id": "ch32",
    "titre": "Africa",
-   "artiste": "Toto"
+   "artiste": "Toto",
+   "pour": "ag"
   },
   {
    "id": "ch33",
@@ -695,7 +1467,8 @@
   {
    "id": "ch34",
    "titre": "Toxic",
-   "artiste": "Britney Spears"
+   "artiste": "Britney Spears",
+   "pour": "ag"
   },
   {
    "id": "ch35",
@@ -705,7 +1478,8 @@
   {
    "id": "ch36",
    "titre": "I Will Survive",
-   "artiste": "Gloria Gaynor"
+   "artiste": "Gloria Gaynor",
+   "pour": "ag"
   },
   {
    "id": "ch37",
@@ -720,12 +1494,301 @@
   {
    "id": "ch39",
    "titre": "Tous les mêmes",
-   "artiste": "Stromae"
+   "artiste": "Stromae",
+   "pour": "ag"
   },
   {
    "id": "ch40",
    "titre": "La Grenade",
-   "artiste": "Clara Luciani"
+   "artiste": "Clara Luciani",
+   "pour": "ag"
+  },
+  {
+   "id": "ch41",
+   "titre": "Balance ton quoi",
+   "artiste": "Angèle",
+   "pour": "ag"
+  },
+  {
+   "id": "ch42",
+   "titre": "Tout oublier",
+   "artiste": "Angèle"
+  },
+  {
+   "id": "ch43",
+   "titre": "Ceux qu'on était",
+   "artiste": "Pierre Garnier"
+  },
+  {
+   "id": "ch44",
+   "titre": "La Symphonie des éclairs",
+   "artiste": "Zaho de Sagazan",
+   "pour": "ag"
+  },
+  {
+   "id": "ch45",
+   "titre": "Popcorn salé",
+   "artiste": "Santa",
+   "pour": "ag"
+  },
+  {
+   "id": "ch46",
+   "titre": "Recommence-moi",
+   "artiste": "Santa"
+  },
+  {
+   "id": "ch47",
+   "titre": "Bella",
+   "artiste": "Gims"
+  },
+  {
+   "id": "ch48",
+   "titre": "Sapés comme jamais",
+   "artiste": "Gims"
+  },
+  {
+   "id": "ch49",
+   "titre": "Andalouse",
+   "artiste": "Kendji Girac"
+  },
+  {
+   "id": "ch50",
+   "titre": "Color Gitano",
+   "artiste": "Kendji Girac"
+  },
+  {
+   "id": "ch51",
+   "titre": "Je m'en vais",
+   "artiste": "Vianney"
+  },
+  {
+   "id": "ch52",
+   "titre": "Beau-papa",
+   "artiste": "Vianney"
+  },
+  {
+   "id": "ch53",
+   "titre": "En feu",
+   "artiste": "Soprano"
+  },
+  {
+   "id": "ch54",
+   "titre": "Le Coach",
+   "artiste": "Soprano"
+  },
+  {
+   "id": "ch55",
+   "titre": "Dommage",
+   "artiste": "Bigflo et Oli"
+  },
+  {
+   "id": "ch56",
+   "titre": "La Quête",
+   "artiste": "Orelsan",
+   "pour": "ag"
+  },
+  {
+   "id": "ch57",
+   "titre": "Basique",
+   "artiste": "Orelsan",
+   "pour": "ag"
+  },
+  {
+   "id": "ch58",
+   "titre": "Avenir",
+   "artiste": "Louane"
+  },
+  {
+   "id": "ch59",
+   "titre": "J'ai cherché",
+   "artiste": "Amir"
+  },
+  {
+   "id": "ch60",
+   "titre": "On écrit sur les murs",
+   "artiste": "Kids United"
+  },
+  {
+   "id": "ch61",
+   "titre": "Bande organisée",
+   "artiste": "Jul et ses invités",
+   "pour": "ag"
+  },
+  {
+   "id": "ch62",
+   "titre": "Pookie",
+   "artiste": "Aya Nakamura",
+   "pour": "ag"
+  },
+  {
+   "id": "ch63",
+   "titre": "Libérée, délivrée",
+   "artiste": "La Reine des neiges"
+  },
+  {
+   "id": "ch64",
+   "titre": "Hakuna Matata",
+   "artiste": "Le Roi lion"
+  },
+  {
+   "id": "ch65",
+   "titre": "Ne parlons pas de Bruno",
+   "artiste": "Encanto"
+  },
+  {
+   "id": "ch66",
+   "titre": "Golden",
+   "artiste": "KPop Demon Hunters"
+  },
+  {
+   "id": "ch67",
+   "titre": "Petit Papa Noël",
+   "artiste": "Tino Rossi"
+  },
+  {
+   "id": "ch68",
+   "titre": "Au clair de la lune",
+   "artiste": "Comptine",
+   "pour": "e"
+  },
+  {
+   "id": "ch69",
+   "titre": "Frère Jacques",
+   "artiste": "Comptine",
+   "pour": "e"
+  },
+  {
+   "id": "ch70",
+   "titre": "Une souris verte",
+   "artiste": "Comptine",
+   "pour": "e"
+  },
+  {
+   "id": "ch71",
+   "titre": "Promenons-nous dans les bois",
+   "artiste": "Comptine",
+   "pour": "e"
+  },
+  {
+   "id": "ch72",
+   "titre": "Il était un petit navire",
+   "artiste": "Comptine",
+   "pour": "e"
+  },
+  {
+   "id": "ch73",
+   "titre": "Bad Guy",
+   "artiste": "Billie Eilish",
+   "pour": "ag"
+  },
+  {
+   "id": "ch74",
+   "titre": "Blinding Lights",
+   "artiste": "The Weeknd",
+   "pour": "ag"
+  },
+  {
+   "id": "ch75",
+   "titre": "Flowers",
+   "artiste": "Miley Cyrus"
+  },
+  {
+   "id": "ch76",
+   "titre": "Espresso",
+   "artiste": "Sabrina Carpenter",
+   "pour": "ag"
+  },
+  {
+   "id": "ch77",
+   "titre": "APT.",
+   "artiste": "Rosé et Bruno Mars"
+  },
+  {
+   "id": "ch78",
+   "titre": "Uptown Funk",
+   "artiste": "Mark Ronson et Bruno Mars"
+  },
+  {
+   "id": "ch79",
+   "titre": "Shake It Off",
+   "artiste": "Taylor Swift"
+  },
+  {
+   "id": "ch80",
+   "titre": "Waka Waka",
+   "artiste": "Shakira"
+  },
+  {
+   "id": "ch81",
+   "titre": "As It Was",
+   "artiste": "Harry Styles",
+   "pour": "ag"
+  },
+  {
+   "id": "ch82",
+   "titre": "Believer",
+   "artiste": "Imagine Dragons",
+   "pour": "ag"
+  },
+  {
+   "id": "ch83",
+   "titre": "Viva la Vida",
+   "artiste": "Coldplay",
+   "pour": "ag"
+  },
+  {
+   "id": "ch84",
+   "titre": "Désenchantée",
+   "artiste": "Mylène Farmer",
+   "pour": "ag"
+  },
+  {
+   "id": "ch85",
+   "titre": "J'ai demandé à la lune",
+   "artiste": "Indochine",
+   "pour": "ag"
+  },
+  {
+   "id": "ch86",
+   "titre": "Un autre monde",
+   "artiste": "Téléphone",
+   "pour": "g"
+  },
+  {
+   "id": "ch87",
+   "titre": "Résiste",
+   "artiste": "France Gall",
+   "pour": "g"
+  },
+  {
+   "id": "ch88",
+   "titre": "Je l'aime à mourir",
+   "artiste": "Francis Cabrel",
+   "pour": "g"
+  },
+  {
+   "id": "ch89",
+   "titre": "Laisse béton",
+   "artiste": "Renaud",
+   "pour": "g"
+  },
+  {
+   "id": "ch90",
+   "titre": "Born to Be Alive",
+   "artiste": "Patrick Hernandez",
+   "pour": "g"
+  },
+  {
+   "id": "ch91",
+   "titre": "Partenaire particulier",
+   "artiste": "Partenaire particulier",
+   "pour": "g"
+  },
+  {
+   "id": "ch92",
+   "titre": "Nuit de folie",
+   "artiste": "Début de soirée",
+   "pour": "ag"
   }
  ],
  "quiz": [
@@ -737,7 +1800,8 @@
     "Sydney",
     "Melbourne",
     "Perth"
-   ]
+   ],
+   "pour": "ag"
   },
   {
    "id": "qz02",
@@ -767,7 +1831,8 @@
     "1965",
     "1972",
     "1959"
-   ]
+   ],
+   "pour": "ag"
   },
   {
    "id": "qz05",
@@ -787,7 +1852,8 @@
     "Or",
     "Ag",
     "Go"
-   ]
+   ],
+   "pour": "ag"
   },
   {
    "id": "qz07",
@@ -817,7 +1883,8 @@
     "11",
     "13",
     "18"
-   ]
+   ],
+   "pour": "ag"
   },
   {
    "id": "qz10",
@@ -827,7 +1894,8 @@
     "La Seine",
     "Le Rhône",
     "La Garonne"
-   ]
+   ],
+   "pour": "ag"
   },
   {
    "id": "qz11",
@@ -847,7 +1915,8 @@
     "Toronto",
     "Montréal",
     "Vancouver"
-   ]
+   ],
+   "pour": "ag"
   },
   {
    "id": "qz13",
@@ -857,7 +1926,8 @@
     "Émile Zola",
     "Honoré de Balzac",
     "Alexandre Dumas"
-   ]
+   ],
+   "pour": "ag"
   },
   {
    "id": "qz14",
@@ -877,7 +1947,8 @@
     "1792",
     "1776",
     "1815"
-   ]
+   ],
+   "pour": "ag"
   },
   {
    "id": "qz16",
@@ -887,7 +1958,8 @@
     "Le yuan",
     "Le won",
     "Le baht"
-   ]
+   ],
+   "pour": "ag"
   },
   {
    "id": "qz17",
@@ -897,7 +1969,8 @@
     "L'oxygène",
     "L'azote",
     "L'hélium"
-   ]
+   ],
+   "pour": "ag"
   },
   {
    "id": "qz18",
@@ -917,7 +1990,8 @@
     "Mexique",
     "Bolivie",
     "Chili"
-   ]
+   ],
+   "pour": "ag"
   },
   {
    "id": "qz20",
@@ -927,7 +2001,8 @@
     "30",
     "40",
     "50"
-   ]
+   ],
+   "pour": "ag"
   },
   {
    "id": "qz21",
@@ -947,7 +2022,8 @@
     "Beethoven",
     "Bach",
     "Chopin"
-   ]
+   ],
+   "pour": "ag"
   },
   {
    "id": "qz23",
@@ -997,7 +2073,8 @@
     "Le Royaume-Uni",
     "L'Espagne",
     "L'Italie"
-   ]
+   ],
+   "pour": "ag"
   },
   {
    "id": "qz28",
@@ -1037,7 +2114,8 @@
     "90 °C",
     "80 °C",
     "120 °C"
-   ]
+   ],
+   "pour": "ag"
   },
   {
    "id": "qz32",
@@ -1047,7 +2125,8 @@
     "365",
     "364",
     "367"
-   ]
+   ],
+   "pour": "ag"
   },
   {
    "id": "qz33",
@@ -1057,7 +2136,8 @@
     "Frodon",
     "Percy Jackson",
     "Eragon"
-   ]
+   ],
+   "pour": "ag"
   },
   {
    "id": "qz34",
@@ -1077,7 +2157,8 @@
     "Le Canada",
     "La Chine",
     "Les États-Unis"
-   ]
+   ],
+   "pour": "ag"
   },
   {
    "id": "qz36",
@@ -1097,7 +2178,8 @@
     "La poire",
     "Le raisin",
     "La cerise"
-   ]
+   ],
+   "pour": "ag"
   },
   {
    "id": "qz38",
@@ -1107,7 +2189,8 @@
     "Athènes",
     "Naples",
     "Milan"
-   ]
+   ],
+   "pour": "ag"
   },
   {
    "id": "qz39",
@@ -1127,7 +2210,8 @@
     "186",
     "226",
     "250"
-   ]
+   ],
+   "pour": "ag"
   },
   {
    "id": "qz41",
@@ -1177,7 +2261,8 @@
     "Casablanca",
     "Marrakech",
     "Fès"
-   ]
+   ],
+   "pour": "ag"
   },
   {
    "id": "qz46",
@@ -1197,7 +2282,947 @@
     "Le Congo",
     "Le Niger",
     "Le Zambèze"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qz48",
+   "question": "Quel réseau social a pour logo une note de musique ?",
+   "reponse": "TikTok",
+   "leurres": [
+    "Snapchat",
+    "Instagram",
+    "YouTube"
    ]
+  },
+  {
+   "id": "qz49",
+   "question": "Quel jeu vidéo est fait de cubes et de blocs à miner ?",
+   "reponse": "Minecraft",
+   "leurres": [
+    "Fortnite",
+    "Roblox",
+    "Mario Kart"
+   ]
+  },
+  {
+   "id": "qz50",
+   "question": "De quelle couleur est Pikachu ?",
+   "reponse": "Jaune",
+   "leurres": [
+    "Rouge",
+    "Bleu",
+    "Vert"
+   ]
+  },
+  {
+   "id": "qz51",
+   "question": "Comment s'appelle le frère de Mario ?",
+   "reponse": "Luigi",
+   "leurres": [
+    "Wario",
+    "Toad",
+    "Yoshi"
+   ]
+  },
+  {
+   "id": "qz52",
+   "question": "Dans Fortnite, comment les joueurs arrivent-ils sur l'île ?",
+   "reponse": "En sautant d'un bus volant",
+   "leurres": [
+    "En bateau",
+    "En train",
+    "À cheval"
+   ]
+  },
+  {
+   "id": "qz53",
+   "question": "Quel pays a gagné la Coupe du monde de football 2022 ?",
+   "reponse": "L'Argentine",
+   "leurres": [
+    "La France",
+    "Le Brésil",
+    "Le Maroc"
+   ]
+  },
+  {
+   "id": "qz54",
+   "question": "Quelle ville a accueilli les Jeux olympiques d'été en 2024 ?",
+   "reponse": "Paris",
+   "leurres": [
+    "Londres",
+    "Tokyo",
+    "Los Angeles"
+   ]
+  },
+  {
+   "id": "qz55",
+   "question": "Comment s'appelait la mascotte des JO de Paris 2024 ?",
+   "reponse": "Les Phryges",
+   "leurres": [
+    "Les Gaulois",
+    "Footix",
+    "Les Coquelicots"
+   ]
+  },
+  {
+   "id": "qz56",
+   "question": "Combien de médailles d'or Léon Marchand a-t-il gagnées aux JO de Paris ?",
+   "reponse": "4",
+   "leurres": [
+    "1",
+    "2",
+    "7"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qz57",
+   "question": "Dans quel sport Antoine Dupont est-il une star ?",
+   "reponse": "Le rugby",
+   "leurres": [
+    "Le tennis",
+    "Le handball",
+    "Le judo"
+   ]
+  },
+  {
+   "id": "qz58",
+   "question": "Dans quel sport s'illustre Victor Wembanyama ?",
+   "reponse": "Le basket",
+   "leurres": [
+    "Le football",
+    "Le volley",
+    "La boxe"
+   ]
+  },
+  {
+   "id": "qz59",
+   "question": "Quel sport pratique Teddy Riner ?",
+   "reponse": "Le judo",
+   "leurres": [
+    "Le karaté",
+    "La lutte",
+    "L'escrime"
+   ]
+  },
+  {
+   "id": "qz60",
+   "question": "Quelle entreprise fabrique l'iPhone ?",
+   "reponse": "Apple",
+   "leurres": [
+    "Samsung",
+    "Google",
+    "Microsoft"
+   ]
+  },
+  {
+   "id": "qz61",
+   "question": "Que veut dire « GPS » pour un conducteur ?",
+   "reponse": "Un système pour se repérer",
+   "leurres": [
+    "Un type de moteur",
+    "Une assurance",
+    "Un feu rouge"
+   ],
+   "pour": "e"
+  },
+  {
+   "id": "qz62",
+   "question": "En quelle année est sorti le premier iPhone ?",
+   "reponse": "2007",
+   "leurres": [
+    "2001",
+    "2012",
+    "2015"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qz63",
+   "question": "Comment s'appelle l'assistant vocal d'Amazon ?",
+   "reponse": "Alexa",
+   "leurres": [
+    "Siri",
+    "Cortana",
+    "Jarvis"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qz64",
+   "question": "Quelle monnaie numérique a été la première du genre ?",
+   "reponse": "Le bitcoin",
+   "leurres": [
+    "L'ether",
+    "Le dogecoin",
+    "L'euro numérique"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qz65",
+   "question": "Qui a créé Facebook ?",
+   "reponse": "Mark Zuckerberg",
+   "leurres": [
+    "Bill Gates",
+    "Elon Musk",
+    "Steve Jobs"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qz66",
+   "question": "Combien de secondes y a-t-il dans une minute ?",
+   "reponse": "60",
+   "leurres": [
+    "100",
+    "30",
+    "24"
+   ],
+   "pour": "e"
+  },
+  {
+   "id": "qz67",
+   "question": "Combien font 7 × 8 ?",
+   "reponse": "56",
+   "leurres": [
+    "54",
+    "64",
+    "48"
+   ]
+  },
+  {
+   "id": "qz68",
+   "question": "Combien de côtés a un triangle ?",
+   "reponse": "3",
+   "leurres": [
+    "4",
+    "5",
+    "6"
+   ],
+   "pour": "e"
+  },
+  {
+   "id": "qz69",
+   "question": "Quel animal dit « cocorico » ?",
+   "reponse": "Le coq",
+   "leurres": [
+    "Le canard",
+    "L'oie",
+    "Le dindon"
+   ],
+   "pour": "e"
+  },
+  {
+   "id": "qz70",
+   "question": "Que mange une vache ?",
+   "reponse": "De l'herbe",
+   "leurres": [
+    "Du poisson",
+    "Des insectes",
+    "De la viande"
+   ],
+   "pour": "e"
+  },
+  {
+   "id": "qz71",
+   "question": "Quel animal porte sa maison sur son dos ?",
+   "reponse": "L'escargot",
+   "leurres": [
+    "Le hérisson",
+    "Le lapin",
+    "La souris"
+   ],
+   "pour": "e"
+  },
+  {
+   "id": "qz72",
+   "question": "Quel est le petit de la vache ?",
+   "reponse": "Le veau",
+   "leurres": [
+    "Le poulain",
+    "L'agneau",
+    "Le faon"
+   ],
+   "pour": "e"
+  },
+  {
+   "id": "qz73",
+   "question": "Quel est le petit du cheval ?",
+   "reponse": "Le poulain",
+   "leurres": [
+    "Le veau",
+    "Le chevreau",
+    "Le marcassin"
+   ],
+   "pour": "e"
+  },
+  {
+   "id": "qz74",
+   "question": "Combien y a-t-il de jours dans une semaine ?",
+   "reponse": "7",
+   "leurres": [
+    "5",
+    "6",
+    "10"
+   ],
+   "pour": "e"
+  },
+  {
+   "id": "qz75",
+   "question": "Quelle couleur obtient-on en mélangeant bleu et jaune ?",
+   "reponse": "Vert",
+   "leurres": [
+    "Orange",
+    "Violet",
+    "Marron"
+   ]
+  },
+  {
+   "id": "qz76",
+   "question": "Quelle couleur obtient-on en mélangeant rouge et jaune ?",
+   "reponse": "Orange",
+   "leurres": [
+    "Vert",
+    "Violet",
+    "Rose"
+   ],
+   "pour": "e"
+  },
+  {
+   "id": "qz77",
+   "question": "Quelle saison vient après l'hiver ?",
+   "reponse": "Le printemps",
+   "leurres": [
+    "L'été",
+    "L'automne",
+    "Encore l'hiver"
+   ],
+   "pour": "e"
+  },
+  {
+   "id": "qz78",
+   "question": "Quel animal est le roi de la savane ?",
+   "reponse": "Le lion",
+   "leurres": [
+    "La girafe",
+    "Le zèbre",
+    "L'hippopotame"
+   ],
+   "pour": "e"
+  },
+  {
+   "id": "qz79",
+   "question": "Avec quoi les abeilles font-elles du miel ?",
+   "reponse": "Du nectar",
+   "leurres": [
+    "De la terre",
+    "Du lait",
+    "Des feuilles"
+   ]
+  },
+  {
+   "id": "qz80",
+   "question": "Combien de bras a une étoile de mer, en général ?",
+   "reponse": "5",
+   "leurres": [
+    "3",
+    "8",
+    "10"
+   ]
+  },
+  {
+   "id": "qz81",
+   "question": "Quel dinosaure avait trois cornes ?",
+   "reponse": "Le tricératops",
+   "leurres": [
+    "Le diplodocus",
+    "Le T-Rex",
+    "Le vélociraptor"
+   ]
+  },
+  {
+   "id": "qz82",
+   "question": "Quelle planète a de grands anneaux bien visibles ?",
+   "reponse": "Saturne",
+   "leurres": [
+    "Mars",
+    "Vénus",
+    "Mercure"
+   ]
+  },
+  {
+   "id": "qz83",
+   "question": "Où vivent les manchots empereurs ?",
+   "reponse": "En Antarctique",
+   "leurres": [
+    "Au pôle Nord",
+    "En Afrique",
+    "En Bretagne"
+   ]
+  },
+  {
+   "id": "qz84",
+   "question": "Quel oiseau peut voler en marche arrière ?",
+   "reponse": "Le colibri",
+   "leurres": [
+    "Le pigeon",
+    "L'aigle",
+    "Le hibou"
+   ]
+  },
+  {
+   "id": "qz85",
+   "question": "Quel animal dort la tête en bas ?",
+   "reponse": "La chauve-souris",
+   "leurres": [
+    "Le koala",
+    "Le paresseux",
+    "Le singe"
+   ],
+   "pour": "e"
+  },
+  {
+   "id": "qz86",
+   "question": "Quel légume fait pleurer quand on le coupe ?",
+   "reponse": "L'oignon",
+   "leurres": [
+    "La carotte",
+    "Le concombre",
+    "Le navet"
+   ],
+   "pour": "e"
+  },
+  {
+   "id": "qz87",
+   "question": "Avec quel fruit fait-on du guacamole ?",
+   "reponse": "L'avocat",
+   "leurres": [
+    "Le kiwi",
+    "La lime",
+    "Le melon"
+   ]
+  },
+  {
+   "id": "qz88",
+   "question": "De quel pays viennent les sushis ?",
+   "reponse": "Du Japon",
+   "leurres": [
+    "De Chine",
+    "De Thaïlande",
+    "Du Vietnam"
+   ]
+  },
+  {
+   "id": "qz89",
+   "question": "De quel pays vient le taco ?",
+   "reponse": "Du Mexique",
+   "leurres": [
+    "D'Espagne",
+    "D'Italie",
+    "Du Portugal"
+   ]
+  },
+  {
+   "id": "qz90",
+   "question": "Quel est l'ingrédient principal du houmous ?",
+   "reponse": "Le pois chiche",
+   "leurres": [
+    "La lentille",
+    "L'aubergine",
+    "Le haricot"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qz91",
+   "question": "Quelle épice est la plus chère du monde ?",
+   "reponse": "Le safran",
+   "leurres": [
+    "Le poivre",
+    "La cannelle",
+    "Le curcuma"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qz92",
+   "question": "Avec quelle céréale fait-on le pop-corn ?",
+   "reponse": "Le maïs",
+   "leurres": [
+    "Le blé",
+    "Le riz",
+    "L'avoine"
+   ]
+  },
+  {
+   "id": "qz93",
+   "question": "Dans quelle ville se trouve la Sagrada Família ?",
+   "reponse": "Barcelone",
+   "leurres": [
+    "Madrid",
+    "Rome",
+    "Lisbonne"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qz94",
+   "question": "Dans quel pays se trouvent les pyramides de Gizeh ?",
+   "reponse": "L'Égypte",
+   "leurres": [
+    "Le Mexique",
+    "La Grèce",
+    "Le Pérou"
+   ]
+  },
+  {
+   "id": "qz95",
+   "question": "Quelle est la capitale de l'Italie ?",
+   "reponse": "Rome",
+   "leurres": [
+    "Milan",
+    "Venise",
+    "Naples"
+   ]
+  },
+  {
+   "id": "qz96",
+   "question": "Quelle est la capitale de la Turquie ?",
+   "reponse": "Ankara",
+   "leurres": [
+    "Istanbul",
+    "Izmir",
+    "Antalya"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qz97",
+   "question": "Quelle est la capitale du Portugal ?",
+   "reponse": "Lisbonne",
+   "leurres": [
+    "Porto",
+    "Madrid",
+    "Faro"
+   ]
+  },
+  {
+   "id": "qz98",
+   "question": "Quel pays a une feuille d'érable sur son drapeau ?",
+   "reponse": "Le Canada",
+   "leurres": [
+    "La Suisse",
+    "Le Liban",
+    "La Norvège"
+   ]
+  },
+  {
+   "id": "qz99",
+   "question": "Quel pays a la plus grande population depuis 2023 ?",
+   "reponse": "L'Inde",
+   "leurres": [
+    "La Chine",
+    "Les États-Unis",
+    "L'Indonésie"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qz100",
+   "question": "Quel océan sépare la France des États-Unis ?",
+   "reponse": "L'Atlantique",
+   "leurres": [
+    "Le Pacifique",
+    "L'océan Indien",
+    "L'Arctique"
+   ]
+  },
+  {
+   "id": "qz101",
+   "question": "Quelle montagne est la plus haute d'Europe occidentale ?",
+   "reponse": "Le mont Blanc",
+   "leurres": [
+    "Le Cervin",
+    "L'Etna",
+    "Le pic du Midi"
+   ]
+  },
+  {
+   "id": "qz102",
+   "question": "Combien de régions compte la France métropolitaine ?",
+   "reponse": "13",
+   "leurres": [
+    "22",
+    "18",
+    "10"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qz103",
+   "question": "Quel fleuve traverse Paris ?",
+   "reponse": "La Seine",
+   "leurres": [
+    "La Loire",
+    "Le Rhône",
+    "La Garonne"
+   ]
+  },
+  {
+   "id": "qz104",
+   "question": "Quelle ville française est célèbre pour ses « bouchons » ?",
+   "reponse": "Lyon",
+   "leurres": [
+    "Lille",
+    "Nice",
+    "Brest"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qz105",
+   "question": "En quelle année Notre-Dame de Paris a-t-elle rouvert après l'incendie ?",
+   "reponse": "2024",
+   "leurres": [
+    "2020",
+    "2022",
+    "2026"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qz106",
+   "question": "Qui était la première femme à entrer au Panthéon pour ses propres mérites ?",
+   "reponse": "Marie Curie",
+   "leurres": [
+    "Simone Veil",
+    "Joséphine Baker",
+    "George Sand"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qz107",
+   "question": "Qui a peint La Nuit étoilée ?",
+   "reponse": "Vincent van Gogh",
+   "leurres": [
+    "Claude Monet",
+    "Pablo Picasso",
+    "Paul Cézanne"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qz108",
+   "question": "Qui a écrit Vingt mille lieues sous les mers ?",
+   "reponse": "Jules Verne",
+   "leurres": [
+    "Alexandre Dumas",
+    "Émile Zola",
+    "Victor Hugo"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qz109",
+   "question": "Qui a inventé le vaccin contre la rage ?",
+   "reponse": "Louis Pasteur",
+   "leurres": [
+    "Pierre Curie",
+    "Alexander Fleming",
+    "Albert Calmette"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qz110",
+   "question": "En quelle année est tombé le mur de Berlin ?",
+   "reponse": "1989",
+   "leurres": [
+    "1979",
+    "1991",
+    "1968"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qz111",
+   "question": "Quel roi de France a fait agrandir Versailles ?",
+   "reponse": "Louis XIV",
+   "leurres": [
+    "Henri IV",
+    "François Ier",
+    "Louis XVI"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qz112",
+   "question": "Quel est le métal liquide à température ambiante ?",
+   "reponse": "Le mercure",
+   "leurres": [
+    "Le plomb",
+    "L'étain",
+    "L'argent"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qz113",
+   "question": "Quel gaz est le plus présent dans l'air ?",
+   "reponse": "L'azote",
+   "leurres": [
+    "L'oxygène",
+    "Le gaz carbonique",
+    "L'hélium"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qz114",
+   "question": "Quel est l'organe le plus étendu du corps humain ?",
+   "reponse": "La peau",
+   "leurres": [
+    "Le foie",
+    "Les poumons",
+    "Le cerveau"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qz115",
+   "question": "Combien de dents a un adulte, sagesse comprise ?",
+   "reponse": "32",
+   "leurres": [
+    "28",
+    "24",
+    "36"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qz116",
+   "question": "Combien de cases a un échiquier ?",
+   "reponse": "64",
+   "leurres": [
+    "49",
+    "81",
+    "100"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qz117",
+   "question": "Combien de lettres compte l'alphabet français ?",
+   "reponse": "26",
+   "leurres": [
+    "24",
+    "25",
+    "28"
+   ]
+  },
+  {
+   "id": "qz118",
+   "question": "Comment appelle-t-on une personne qui étudie les étoiles ?",
+   "reponse": "Un astronome",
+   "leurres": [
+    "Un astrologue",
+    "Un géologue",
+    "Un météorologue"
+   ]
+  },
+  {
+   "id": "qz119",
+   "question": "Quel est le contraire de « optimiste » ?",
+   "reponse": "Pessimiste",
+   "leurres": [
+    "Réaliste",
+    "Égoïste",
+    "Artiste"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qz120",
+   "question": "Dans quel jeu dit-on « échec et mat » ?",
+   "reponse": "Les échecs",
+   "leurres": [
+    "Les dames",
+    "Le poker",
+    "Le Monopoly"
+   ]
+  },
+  {
+   "id": "qz121",
+   "question": "Quelle est la carte la plus forte de la belote à l'atout ?",
+   "reponse": "Le valet",
+   "leurres": [
+    "L'as",
+    "Le roi",
+    "Le neuf"
+   ],
+   "pour": "g"
+  },
+  {
+   "id": "qz122",
+   "question": "Combien de points vaut une transformation au rugby ?",
+   "reponse": "2",
+   "leurres": [
+    "3",
+    "5",
+    "1"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qz123",
+   "question": "Combien de couleurs compte-t-on en général dans l'arc-en-ciel ?",
+   "reponse": "7",
+   "leurres": [
+    "5",
+    "6",
+    "9"
+   ],
+   "pour": "e"
+  },
+  {
+   "id": "qz124",
+   "question": "Dans quel conte une jeune fille perd-elle une chaussure ?",
+   "reponse": "Cendrillon",
+   "leurres": [
+    "Blanche-Neige",
+    "Raiponce",
+    "Boucle d'or"
+   ],
+   "pour": "e"
+  },
+  {
+   "id": "qz125",
+   "question": "Qui souffle sur la maison des trois petits cochons ?",
+   "reponse": "Le loup",
+   "leurres": [
+    "L'ogre",
+    "Le renard",
+    "Le dragon"
+   ],
+   "pour": "e"
+  },
+  {
+   "id": "qz126",
+   "question": "De quoi est faite la maison qui résiste, dans les Trois Petits Cochons ?",
+   "reponse": "De briques",
+   "leurres": [
+    "De paille",
+    "De bois",
+    "De bonbons"
+   ],
+   "pour": "e"
+  },
+  {
+   "id": "qz127",
+   "question": "Quel super-héros porte une cape noire et vit à Gotham ?",
+   "reponse": "Batman",
+   "leurres": [
+    "Superman",
+    "Iron Man",
+    "Thor"
+   ]
+  },
+  {
+   "id": "qz128",
+   "question": "Comment s'appelle la chouette de Harry Potter ?",
+   "reponse": "Hedwige",
+   "leurres": [
+    "Coquecigrue",
+    "Errol",
+    "Croûtard"
+   ]
+  },
+  {
+   "id": "qz129",
+   "question": "Quel est le métier de Bob, dans le dessin animé Bob l'éponge ?",
+   "reponse": "Cuisinier",
+   "leurres": [
+    "Pompier",
+    "Plongeur",
+    "Pirate"
+   ]
+  },
+  {
+   "id": "qz130",
+   "question": "Dans Astérix, quel animal est Idéfix ?",
+   "reponse": "Un chien",
+   "leurres": [
+    "Un chat",
+    "Un sanglier",
+    "Un cheval"
+   ]
+  },
+  {
+   "id": "qz131",
+   "question": "Qui a créé Astérix avec Albert Uderzo ?",
+   "reponse": "René Goscinny",
+   "leurres": [
+    "Hergé",
+    "Franquin",
+    "Peyo"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qz132",
+   "question": "Dans Tintin, comment s'appelle le professeur sourd d'oreille ?",
+   "reponse": "Tournesol",
+   "leurres": [
+    "Haddock",
+    "Dupont",
+    "Rastapopoulos"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qz133",
+   "question": "Quel événement Pierre de Coubertin a-t-il fait renaître en 1896 ?",
+   "reponse": "Les Jeux olympiques",
+   "leurres": [
+    "Le Tour de France",
+    "Roland-Garros",
+    "Le Vendée Globe"
+   ],
+   "pour": "g"
+  },
+  {
+   "id": "qz134",
+   "question": "Quelle émission oppose des équipes rouges et jaunes sur une île ?",
+   "reponse": "Koh-Lanta",
+   "leurres": [
+    "Fort Boyard",
+    "Top Chef",
+    "Pékin Express"
+   ]
+  },
+  {
+   "id": "qz135",
+   "question": "Quel jeu télé se passe dans un fort en mer ?",
+   "reponse": "Fort Boyard",
+   "leurres": [
+    "Koh-Lanta",
+    "Intervilles",
+    "Le Maillon faible"
+   ]
+  },
+  {
+   "id": "qz136",
+   "question": "Qui présentait « Questions pour un champion » pendant près de 30 ans ?",
+   "reponse": "Julien Lepers",
+   "leurres": [
+    "Nagui",
+    "Jean-Luc Reichmann",
+    "Laurence Boccolini"
+   ],
+   "pour": "g"
   }
  ],
  "emoji_chanson": [
@@ -1211,25 +3236,29 @@
    "id": "em02",
    "emojis": "🟣 🌧️",
    "titre": "Purple Rain",
-   "artiste": "Prince"
+   "artiste": "Prince",
+   "pour": "ag"
   },
   {
    "id": "em03",
    "emojis": "❤️ 🌹 👓",
    "titre": "La Vie en rose",
-   "artiste": "Édith Piaf"
+   "artiste": "Édith Piaf",
+   "pour": "ag"
   },
   {
    "id": "em04",
    "emojis": "🛣️ 🔥 😈",
    "titre": "Highway to Hell",
-   "artiste": "AC/DC"
+   "artiste": "AC/DC",
+   "pour": "ag"
   },
   {
    "id": "em05",
    "emojis": "🏨 🌴 ☀️",
    "titre": "Hotel California",
-   "artiste": "Eagles"
+   "artiste": "Eagles",
+   "pour": "ag"
   },
   {
    "id": "em06",
@@ -1247,7 +3276,8 @@
    "id": "em08",
    "emojis": "🌈 🏠 🎵",
    "titre": "Over the Rainbow",
-   "artiste": "Judy Garland"
+   "artiste": "Judy Garland",
+   "pour": "g"
   },
   {
    "id": "em09",
@@ -1259,7 +3289,8 @@
    "id": "em10",
    "emojis": "🌙 🚶 🕺",
    "titre": "Billie Jean",
-   "artiste": "Michael Jackson"
+   "artiste": "Michael Jackson",
+   "pour": "ag"
   },
   {
    "id": "em11",
@@ -1271,7 +3302,8 @@
    "id": "em12",
    "emojis": "💪 🧍 🎤",
    "titre": "I Will Survive",
-   "artiste": "Gloria Gaynor"
+   "artiste": "Gloria Gaynor",
+   "pour": "ag"
   },
   {
    "id": "em13",
@@ -1283,25 +3315,29 @@
    "id": "em14",
    "emojis": "☀️ 🧭 ⬇️",
    "titre": "Le Sud",
-   "artiste": "Nino Ferrer"
+   "artiste": "Nino Ferrer",
+   "pour": "g"
   },
   {
    "id": "em15",
    "emojis": "🔥 🧨 🎸",
    "titre": "Allumer le feu",
-   "artiste": "Johnny Hallyday"
+   "artiste": "Johnny Hallyday",
+   "pour": "ag"
   },
   {
    "id": "em16",
    "emojis": "🚕 👨",
    "titre": "Joe le taxi",
-   "artiste": "Vanessa Paradis"
+   "artiste": "Vanessa Paradis",
+   "pour": "g"
   },
   {
    "id": "em17",
    "emojis": "💣 💃",
    "titre": "La Grenade",
-   "artiste": "Clara Luciani"
+   "artiste": "Clara Luciani",
+   "pour": "ag"
   },
   {
    "id": "em18",
@@ -1313,49 +3349,57 @@
    "id": "em19",
    "emojis": "🏞️ 💧 🇮🇪",
    "titre": "Les lacs du Connemara",
-   "artiste": "Michel Sardou"
+   "artiste": "Michel Sardou",
+   "pour": "ag"
   },
   {
    "id": "em20",
    "emojis": "👠 💃 🌃 🔚",
    "titre": "Dernière danse",
-   "artiste": "Indila"
+   "artiste": "Indila",
+   "pour": "ag"
   },
   {
    "id": "em21",
    "emojis": "💨 🏆 🍬",
    "titre": "Mistral gagnant",
-   "artiste": "Renaud"
+   "artiste": "Renaud",
+   "pour": "ag"
   },
   {
    "id": "em22",
    "emojis": "🧠 👫 💭 ☮️",
    "titre": "Imagine",
-   "artiste": "John Lennon"
+   "artiste": "John Lennon",
+   "pour": "ag"
   },
   {
    "id": "em23",
    "emojis": "🧱 🖼️ 🧱",
    "titre": "Wonderwall",
-   "artiste": "Oasis"
+   "artiste": "Oasis",
+   "pour": "ag"
   },
   {
    "id": "em24",
    "emojis": "☠️ 💊 💋",
    "titre": "Toxic",
-   "artiste": "Britney Spears"
+   "artiste": "Britney Spears",
+   "pour": "ag"
   },
   {
    "id": "em25",
    "emojis": "🌍 🦁 🥁",
    "titre": "Africa",
-   "artiste": "Toto"
+   "artiste": "Toto",
+   "pour": "ag"
   },
   {
    "id": "em26",
    "emojis": "🐢 💨 🎶",
    "titre": "Despacito",
-   "artiste": "Luis Fonsi"
+   "artiste": "Luis Fonsi",
+   "pour": "ag"
   },
   {
    "id": "em27",
@@ -1367,14 +3411,196 @@
    "id": "em28",
    "emojis": "🔄 👨‍👩‍👧 🗓️",
    "titre": "Comme d'habitude",
-   "artiste": "Claude François"
+   "artiste": "Claude François",
+   "pour": "g"
+  },
+  {
+   "id": "em29",
+   "emojis": "☕",
+   "titre": "Espresso",
+   "artiste": "Sabrina Carpenter",
+   "pour": "ag"
+  },
+  {
+   "id": "em30",
+   "emojis": "💐 🌸 🌼",
+   "titre": "Flowers",
+   "artiste": "Miley Cyrus"
+  },
+  {
+   "id": "em31",
+   "emojis": "☔",
+   "titre": "Umbrella",
+   "artiste": "Rihanna"
+  },
+  {
+   "id": "em32",
+   "emojis": "💎 💎 ✨",
+   "titre": "Diamonds",
+   "artiste": "Rihanna"
+  },
+  {
+   "id": "em33",
+   "emojis": "😈 👦",
+   "titre": "Bad Guy",
+   "artiste": "Billie Eilish"
+  },
+  {
+   "id": "em34",
+   "emojis": "🎆",
+   "titre": "Firework",
+   "artiste": "Katy Perry"
+  },
+  {
+   "id": "em35",
+   "emojis": "🦁 📢",
+   "titre": "Roar",
+   "artiste": "Katy Perry"
+  },
+  {
+   "id": "em36",
+   "emojis": "🍉 🍬",
+   "titre": "Watermelon Sugar",
+   "artiste": "Harry Styles"
+  },
+  {
+   "id": "em37",
+   "emojis": "🧈",
+   "titre": "Butter",
+   "artiste": "BTS"
+  },
+  {
+   "id": "em38",
+   "emojis": "🧨 💥",
+   "titre": "Dynamite",
+   "artiste": "BTS"
+  },
+  {
+   "id": "em39",
+   "emojis": "🍿 🧂",
+   "titre": "Popcorn salé",
+   "artiste": "Santa"
+  },
+  {
+   "id": "em40",
+   "emojis": "⚡ 🎻 🎼",
+   "titre": "La Symphonie des éclairs",
+   "artiste": "Zaho de Sagazan",
+   "pour": "ag"
+  },
+  {
+   "id": "em41",
+   "emojis": "👨 ❤️ 👩‍👦",
+   "titre": "Beau-papa",
+   "artiste": "Vianney",
+   "pour": "ag"
+  },
+  {
+   "id": "em42",
+   "emojis": "🧱 ✍️",
+   "titre": "On écrit sur les murs",
+   "artiste": "Kids United"
+  },
+  {
+   "id": "em43",
+   "emojis": "🔥 🏃",
+   "titre": "En feu",
+   "artiste": "Soprano"
+  },
+  {
+   "id": "em44",
+   "emojis": "🧢 📣 ⚽",
+   "titre": "Le Coach",
+   "artiste": "Soprano"
+  },
+  {
+   "id": "em45",
+   "emojis": "🤫 🚫 👴 🐀",
+   "titre": "Ne parlons pas de Bruno",
+   "artiste": "Encanto"
+  },
+  {
+   "id": "em46",
+   "emojis": "🥇 ✨ 🎤",
+   "titre": "Golden",
+   "artiste": "KPop Demon Hunters"
+  },
+  {
+   "id": "em47",
+   "emojis": "🎅 👨 🎁",
+   "titre": "Petit Papa Noël",
+   "artiste": "Tino Rossi"
+  },
+  {
+   "id": "em48",
+   "emojis": "🐭 🟢",
+   "titre": "Une souris verte",
+   "artiste": "Comptine",
+   "pour": "e"
+  },
+  {
+   "id": "em49",
+   "emojis": "🐺 🌲 🚶",
+   "titre": "Promenons-nous dans les bois",
+   "artiste": "Comptine",
+   "pour": "e"
+  },
+  {
+   "id": "em50",
+   "emojis": "🐌 🏠",
+   "titre": "Petit escargot",
+   "artiste": "Comptine",
+   "pour": "e"
+  },
+  {
+   "id": "em51",
+   "emojis": "🌙 🖊️",
+   "titre": "Au clair de la lune",
+   "artiste": "Comptine",
+   "pour": "e"
+  },
+  {
+   "id": "em52",
+   "emojis": "🙋 🌙 ❓",
+   "titre": "J'ai demandé à la lune",
+   "artiste": "Indochine",
+   "pour": "ag"
+  },
+  {
+   "id": "em53",
+   "emojis": "🌃 🤪",
+   "titre": "Nuit de folie",
+   "artiste": "Début de soirée",
+   "pour": "ag"
+  },
+  {
+   "id": "em54",
+   "emojis": "👁️ 🐅",
+   "titre": "Eye of the Tiger",
+   "artiste": "Survivor",
+   "pour": "ag"
+  },
+  {
+   "id": "em55",
+   "emojis": "🚗 🇺🇸 👻",
+   "titre": "Ghostbusters",
+   "artiste": "Ray Parker Jr.",
+   "pour": "g"
+  },
+  {
+   "id": "em56",
+   "emojis": "🎢 💣 💿",
+   "titre": "Wrecking Ball",
+   "artiste": "Miley Cyrus",
+   "pour": "ag"
   }
  ],
  "vrai_faux": [
   {
    "id": "vf01",
    "affirmation": "Le mont Blanc se trouve entièrement en Suisse.",
-   "reponse": false
+   "reponse": false,
+   "pour": "ag"
   },
   {
    "id": "vf02",
@@ -1384,7 +3610,8 @@
   {
    "id": "vf03",
    "affirmation": "La Grande Muraille de Chine est visible à l'œil nu depuis la Lune.",
-   "reponse": false
+   "reponse": false,
+   "pour": "ag"
   },
   {
    "id": "vf04",
@@ -1394,12 +3621,14 @@
   {
    "id": "vf05",
    "affirmation": "Les tomates sont des fruits au sens botanique.",
-   "reponse": true
+   "reponse": true,
+   "pour": "ag"
   },
   {
    "id": "vf06",
    "affirmation": "Napoléon Bonaparte est né en Corse.",
-   "reponse": true
+   "reponse": true,
+   "pour": "ag"
   },
   {
    "id": "vf07",
@@ -1414,12 +3643,14 @@
   {
    "id": "vf09",
    "affirmation": "L'eau de mer gèle à la même température que l'eau douce.",
-   "reponse": false
+   "reponse": false,
+   "pour": "ag"
   },
   {
    "id": "vf10",
    "affirmation": "Le français est une langue officielle au Canada.",
-   "reponse": true
+   "reponse": true,
+   "pour": "ag"
   },
   {
    "id": "vf11",
@@ -1429,7 +3660,8 @@
   {
    "id": "vf12",
    "affirmation": "La tour Eiffel a été construite pour l'Exposition universelle de 1889.",
-   "reponse": true
+   "reponse": true,
+   "pour": "ag"
   },
   {
    "id": "vf13",
@@ -1439,22 +3671,26 @@
   {
    "id": "vf14",
    "affirmation": "Il y a plus de 20 régions en France métropolitaine.",
-   "reponse": false
+   "reponse": false,
+   "pour": "ag"
   },
   {
    "id": "vf15",
    "affirmation": "Le cœur humain a quatre cavités.",
-   "reponse": true
+   "reponse": true,
+   "pour": "ag"
   },
   {
    "id": "vf16",
    "affirmation": "Le diamant est fait de carbone.",
-   "reponse": true
+   "reponse": true,
+   "pour": "ag"
   },
   {
    "id": "vf17",
    "affirmation": "Venise est construite sur des îles.",
-   "reponse": true
+   "reponse": true,
+   "pour": "ag"
   },
   {
    "id": "vf18",
@@ -1464,12 +3700,14 @@
   {
    "id": "vf19",
    "affirmation": "Le piano est un instrument à cordes frappées.",
-   "reponse": true
+   "reponse": true,
+   "pour": "ag"
   },
   {
    "id": "vf20",
    "affirmation": "Le Brésil a gagné la Coupe du monde de football 5 fois.",
-   "reponse": true
+   "reponse": true,
+   "pour": "ag"
   },
   {
    "id": "vf21",
@@ -1479,7 +3717,8 @@
   {
    "id": "vf22",
    "affirmation": "La Lune n'a pas de gravité.",
-   "reponse": false
+   "reponse": false,
+   "pour": "ag"
   },
   {
    "id": "vf23",
@@ -1489,12 +3728,292 @@
   {
    "id": "vf24",
    "affirmation": "Mercure est la planète la plus chaude du système solaire.",
-   "reponse": false
+   "reponse": false,
+   "pour": "ag"
   },
   {
    "id": "vf25",
    "affirmation": "Le sang dans les veines est bleu.",
+   "reponse": false,
+   "pour": "ag"
+  },
+  {
+   "id": "vf26",
+   "affirmation": "Une girafe a autant de vertèbres dans le cou qu'un humain.",
+   "reponse": true
+  },
+  {
+   "id": "vf27",
+   "affirmation": "Les requins existaient avant les dinosaures.",
+   "reponse": true
+  },
+  {
+   "id": "vf28",
+   "affirmation": "Le miel peut se conserver pendant des années.",
+   "reponse": true
+  },
+  {
+   "id": "vf29",
+   "affirmation": "Les poissons rouges n'ont que 3 secondes de mémoire.",
    "reponse": false
+  },
+  {
+   "id": "vf30",
+   "affirmation": "Une journée sur Vénus est plus longue qu'une année sur Vénus.",
+   "reponse": true,
+   "pour": "ag"
+  },
+  {
+   "id": "vf31",
+   "affirmation": "La banane est une baie au sens botanique.",
+   "reponse": true,
+   "pour": "ag"
+  },
+  {
+   "id": "vf32",
+   "affirmation": "Les kangourous peuvent facilement marcher en arrière.",
+   "reponse": false
+  },
+  {
+   "id": "vf33",
+   "affirmation": "Le crocodile est un reptile.",
+   "reponse": true
+  },
+  {
+   "id": "vf34",
+   "affirmation": "Les baleines sont des poissons.",
+   "reponse": false
+  },
+  {
+   "id": "vf35",
+   "affirmation": "Une araignée est un insecte.",
+   "reponse": false
+  },
+  {
+   "id": "vf36",
+   "affirmation": "La pieuvre a le sang bleu.",
+   "reponse": true
+  },
+  {
+   "id": "vf37",
+   "affirmation": "Le lait de vache est rose quand la vache mange des fraises.",
+   "reponse": false,
+   "pour": "e"
+  },
+  {
+   "id": "vf38",
+   "affirmation": "Un arc-en-ciel a besoin de soleil et de pluie.",
+   "reponse": true,
+   "pour": "e"
+  },
+  {
+   "id": "vf39",
+   "affirmation": "Les poules ont des dents.",
+   "reponse": false,
+   "pour": "e"
+  },
+  {
+   "id": "vf40",
+   "affirmation": "Les chats retombent souvent sur leurs pattes.",
+   "reponse": true,
+   "pour": "e"
+  },
+  {
+   "id": "vf41",
+   "affirmation": "La Terre tourne autour du Soleil.",
+   "reponse": true,
+   "pour": "e"
+  },
+  {
+   "id": "vf42",
+   "affirmation": "La Lune fabrique sa propre lumière.",
+   "reponse": false
+  },
+  {
+   "id": "vf43",
+   "affirmation": "Les chenilles deviennent des papillons.",
+   "reponse": true,
+   "pour": "e"
+  },
+  {
+   "id": "vf44",
+   "affirmation": "Le zèbre a des taches rondes.",
+   "reponse": false,
+   "pour": "e"
+  },
+  {
+   "id": "vf45",
+   "affirmation": "Il fait nuit pendant des semaines en hiver au pôle Nord.",
+   "reponse": true
+  },
+  {
+   "id": "vf46",
+   "affirmation": "La tour Eiffel est un peu plus haute en été.",
+   "reponse": true
+  },
+  {
+   "id": "vf47",
+   "affirmation": "Le Sahara est le plus grand désert du monde, en comptant les déserts froids.",
+   "reponse": false,
+   "pour": "ag"
+  },
+  {
+   "id": "vf48",
+   "affirmation": "L'Australie est plus large que la Lune.",
+   "reponse": true,
+   "pour": "ag"
+  },
+  {
+   "id": "vf49",
+   "affirmation": "Istanbul est la capitale de la Turquie.",
+   "reponse": false,
+   "pour": "ag"
+  },
+  {
+   "id": "vf50",
+   "affirmation": "La France a une frontière avec le Brésil.",
+   "reponse": true,
+   "pour": "ag"
+  },
+  {
+   "id": "vf51",
+   "affirmation": "Le Vatican est un pays.",
+   "reponse": true,
+   "pour": "ag"
+  },
+  {
+   "id": "vf52",
+   "affirmation": "Monaco est plus grand que Paris.",
+   "reponse": false,
+   "pour": "ag"
+  },
+  {
+   "id": "vf53",
+   "affirmation": "Le drapeau de la Suisse est carré.",
+   "reponse": true,
+   "pour": "ag"
+  },
+  {
+   "id": "vf54",
+   "affirmation": "Le français est parlé en Afrique.",
+   "reponse": true
+  },
+  {
+   "id": "vf55",
+   "affirmation": "La carotte a toujours été orange.",
+   "reponse": false,
+   "pour": "ag"
+  },
+  {
+   "id": "vf56",
+   "affirmation": "Le chocolat blanc contient de la poudre de cacao.",
+   "reponse": false,
+   "pour": "ag"
+  },
+  {
+   "id": "vf57",
+   "affirmation": "Le wasabi servi au restaurant est souvent du raifort coloré.",
+   "reponse": true,
+   "pour": "ag"
+  },
+  {
+   "id": "vf58",
+   "affirmation": "YouTube existait déjà en 2010.",
+   "reponse": true,
+   "pour": "ag"
+  },
+  {
+   "id": "vf59",
+   "affirmation": "Le premier SMS disait « Merry Christmas ».",
+   "reponse": true,
+   "pour": "ag"
+  },
+  {
+   "id": "vf60",
+   "affirmation": "Le logo d'Apple est une poire.",
+   "reponse": false,
+   "pour": "e"
+  },
+  {
+   "id": "vf61",
+   "affirmation": "Le mot « selfie » existait déjà au Moyen Âge.",
+   "reponse": false
+  },
+  {
+   "id": "vf62",
+   "affirmation": "La Joconde a des sourcils bien visibles.",
+   "reponse": false,
+   "pour": "ag"
+  },
+  {
+   "id": "vf63",
+   "affirmation": "Vincent van Gogh a vendu des centaines de tableaux de son vivant.",
+   "reponse": false,
+   "pour": "ag"
+  },
+  {
+   "id": "vf64",
+   "affirmation": "Napoléon a vendu la Louisiane aux États-Unis.",
+   "reponse": true,
+   "pour": "ag"
+  },
+  {
+   "id": "vf65",
+   "affirmation": "La Première Guerre mondiale a commencé en 1914.",
+   "reponse": true,
+   "pour": "ag"
+  },
+  {
+   "id": "vf66",
+   "affirmation": "Le Tour de France a existé avant 1910.",
+   "reponse": true,
+   "pour": "ag"
+  },
+  {
+   "id": "vf67",
+   "affirmation": "Un match de handball se joue à 11 contre 11.",
+   "reponse": false,
+   "pour": "ag"
+  },
+  {
+   "id": "vf68",
+   "affirmation": "Au tennis, « 40-A » veut dire égalité à 40.",
+   "reponse": true,
+   "pour": "ag"
+  },
+  {
+   "id": "vf69",
+   "affirmation": "Kylian Mbappé a marqué trois buts en finale de la Coupe du monde 2022.",
+   "reponse": true,
+   "pour": "ag"
+  },
+  {
+   "id": "vf70",
+   "affirmation": "Le corps humain a plus d'os à la naissance qu'à l'âge adulte.",
+   "reponse": true,
+   "pour": "ag"
+  },
+  {
+   "id": "vf71",
+   "affirmation": "On utilise seulement 10 % de notre cerveau.",
+   "reponse": false,
+   "pour": "ag"
+  },
+  {
+   "id": "vf72",
+   "affirmation": "Le son va plus vite que la lumière.",
+   "reponse": false
+  },
+  {
+   "id": "vf73",
+   "affirmation": "Il n'y a pas de son dans le vide de l'espace.",
+   "reponse": true
+  },
+  {
+   "id": "vf74",
+   "affirmation": "L'eau devient de la glace quand il fait très froid.",
+   "reponse": true,
+   "pour": "e"
   }
  ],
  "qui_de_nous": [
@@ -1512,7 +4031,8 @@
   },
   {
    "id": "qn04",
-   "question": "Qui de nous deviendrait célèbre un jour ?"
+   "question": "Qui de nous deviendrait célèbre un jour ?",
+   "pour": "ag"
   },
   {
    "id": "qn05",
@@ -1536,7 +4056,8 @@
   },
   {
    "id": "qn10",
-   "question": "Qui de nous se perdrait avec un GPS ?"
+   "question": "Qui de nous se perdrait avec un GPS ?",
+   "pour": "ag"
   },
   {
    "id": "qn11",
@@ -1552,7 +4073,8 @@
   },
   {
    "id": "qn14",
-   "question": "Qui de nous partirait vivre à l'autre bout du monde ?"
+   "question": "Qui de nous partirait vivre à l'autre bout du monde ?",
+   "pour": "ag"
   },
   {
    "id": "qn15",
@@ -1588,7 +4110,8 @@
   },
   {
    "id": "qn23",
-   "question": "Qui de nous garderait un secret le plus longtemps ?"
+   "question": "Qui de nous garderait un secret le plus longtemps ?",
+   "pour": "ag"
   },
   {
    "id": "qn24",
@@ -1597,6 +4120,176 @@
   {
    "id": "qn25",
    "question": "Qui de nous enverrait le plus de messages par jour ?"
+  },
+  {
+   "id": "qn26",
+   "question": "Qui de nous passe le plus de temps sur son téléphone ?"
+  },
+  {
+   "id": "qn27",
+   "question": "Qui de nous ferait le buzz sur TikTok ?"
+  },
+  {
+   "id": "qn28",
+   "question": "Qui de nous répond aux messages trois jours après ?"
+  },
+  {
+   "id": "qn29",
+   "question": "Qui de nous a toujours 2 % de batterie ?"
+  },
+  {
+   "id": "qn30",
+   "question": "Qui de nous a le plus de photos de nourriture dans son téléphone ?"
+  },
+  {
+   "id": "qn31",
+   "question": "Qui de nous gagnerait Koh-Lanta ?"
+  },
+  {
+   "id": "qn32",
+   "question": "Qui de nous serait éliminé en premier à Koh-Lanta ?"
+  },
+  {
+   "id": "qn33",
+   "question": "Qui de nous ferait croire qu'il connaît la chanson alors que non ?"
+  },
+  {
+   "id": "qn34",
+   "question": "Qui de nous regarde la fin de la série sans attendre les autres ?"
+  },
+  {
+   "id": "qn35",
+   "question": "Qui de nous parlerait à un extraterrestre comme à un ami ?"
+  },
+  {
+   "id": "qn36",
+   "question": "Qui de nous triche aux jeux de société ?"
+  },
+  {
+   "id": "qn37",
+   "question": "Qui de nous est le plus mauvais perdant ?"
+  },
+  {
+   "id": "qn38",
+   "question": "Qui de nous pourrait manger des pâtes tous les jours ?"
+  },
+  {
+   "id": "qn39",
+   "question": "Qui de nous aurait un perroquet qui dit des bêtises ?"
+  },
+  {
+   "id": "qn40",
+   "question": "Qui de nous serait le meilleur super-héros ?"
+  },
+  {
+   "id": "qn41",
+   "question": "Qui de nous rigole quand il ne faut pas ?"
+  },
+  {
+   "id": "qn42",
+   "question": "Qui de nous met le plus de temps à se préparer ?"
+  },
+  {
+   "id": "qn43",
+   "question": "Qui de nous a la chambre la plus en désordre ?"
+  },
+  {
+   "id": "qn44",
+   "question": "Qui de nous mangerait un insecte pour 20 euros ?"
+  },
+  {
+   "id": "qn45",
+   "question": "Qui de nous battrait un robot aux échecs ?"
+  },
+  {
+   "id": "qn46",
+   "question": "Qui de nous s'endort devant les films ?"
+  },
+  {
+   "id": "qn47",
+   "question": "Qui de nous a peur des araignées ?"
+  },
+  {
+   "id": "qn48",
+   "question": "Qui de nous dirait oui à un voyage sur la Lune ?"
+  },
+  {
+   "id": "qn49",
+   "question": "Qui de nous serait le meilleur prof ?"
+  },
+  {
+   "id": "qn50",
+   "question": "Qui de nous inventerait une excuse incroyable pour un retard ?"
+  },
+  {
+   "id": "qn51",
+   "question": "Qui de nous garderait un dragon à la maison ?",
+   "pour": "e"
+  },
+  {
+   "id": "qn52",
+   "question": "Qui de nous mange le plus de bonbons ?",
+   "pour": "e"
+  },
+  {
+   "id": "qn53",
+   "question": "Qui de nous court le plus vite ?",
+   "pour": "e"
+  },
+  {
+   "id": "qn54",
+   "question": "Qui de nous ferait le meilleur pirate ?",
+   "pour": "e"
+  },
+  {
+   "id": "qn55",
+   "question": "Qui de nous fait les plus belles grimaces ?",
+   "pour": "e"
+  },
+  {
+   "id": "qn56",
+   "question": "Qui de nous a déjà envoyé un message à la mauvaise personne ?",
+   "pour": "ag"
+  },
+  {
+   "id": "qn57",
+   "question": "Qui de nous stalkerait un ancien crush ?",
+   "pour": "G"
+  },
+  {
+   "id": "qn58",
+   "question": "Qui de nous enverrait un message à son ex après une soirée ?",
+   "pour": "G"
+  },
+  {
+   "id": "qn59",
+   "question": "Qui de nous a déjà fait semblant de travailler ?",
+   "pour": "G"
+  },
+  {
+   "id": "qn60",
+   "question": "Qui de nous finirait sur la table à un mariage ?",
+   "pour": "G"
+  },
+  {
+   "id": "qn61",
+   "question": "Qui de nous a déjà dit « j'arrive » en étant encore sous la douche ?",
+   "pour": "ag"
+  },
+  {
+   "id": "qn62",
+   "question": "Qui de nous achète des choses inutiles à minuit sur Internet ?",
+   "pour": "G"
+  },
+  {
+   "id": "qn63",
+   "question": "Qui de nous quitterait son travail pour ouvrir un bar de plage ?",
+   "pour": "G"
+  },
+  {
+   "id": "qn64",
+   "question": "Qui de nous serait le plus dur à vivre en colocation ?",
+   "pour": "G"
   }
  ],
  "meme_longueur_onde": [
@@ -1634,7 +4327,8 @@
   },
   {
    "id": "lo09",
-   "theme": "Un métier en uniforme"
+   "theme": "Un métier en uniforme",
+   "pour": "ag"
   },
   {
    "id": "lo10",
@@ -1699,6 +4393,177 @@
   {
    "id": "lo25",
    "theme": "Un oiseau"
+  },
+  {
+   "id": "lo26",
+   "theme": "Une application du téléphone"
+  },
+  {
+   "id": "lo27",
+   "theme": "Un réseau social",
+   "pour": "ag"
+  },
+  {
+   "id": "lo28",
+   "theme": "Un jeu vidéo"
+  },
+  {
+   "id": "lo29",
+   "theme": "Un dessin animé"
+  },
+  {
+   "id": "lo30",
+   "theme": "Un film Disney"
+  },
+  {
+   "id": "lo31",
+   "theme": "Une série que tout le monde connaît",
+   "pour": "ag"
+  },
+  {
+   "id": "lo32",
+   "theme": "Un chanteur ou une chanteuse"
+  },
+  {
+   "id": "lo33",
+   "theme": "Un youtubeur ou une youtubeuse",
+   "pour": "ag"
+  },
+  {
+   "id": "lo34",
+   "theme": "Un sportif ou une sportive"
+  },
+  {
+   "id": "lo35",
+   "theme": "Un emoji qu'on utilise trop"
+  },
+  {
+   "id": "lo36",
+   "theme": "Quelque chose qu'on commande à emporter",
+   "pour": "ag"
+  },
+  {
+   "id": "lo37",
+   "theme": "Un goût de glace"
+  },
+  {
+   "id": "lo38",
+   "theme": "Une garniture de pizza"
+  },
+  {
+   "id": "lo39",
+   "theme": "Une marque de vêtements",
+   "pour": "ag"
+  },
+  {
+   "id": "lo40",
+   "theme": "Une marque de voiture"
+  },
+  {
+   "id": "lo41",
+   "theme": "Quelque chose de jaune"
+  },
+  {
+   "id": "lo42",
+   "theme": "Quelque chose qui fait peur"
+  },
+  {
+   "id": "lo43",
+   "theme": "Quelque chose qui sent mauvais"
+  },
+  {
+   "id": "lo44",
+   "theme": "Un bruit agaçant"
+  },
+  {
+   "id": "lo45",
+   "theme": "Une excuse pour un retard",
+   "pour": "ag"
+  },
+  {
+   "id": "lo46",
+   "theme": "Un cadeau qu'on n'aime pas recevoir",
+   "pour": "ag"
+  },
+  {
+   "id": "lo47",
+   "theme": "Quelque chose qu'on perd tout le temps"
+  },
+  {
+   "id": "lo48",
+   "theme": "Un animal qui vit dans l'eau"
+  },
+  {
+   "id": "lo49",
+   "theme": "Un animal dangereux"
+  },
+  {
+   "id": "lo50",
+   "theme": "Un bonbon",
+   "pour": "e"
+  },
+  {
+   "id": "lo51",
+   "theme": "Un jouet",
+   "pour": "e"
+  },
+  {
+   "id": "lo52",
+   "theme": "Un Pokémon",
+   "pour": "e"
+  },
+  {
+   "id": "lo53",
+   "theme": "Un jeu de la cour de récré",
+   "pour": "e"
+  },
+  {
+   "id": "lo54",
+   "theme": "Quelque chose dans un cartable",
+   "pour": "e"
+  },
+  {
+   "id": "lo55",
+   "theme": "Une émission de télé"
+  },
+  {
+   "id": "lo56",
+   "theme": "Une chanson de mariage",
+   "pour": "ag"
+  },
+  {
+   "id": "lo57",
+   "theme": "Un cocktail",
+   "pour": "G"
+  },
+  {
+   "id": "lo58",
+   "theme": "Une raison de rester au lit",
+   "pour": "G"
+  },
+  {
+   "id": "lo59",
+   "theme": "Quelque chose qu'on trouve dans un sac à main",
+   "pour": "ag"
+  },
+  {
+   "id": "lo60",
+   "theme": "Un sujet qui fâche en famille",
+   "pour": "G"
+  },
+  {
+   "id": "lo61",
+   "theme": "Un prénom à la mode",
+   "pour": "ag"
+  },
+  {
+   "id": "lo62",
+   "theme": "Une destination de rêve",
+   "pour": "ag"
+  },
+  {
+   "id": "lo63",
+   "theme": "Un super-pouvoir"
   }
  ],
  "emoji_express": [
@@ -1718,19 +4583,22 @@
    "id": "ex03",
    "emojis": "🦈 🌊",
    "titre": "Les Dents de la mer",
-   "categorie": "Film"
+   "categorie": "Film",
+   "pour": "ag"
   },
   {
    "id": "ex04",
    "emojis": "🚢 🧊 💔",
    "titre": "Titanic",
-   "categorie": "Film"
+   "categorie": "Film",
+   "pour": "ag"
   },
   {
    "id": "ex05",
    "emojis": "🧙‍♂️ 💍 🌋",
    "titre": "Le Seigneur des anneaux",
-   "categorie": "Film"
+   "categorie": "Film",
+   "pour": "ag"
   },
   {
    "id": "ex06",
@@ -1826,7 +4694,8 @@
    "id": "ex21",
    "emojis": "👀 💰",
    "titre": "Coûter les yeux de la tête",
-   "categorie": "Expression"
+   "categorie": "Expression",
+   "pour": "ag"
   },
   {
    "id": "ex22",
@@ -1844,7 +4713,8 @@
    "id": "ex24",
    "emojis": "🦶 🍽️",
    "titre": "Mettre les pieds dans le plat",
-   "categorie": "Expression"
+   "categorie": "Expression",
+   "pour": "ag"
   },
   {
    "id": "ex25",
@@ -1868,13 +4738,15 @@
    "id": "ex28",
    "emojis": "❤️ ✋",
    "titre": "Avoir le cœur sur la main",
-   "categorie": "Expression"
+   "categorie": "Expression",
+   "pour": "ag"
   },
   {
    "id": "ex29",
    "emojis": "🗣️ 🥗",
    "titre": "Raconter des salades",
-   "categorie": "Expression"
+   "categorie": "Expression",
+   "pour": "ag"
   },
   {
    "id": "ex30",
@@ -1886,7 +4758,8 @@
    "id": "ex31",
    "emojis": "🥚 🧺",
    "titre": "Mettre tous ses œufs dans le même panier",
-   "categorie": "Expression"
+   "categorie": "Expression",
+   "pour": "ag"
   },
   {
    "id": "ex32",
@@ -1898,14 +4771,241 @@
    "id": "ex33",
    "emojis": "🐮 🇪🇸",
    "titre": "Parler français comme une vache espagnole",
+   "categorie": "Expression",
+   "pour": "ag"
+  },
+  {
+   "id": "ex34",
+   "emojis": "👩‍🦰 🧜‍♀️ 🌊",
+   "titre": "La Petite Sirène",
+   "categorie": "Film"
+  },
+  {
+   "id": "ex35",
+   "emojis": "👧 🌊 🛶",
+   "titre": "Vaiana",
+   "categorie": "Film"
+  },
+  {
+   "id": "ex36",
+   "emojis": "💀 🎸 🇲🇽",
+   "titre": "Coco",
+   "categorie": "Film"
+  },
+  {
+   "id": "ex37",
+   "emojis": "👗 💖 👱‍♀️",
+   "titre": "Barbie",
+   "categorie": "Film"
+  },
+  {
+   "id": "ex38",
+   "emojis": "🍄 👨‍🔧 🐢",
+   "titre": "Super Mario Bros. le film",
+   "categorie": "Film"
+  },
+  {
+   "id": "ex39",
+   "emojis": "🍌 👓 🟡",
+   "titre": "Les Minions",
+   "categorie": "Film"
+  },
+  {
+   "id": "ex40",
+   "emojis": "🧠 😀 😢 😡",
+   "titre": "Vice-versa",
+   "categorie": "Film"
+  },
+  {
+   "id": "ex41",
+   "emojis": "🎤 👩‍🎤 👹",
+   "titre": "KPop Demon Hunters",
+   "categorie": "Film"
+  },
+  {
+   "id": "ex42",
+   "emojis": "💚 🧙‍♀️ 🩷",
+   "titre": "Wicked",
+   "categorie": "Film"
+  },
+  {
+   "id": "ex43",
+   "emojis": "🏜️ 🪱",
+   "titre": "Dune",
+   "categorie": "Film",
+   "pour": "ag"
+  },
+  {
+   "id": "ex44",
+   "emojis": "🔵 👽 🌳",
+   "titre": "Avatar",
+   "categorie": "Film"
+  },
+  {
+   "id": "ex45",
+   "emojis": "💊 🔴 🔵 🕶️",
+   "titre": "Matrix",
+   "categorie": "Film",
+   "pour": "ag"
+  },
+  {
+   "id": "ex46",
+   "emojis": "🏠 👦 🎄 🪤",
+   "titre": "Maman, j'ai raté l'avion",
+   "categorie": "Film"
+  },
+  {
+   "id": "ex47",
+   "emojis": "⚔️ 🏛️ 🦁",
+   "titre": "Gladiator",
+   "categorie": "Film",
+   "pour": "ag"
+  },
+  {
+   "id": "ex48",
+   "emojis": "👨‍🦽 🤝 😂",
+   "titre": "Intouchables",
+   "categorie": "Film"
+  },
+  {
+   "id": "ex49",
+   "emojis": "🦑 🎮",
+   "titre": "Squid Game",
+   "categorie": "Série",
+   "pour": "g"
+  },
+  {
+   "id": "ex50",
+   "emojis": "🧇 👧 🚲 👾",
+   "titre": "Stranger Things",
+   "categorie": "Série",
+   "pour": "ag"
+  },
+  {
+   "id": "ex51",
+   "emojis": "🖤 👧 🎻 ✋",
+   "titre": "Mercredi",
+   "categorie": "Série"
+  },
+  {
+   "id": "ex52",
+   "emojis": "🐉 ⚔️ 👑",
+   "titre": "Game of Thrones",
+   "categorie": "Série",
+   "pour": "ag"
+  },
+  {
+   "id": "ex53",
+   "emojis": "💶 🎭 🔴",
+   "titre": "La Casa de papel",
+   "categorie": "Série",
+   "pour": "ag"
+  },
+  {
+   "id": "ex54",
+   "emojis": "🧽 🍍 🌊",
+   "titre": "Bob l'éponge",
+   "categorie": "Série"
+  },
+  {
+   "id": "ex55",
+   "emojis": "🐞 🐈‍⬛ 🗼",
+   "titre": "Miraculous",
+   "categorie": "Série"
+  },
+  {
+   "id": "ex56",
+   "emojis": "🐶 🚒 🚓",
+   "titre": "Pat' Patrouille",
+   "categorie": "Série",
+   "pour": "e"
+  },
+  {
+   "id": "ex57",
+   "emojis": "🎩 💎 🇫🇷",
+   "titre": "Lupin",
+   "categorie": "Série",
+   "pour": "ag"
+  },
+  {
+   "id": "ex58",
+   "emojis": "🐺 🍽️",
+   "titre": "Avoir une faim de loup",
    "categorie": "Expression"
+  },
+  {
+   "id": "ex59",
+   "emojis": "🍒 🎂",
+   "titre": "La cerise sur le gâteau",
+   "categorie": "Expression"
+  },
+  {
+   "id": "ex60",
+   "emojis": "👀 🧈 🖤",
+   "titre": "Avoir un œil au beurre noir",
+   "categorie": "Expression",
+   "pour": "ag"
+  },
+  {
+   "id": "ex61",
+   "emojis": "🐔 💋 🦷",
+   "titre": "Quand les poules auront des dents",
+   "categorie": "Expression"
+  },
+  {
+   "id": "ex62",
+   "emojis": "🥕 🔥",
+   "titre": "Les carottes sont cuites",
+   "categorie": "Expression",
+   "pour": "ag"
+  },
+  {
+   "id": "ex63",
+   "emojis": "🧊 💥",
+   "titre": "Briser la glace",
+   "categorie": "Expression",
+   "pour": "ag"
+  },
+  {
+   "id": "ex64",
+   "emojis": "🐘 🧠",
+   "titre": "Avoir une mémoire d'éléphant",
+   "categorie": "Expression"
+  },
+  {
+   "id": "ex65",
+   "emojis": "🌙 🍯",
+   "titre": "La lune de miel",
+   "categorie": "Expression",
+   "pour": "ag"
+  },
+  {
+   "id": "ex66",
+   "emojis": "🍎 ✂️ 🍐",
+   "titre": "Couper la poire en deux",
+   "categorie": "Expression",
+   "pour": "ag"
+  },
+  {
+   "id": "ex67",
+   "emojis": "🐟 💧 😊",
+   "titre": "Être comme un poisson dans l'eau",
+   "categorie": "Expression"
+  },
+  {
+   "id": "ex68",
+   "emojis": "🐢 🚶",
+   "titre": "Avancer comme une tortue",
+   "categorie": "Expression",
+   "pour": "e"
   }
  ],
  "blind_test": [
   {
    "id": "bt01",
    "titre": "Alors on danse",
-   "artiste": "Stromae"
+   "artiste": "Stromae",
+   "pour": "ag"
   },
   {
    "id": "bt02",
@@ -1915,7 +5015,8 @@
   {
    "id": "bt03",
    "titre": "Je veux",
-   "artiste": "Zaz"
+   "artiste": "Zaz",
+   "pour": "ag"
   },
   {
    "id": "bt04",
@@ -1925,17 +5026,20 @@
   {
    "id": "bt05",
    "titre": "Tous les mêmes",
-   "artiste": "Stromae"
+   "artiste": "Stromae",
+   "pour": "ag"
   },
   {
    "id": "bt06",
    "titre": "Djadja",
-   "artiste": "Aya Nakamura"
+   "artiste": "Aya Nakamura",
+   "pour": "ag"
   },
   {
    "id": "bt07",
    "titre": "Balance ton quoi",
-   "artiste": "Angèle"
+   "artiste": "Angèle",
+   "pour": "ag"
   },
   {
    "id": "bt08",
@@ -1960,32 +5064,38 @@
   {
    "id": "bt12",
    "titre": "Mistral gagnant",
-   "artiste": "Renaud"
+   "artiste": "Renaud",
+   "pour": "ag"
   },
   {
    "id": "bt13",
    "titre": "Foule sentimentale",
-   "artiste": "Alain Souchon"
+   "artiste": "Alain Souchon",
+   "pour": "g"
   },
   {
    "id": "bt14",
    "titre": "L'aventurier",
-   "artiste": "Indochine"
+   "artiste": "Indochine",
+   "pour": "ag"
   },
   {
    "id": "bt15",
    "titre": "Ella, elle l'a",
-   "artiste": "France Gall"
+   "artiste": "France Gall",
+   "pour": "g"
   },
   {
    "id": "bt16",
    "titre": "Résiste",
-   "artiste": "France Gall"
+   "artiste": "France Gall",
+   "pour": "ag"
   },
   {
    "id": "bt17",
    "titre": "Femme like U",
-   "artiste": "K-Maro"
+   "artiste": "K-Maro",
+   "pour": "g"
   },
   {
    "id": "bt18",
@@ -1995,22 +5105,26 @@
   {
    "id": "bt19",
    "titre": "Les démons de minuit",
-   "artiste": "Images"
+   "artiste": "Images",
+   "pour": "ag"
   },
   {
    "id": "bt20",
    "titre": "Voyage voyage",
-   "artiste": "Desireless"
+   "artiste": "Desireless",
+   "pour": "ag"
   },
   {
    "id": "bt21",
    "titre": "Joe le taxi",
-   "artiste": "Vanessa Paradis"
+   "artiste": "Vanessa Paradis",
+   "pour": "g"
   },
   {
    "id": "bt22",
    "titre": "Il jouait du piano debout",
-   "artiste": "France Gall"
+   "artiste": "France Gall",
+   "pour": "g"
   },
   {
    "id": "bt23",
@@ -2020,62 +5134,74 @@
   {
    "id": "bt24",
    "titre": "L'été indien",
-   "artiste": "Joe Dassin"
+   "artiste": "Joe Dassin",
+   "pour": "g"
   },
   {
    "id": "bt25",
    "titre": "Comme d'habitude",
-   "artiste": "Claude François"
+   "artiste": "Claude François",
+   "pour": "g"
   },
   {
    "id": "bt26",
    "titre": "Alexandrie Alexandra",
-   "artiste": "Claude François"
+   "artiste": "Claude François",
+   "pour": "g"
   },
   {
    "id": "bt27",
    "titre": "Je l'aime à mourir",
-   "artiste": "Francis Cabrel"
+   "artiste": "Francis Cabrel",
+   "pour": "g"
   },
   {
    "id": "bt28",
    "titre": "Allumer le feu",
-   "artiste": "Johnny Hallyday"
+   "artiste": "Johnny Hallyday",
+   "pour": "ag"
   },
   {
    "id": "bt29",
    "titre": "Que je t'aime",
-   "artiste": "Johnny Hallyday"
+   "artiste": "Johnny Hallyday",
+   "pour": "ag"
   },
   {
    "id": "bt30",
    "titre": "La Bohème",
-   "artiste": "Charles Aznavour"
+   "artiste": "Charles Aznavour",
+   "pour": "ag"
   },
   {
    "id": "bt31",
    "titre": "Non, je ne regrette rien",
-   "artiste": "Édith Piaf"
+   "artiste": "Édith Piaf",
+   "pour": "ag"
   },
   {
    "id": "bt32",
    "titre": "La vie en rose",
-   "artiste": "Édith Piaf"
+   "artiste": "Édith Piaf",
+   "pour": "ag"
   },
   {
    "id": "bt33",
    "titre": "Ne me quitte pas",
-   "artiste": "Jacques Brel"
+   "artiste": "Jacques Brel",
+   "pour": "g"
   },
   {
    "id": "bt34",
    "titre": "Le sud",
-   "artiste": "Nino Ferrer"
+   "artiste": "Nino Ferrer",
+   "pour": "g"
   },
   {
    "id": "bt35",
    "titre": "Tata Yoyo",
-   "artiste": "Annie Cordy"
+   "artiste": "Annie Cordy",
+   "pour": "g"
   },
   {
    "id": "bt36",
@@ -2085,22 +5211,26 @@
   {
    "id": "bt37",
    "titre": "Lambé An Dro",
-   "artiste": "Manau"
+   "artiste": "Manau",
+   "pour": "ag"
   },
   {
    "id": "bt38",
    "titre": "Pas toi",
-   "artiste": "Jean-Jacques Goldman"
+   "artiste": "Jean-Jacques Goldman",
+   "pour": "ag"
   },
   {
    "id": "bt39",
    "titre": "Envole-moi",
-   "artiste": "Jean-Jacques Goldman"
+   "artiste": "Jean-Jacques Goldman",
+   "pour": "ag"
   },
   {
    "id": "bt40",
    "titre": "Ça m'énerve",
-   "artiste": "Helmut Fritz"
+   "artiste": "Helmut Fritz",
+   "pour": "ag"
   },
   {
    "id": "bt41",
@@ -2110,17 +5240,20 @@
   {
    "id": "bt42",
    "titre": "Billie Jean",
-   "artiste": "Michael Jackson"
+   "artiste": "Michael Jackson",
+   "pour": "ag"
   },
   {
    "id": "bt43",
    "titre": "Thriller",
-   "artiste": "Michael Jackson"
+   "artiste": "Michael Jackson",
+   "pour": "ag"
   },
   {
    "id": "bt44",
    "titre": "Bohemian Rhapsody",
-   "artiste": "Queen"
+   "artiste": "Queen",
+   "pour": "ag"
   },
   {
    "id": "bt45",
@@ -2130,42 +5263,50 @@
   {
    "id": "bt46",
    "titre": "I Will Survive",
-   "artiste": "Gloria Gaynor"
+   "artiste": "Gloria Gaynor",
+   "pour": "ag"
   },
   {
    "id": "bt47",
    "titre": "Like a Prayer",
-   "artiste": "Madonna"
+   "artiste": "Madonna",
+   "pour": "ag"
   },
   {
    "id": "bt48",
    "titre": "Smells Like Teen Spirit",
-   "artiste": "Nirvana"
+   "artiste": "Nirvana",
+   "pour": "ag"
   },
   {
    "id": "bt49",
    "titre": "Wannabe",
-   "artiste": "Spice Girls"
+   "artiste": "Spice Girls",
+   "pour": "ag"
   },
   {
    "id": "bt50",
    "titre": "...Baby One More Time",
-   "artiste": "Britney Spears"
+   "artiste": "Britney Spears",
+   "pour": "ag"
   },
   {
    "id": "bt51",
    "titre": "Umbrella",
-   "artiste": "Rihanna"
+   "artiste": "Rihanna",
+   "pour": "ag"
   },
   {
    "id": "bt52",
    "titre": "Crazy in Love",
-   "artiste": "Beyoncé"
+   "artiste": "Beyoncé",
+   "pour": "ag"
   },
   {
    "id": "bt53",
    "titre": "Rolling in the Deep",
-   "artiste": "Adele"
+   "artiste": "Adele",
+   "pour": "ag"
   },
   {
    "id": "bt54",
@@ -2175,12 +5316,14 @@
   {
    "id": "bt55",
    "titre": "Get Lucky",
-   "artiste": "Daft Punk"
+   "artiste": "Daft Punk",
+   "pour": "ag"
   },
   {
    "id": "bt56",
    "titre": "One More Time",
-   "artiste": "Daft Punk"
+   "artiste": "Daft Punk",
+   "pour": "ag"
   },
   {
    "id": "bt57",
@@ -2190,7 +5333,8 @@
   {
    "id": "bt58",
    "titre": "Uptown Funk",
-   "artiste": "Mark Ronson"
+   "artiste": "Mark Ronson",
+   "pour": "ag"
   },
   {
    "id": "bt59",
@@ -2200,12 +5344,14 @@
   {
    "id": "bt60",
    "titre": "Blinding Lights",
-   "artiste": "The Weeknd"
+   "artiste": "The Weeknd",
+   "pour": "ag"
   },
   {
    "id": "bt61",
    "titre": "Bad Guy",
-   "artiste": "Billie Eilish"
+   "artiste": "Billie Eilish",
+   "pour": "ag"
   },
   {
    "id": "bt62",
@@ -2215,7 +5361,8 @@
   {
    "id": "bt63",
    "titre": "Hey Jude",
-   "artiste": "The Beatles"
+   "artiste": "The Beatles",
+   "pour": "ag"
   },
   {
    "id": "bt64",
@@ -2225,12 +5372,14 @@
   {
    "id": "bt65",
    "titre": "Hotel California",
-   "artiste": "Eagles"
+   "artiste": "Eagles",
+   "pour": "ag"
   },
   {
    "id": "bt66",
    "titre": "Africa",
-   "artiste": "Toto"
+   "artiste": "Toto",
+   "pour": "ag"
   },
   {
    "id": "bt67",
@@ -2246,6 +5395,337 @@
    "id": "bt69",
    "titre": "Let It Go",
    "artiste": "Idina Menzel"
+  },
+  {
+   "id": "bt70",
+   "titre": "Bande organisée",
+   "artiste": "13 Organisé",
+   "pour": "ag"
+  },
+  {
+   "id": "bt71",
+   "titre": "Tchikita",
+   "artiste": "Jul",
+   "pour": "ag"
+  },
+  {
+   "id": "bt72",
+   "titre": "La Quête",
+   "artiste": "Orelsan",
+   "pour": "ag"
+  },
+  {
+   "id": "bt73",
+   "titre": "Basique",
+   "artiste": "Orelsan",
+   "pour": "ag"
+  },
+  {
+   "id": "bt74",
+   "titre": "Dommage",
+   "artiste": "Bigflo & Oli"
+  },
+  {
+   "id": "bt75",
+   "titre": "Ceux qu'on était",
+   "artiste": "Pierre Garnier"
+  },
+  {
+   "id": "bt76",
+   "titre": "La symphonie des éclairs",
+   "artiste": "Zaho de Sagazan",
+   "pour": "ag"
+  },
+  {
+   "id": "bt77",
+   "titre": "Popcorn salé",
+   "artiste": "Santa"
+  },
+  {
+   "id": "bt78",
+   "titre": "Recommence-moi",
+   "artiste": "Santa"
+  },
+  {
+   "id": "bt79",
+   "titre": "Je m'en vais",
+   "artiste": "Vianney"
+  },
+  {
+   "id": "bt80",
+   "titre": "Beau-papa",
+   "artiste": "Vianney"
+  },
+  {
+   "id": "bt81",
+   "titre": "En feu",
+   "artiste": "Soprano"
+  },
+  {
+   "id": "bt82",
+   "titre": "Le coach",
+   "artiste": "Soprano"
+  },
+  {
+   "id": "bt83",
+   "titre": "Avenir",
+   "artiste": "Louane"
+  },
+  {
+   "id": "bt84",
+   "titre": "J'ai cherché",
+   "artiste": "Amir"
+  },
+  {
+   "id": "bt85",
+   "titre": "La grenade",
+   "artiste": "Clara Luciani"
+  },
+  {
+   "id": "bt86",
+   "titre": "Respire encore",
+   "artiste": "Clara Luciani"
+  },
+  {
+   "id": "bt87",
+   "titre": "Color Gitano",
+   "artiste": "Kendji Girac"
+  },
+  {
+   "id": "bt88",
+   "titre": "Pookie",
+   "artiste": "Aya Nakamura",
+   "pour": "ag"
+  },
+  {
+   "id": "bt89",
+   "titre": "Copines",
+   "artiste": "Aya Nakamura",
+   "pour": "ag"
+  },
+  {
+   "id": "bt90",
+   "titre": "L'enfer",
+   "artiste": "Stromae",
+   "pour": "ag"
+  },
+  {
+   "id": "bt91",
+   "titre": "Formidable",
+   "artiste": "Stromae",
+   "pour": "ag"
+  },
+  {
+   "id": "bt92",
+   "titre": "melodrama",
+   "artiste": "Disiz",
+   "pour": "ag"
+  },
+  {
+   "id": "bt93",
+   "titre": "Voilà",
+   "artiste": "Barbara Pravi",
+   "pour": "ag"
+  },
+  {
+   "id": "bt94",
+   "titre": "Désenchantée",
+   "artiste": "Mylène Farmer",
+   "pour": "ag"
+  },
+  {
+   "id": "bt95",
+   "titre": "J'ai demandé à la lune",
+   "artiste": "Indochine",
+   "pour": "ag"
+  },
+  {
+   "id": "bt96",
+   "titre": "Un autre monde",
+   "artiste": "Téléphone",
+   "pour": "g"
+  },
+  {
+   "id": "bt97",
+   "titre": "Nuit de folie",
+   "artiste": "Début De Soirée",
+   "pour": "ag"
+  },
+  {
+   "id": "bt98",
+   "titre": "Born to Be Alive",
+   "artiste": "Patrick Hernandez",
+   "pour": "g"
+  },
+  {
+   "id": "bt99",
+   "titre": "Flowers",
+   "artiste": "Miley Cyrus"
+  },
+  {
+   "id": "bt100",
+   "titre": "Espresso",
+   "artiste": "Sabrina Carpenter",
+   "pour": "ag"
+  },
+  {
+   "id": "bt101",
+   "titre": "APT.",
+   "artiste": "ROSÉ"
+  },
+  {
+   "id": "bt102",
+   "titre": "Die With A Smile",
+   "artiste": "Lady Gaga",
+   "pour": "ag"
+  },
+  {
+   "id": "bt103",
+   "titre": "As It Was",
+   "artiste": "Harry Styles"
+  },
+  {
+   "id": "bt104",
+   "titre": "Watermelon Sugar",
+   "artiste": "Harry Styles",
+   "pour": "ag"
+  },
+  {
+   "id": "bt105",
+   "titre": "Levitating",
+   "artiste": "Dua Lipa"
+  },
+  {
+   "id": "bt106",
+   "titre": "Houdini",
+   "artiste": "Dua Lipa",
+   "pour": "ag"
+  },
+  {
+   "id": "bt107",
+   "titre": "Birds of a Feather",
+   "artiste": "Billie Eilish"
+  },
+  {
+   "id": "bt108",
+   "titre": "Believer",
+   "artiste": "Imagine Dragons"
+  },
+  {
+   "id": "bt109",
+   "titre": "Dynamite",
+   "artiste": "BTS"
+  },
+  {
+   "id": "bt110",
+   "titre": "How You Like That",
+   "artiste": "BLACKPINK",
+   "pour": "ag"
+  },
+  {
+   "id": "bt111",
+   "titre": "Golden",
+   "artiste": "HUNTR/X"
+  },
+  {
+   "id": "bt112",
+   "titre": "Good 4 U",
+   "artiste": "Olivia Rodrigo",
+   "pour": "ag"
+  },
+  {
+   "id": "bt113",
+   "titre": "Thank U, Next",
+   "artiste": "Ariana Grande",
+   "pour": "ag"
+  },
+  {
+   "id": "bt114",
+   "titre": "Anti-Hero",
+   "artiste": "Taylor Swift",
+   "pour": "ag"
+  },
+  {
+   "id": "bt115",
+   "titre": "Love Story",
+   "artiste": "Taylor Swift"
+  },
+  {
+   "id": "bt116",
+   "titre": "Roar",
+   "artiste": "Katy Perry"
+  },
+  {
+   "id": "bt117",
+   "titre": "Firework",
+   "artiste": "Katy Perry"
+  },
+  {
+   "id": "bt118",
+   "titre": "Waka Waka",
+   "artiste": "Shakira"
+  },
+  {
+   "id": "bt119",
+   "titre": "Viva la Vida",
+   "artiste": "Coldplay",
+   "pour": "ag"
+  },
+  {
+   "id": "bt120",
+   "titre": "Someone Like You",
+   "artiste": "Adele",
+   "pour": "ag"
+  },
+  {
+   "id": "bt121",
+   "titre": "Bad Romance",
+   "artiste": "Lady Gaga",
+   "pour": "ag"
+  },
+  {
+   "id": "bt122",
+   "titre": "Poker Face",
+   "artiste": "Lady Gaga",
+   "pour": "ag"
+  },
+  {
+   "id": "bt123",
+   "titre": "Diamonds",
+   "artiste": "Rihanna"
+  },
+  {
+   "id": "bt124",
+   "titre": "Dance Monkey",
+   "artiste": "Tones And I"
+  },
+  {
+   "id": "bt125",
+   "titre": "Beggin'",
+   "artiste": "Måneskin",
+   "pour": "ag"
+  },
+  {
+   "id": "bt126",
+   "titre": "Eye of the Tiger",
+   "artiste": "Survivor"
+  },
+  {
+   "id": "bt127",
+   "titre": "Wake Me Up",
+   "artiste": "Avicii"
+  },
+  {
+   "id": "bt128",
+   "titre": "Titanium",
+   "artiste": "David Guetta",
+   "pour": "ag"
+  },
+  {
+   "id": "bt129",
+   "titre": "Jerusalema",
+   "artiste": "Master KG",
+   "pour": "ag"
   }
  ],
  "repliques": [
@@ -2295,7 +5775,8 @@
     "Le Dîner de cons",
     "Intouchables"
    ],
-   "source": "Antoine Bailleul (Dany Boon)"
+   "source": "Antoine Bailleul (Dany Boon)",
+   "pour": "ag"
   },
   {
    "id": "rp05",
@@ -2319,7 +5800,8 @@
     "Les Visiteurs",
     "OSS 117 : Le Caire, nid d'espions"
    ],
-   "source": "François Pignon (Jacques Villeret)"
+   "source": "François Pignon (Jacques Villeret)",
+   "pour": "ag"
   },
   {
    "id": "rp07",
@@ -2331,7 +5813,8 @@
     "La Grande Vadrouille",
     "Les Bronzés"
    ],
-   "source": "Hubert Bonisseur de La Bath (Jean Dujardin)"
+   "source": "Hubert Bonisseur de La Bath (Jean Dujardin)",
+   "pour": "ag"
   },
   {
    "id": "rp08",
@@ -2343,7 +5826,8 @@
     "Jacquouille la Fripouille",
     "François Pignon"
    ],
-   "source": "Dans Les Bronzés font du ski"
+   "source": "Dans Les Bronzés font du ski",
+   "pour": "ag"
   },
   {
    "id": "rp09",
@@ -2355,7 +5839,8 @@
     "La Cité de la peur",
     "Kaamelott"
    ],
-   "source": "Otis le scribe"
+   "source": "Otis le scribe",
+   "pour": "ag"
   },
   {
    "id": "rp10",
@@ -2367,7 +5852,8 @@
     "Pirates des Caraïbes",
     "Avatar"
    ],
-   "source": "Jack (Leonardo DiCaprio) à la proue du bateau"
+   "source": "Jack (Leonardo DiCaprio) à la proue du bateau",
+   "pour": "ag"
   },
   {
    "id": "rp11",
@@ -2391,7 +5877,8 @@
     "Rocky",
     "Robocop"
    ],
-   "source": "Arnold Schwarzenegger dans Terminator"
+   "source": "Arnold Schwarzenegger dans Terminator",
+   "pour": "ag"
   },
   {
    "id": "rp13",
@@ -2403,7 +5890,8 @@
     "Dobby",
     "Yoda"
    ],
-   "source": "Dans Le Seigneur des anneaux"
+   "source": "Dans Le Seigneur des anneaux",
+   "pour": "ag"
   },
   {
    "id": "rp14",
@@ -2415,7 +5903,8 @@
     "Merlin",
     "Obi-Wan Kenobi"
    ],
-   "source": "Dans Le Seigneur des anneaux"
+   "source": "Dans Le Seigneur des anneaux",
+   "pour": "ag"
   },
   {
    "id": "rp15",
@@ -2427,7 +5916,8 @@
     "Titanic",
     "Rain Man"
    ],
-   "source": "Forrest (Tom Hanks)"
+   "source": "Forrest (Tom Hanks)",
+   "pour": "ag"
   },
   {
    "id": "rp16",
@@ -2535,7 +6025,8 @@
     "Le capitaine Haddock",
     "Gandalf"
    ],
-   "source": "Dans Retour vers le futur"
+   "source": "Dans Retour vers le futur",
+   "pour": "ag"
   },
   {
    "id": "rp25",
@@ -2571,7 +6062,8 @@
     "Le roi Arthur",
     "Merlin"
    ],
-   "source": "Dans la série Kaamelott"
+   "source": "Dans la série Kaamelott",
+   "pour": "ag"
   },
   {
    "id": "rp28",
@@ -2619,7 +6111,8 @@
     "Terminator",
     "Superman"
    ],
-   "source": "Sylvester Stallone dans Rocky"
+   "source": "Sylvester Stallone dans Rocky",
+   "pour": "ag"
   },
   {
    "id": "rp32",
@@ -2631,7 +6124,8 @@
     "Le Petit Nicolas",
     "Alice au pays des merveilles"
    ],
-   "source": "Le renard, chez Saint-Exupéry"
+   "source": "Le renard, chez Saint-Exupéry",
+   "pour": "ag"
   },
   {
    "id": "rp33",
@@ -2643,7 +6137,8 @@
     "Barack Obama",
     "Winston Churchill"
    ],
-   "source": "À Berlin, en 1963"
+   "source": "À Berlin, en 1963",
+   "pour": "ag"
   },
   {
    "id": "rp34",
@@ -2655,7 +6150,8 @@
     "Barack Obama",
     "Gandhi"
    ],
-   "source": "À Washington, en 1963"
+   "source": "À Washington, en 1963",
+   "pour": "ag"
   },
   {
    "id": "rp35",
@@ -2667,7 +6163,8 @@
     "Thomas Pesquet",
     "Christophe Colomb"
    ],
-   "source": "Premier pas sur la Lune, en 1969"
+   "source": "Premier pas sur la Lune, en 1969",
+   "pour": "ag"
   },
   {
    "id": "rp36",
@@ -2679,7 +6176,8 @@
     "Jacques Chirac",
     "Napoléon"
    ],
-   "source": "À Alger, en 1958"
+   "source": "À Alger, en 1958",
+   "pour": "ag"
   },
   {
    "id": "rp37",
@@ -2691,7 +6189,8 @@
     "Albert Einstein",
     "Isaac Newton"
    ],
-   "source": "« J'ai trouvé ! », dans son bain, selon la légende"
+   "source": "« J'ai trouvé ! », dans son bain, selon la légende",
+   "pour": "ag"
   },
   {
    "id": "rp38",
@@ -2703,7 +6202,223 @@
     "Voltaire",
     "Socrate"
    ],
-   "source": "Dans le Discours de la méthode"
+   "source": "Dans le Discours de la méthode",
+   "pour": "ag"
+  },
+  {
+   "id": "rp39",
+   "replique": "Libérée, délivrée !",
+   "question": "Qui chante ça ?",
+   "reponse": "Elsa",
+   "leurres": [
+    "Anna",
+    "Raiponce",
+    "Blanche-Neige"
+   ],
+   "source": "Dans La Reine des neiges"
+  },
+  {
+   "id": "rp40",
+   "replique": "Je s'appelle Groot.",
+   "question": "Dans quelle saga ?",
+   "reponse": "Les Gardiens de la Galaxie",
+   "leurres": [
+    "Star Wars",
+    "Avatar",
+    "Transformers"
+   ],
+   "source": "Groot, l'arbre qui parle peu"
+  },
+  {
+   "id": "rp41",
+   "replique": "L'hiver vient.",
+   "question": "De quelle série ?",
+   "reponse": "Game of Thrones",
+   "leurres": [
+    "Vikings",
+    "The Crown",
+    "The Witcher"
+   ],
+   "source": "La devise des Stark",
+   "pour": "ag"
+  },
+  {
+   "id": "rp42",
+   "replique": "Un grand pouvoir implique de grandes responsabilités.",
+   "question": "De quel super-héros est-ce la leçon ?",
+   "reponse": "Spider-Man",
+   "leurres": [
+    "Batman",
+    "Superman",
+    "Iron Man"
+   ],
+   "source": "La leçon de l'oncle Ben"
+  },
+  {
+   "id": "rp43",
+   "replique": "Je suis Batman.",
+   "question": "Qui a dit ça ?",
+   "reponse": "Batman",
+   "leurres": [
+    "Le Joker",
+    "Robin",
+    "Superman"
+   ],
+   "source": "Facile, mais il fallait oser",
+   "pour": "e"
+  },
+  {
+   "id": "rp44",
+   "replique": "Miroir, mon beau miroir, qui est la plus belle ?",
+   "question": "Qui a dit ça ?",
+   "reponse": "La Reine, dans Blanche-Neige",
+   "leurres": [
+    "Cendrillon",
+    "La Petite Sirène",
+    "Maléfique"
+   ],
+   "source": "Dans Blanche-Neige"
+  },
+  {
+   "id": "rp45",
+   "replique": "Tire la chevillette, la bobinette cherra.",
+   "question": "De quel conte ?",
+   "reponse": "Le Petit Chaperon rouge",
+   "leurres": [
+    "Le Chat botté",
+    "Barbe bleue",
+    "Le Petit Poucet"
+   ],
+   "source": "Le conte de Charles Perrault"
+  },
+  {
+   "id": "rp46",
+   "replique": "Anne, ma sœur Anne, ne vois-tu rien venir ?",
+   "question": "De quel conte ?",
+   "reponse": "Barbe bleue",
+   "leurres": [
+    "Cendrillon",
+    "Peau d'âne",
+    "La Belle au bois dormant"
+   ],
+   "source": "Le conte de Charles Perrault",
+   "pour": "ag"
+  },
+  {
+   "id": "rp47",
+   "replique": "Être ou ne pas être, telle est la question.",
+   "question": "De quelle pièce ?",
+   "reponse": "Hamlet",
+   "leurres": [
+    "Roméo et Juliette",
+    "Le Cid",
+    "Macbeth"
+   ],
+   "source": "De William Shakespeare",
+   "pour": "ag"
+  },
+  {
+   "id": "rp48",
+   "replique": "C'est un roc ! C'est un pic ! C'est un cap !",
+   "question": "Qui a dit ça ?",
+   "reponse": "Cyrano de Bergerac",
+   "leurres": [
+    "Don Juan",
+    "D'Artagnan",
+    "Rodrigue"
+   ],
+   "source": "Dans la tirade du nez",
+   "pour": "ag"
+  },
+  {
+   "id": "rp49",
+   "replique": "Un pour tous, tous pour un !",
+   "question": "De quels héros est-ce la devise ?",
+   "reponse": "Les Trois Mousquetaires",
+   "leurres": [
+    "Les Avengers",
+    "Les Tortues Ninja",
+    "Les Quatre Fantastiques"
+   ],
+   "source": "Le roman d'Alexandre Dumas"
+  },
+  {
+   "id": "rp50",
+   "replique": "Pika pika !",
+   "question": "Qui dit ça ?",
+   "reponse": "Pikachu",
+   "leurres": [
+    "Salamèche",
+    "Stitch",
+    "Totoro"
+   ],
+   "source": "Dans Pokémon",
+   "pour": "e"
+  },
+  {
+   "id": "rp51",
+   "replique": "T'as de beaux yeux, tu sais.",
+   "question": "Qui dit ça à Michèle Morgan ?",
+   "reponse": "Jean Gabin",
+   "leurres": [
+    "Alain Delon",
+    "Lino Ventura",
+    "Fernandel"
+   ],
+   "source": "Dans Le Quai des brumes (1938)",
+   "pour": "g"
+  },
+  {
+   "id": "rp52",
+   "replique": "Les cons, ça ose tout.",
+   "question": "De quel film ?",
+   "reponse": "Les Tontons flingueurs",
+   "leurres": [
+    "Le Corniaud",
+    "La Grande Vadrouille",
+    "Fantômas"
+   ],
+   "source": "Des dialogues de Michel Audiard",
+   "pour": "G"
+  },
+  {
+   "id": "rp53",
+   "replique": "Ma biche !",
+   "question": "Qui appelait sa femme ainsi au cinéma ?",
+   "reponse": "Louis de Funès",
+   "leurres": [
+    "Bourvil",
+    "Coluche",
+    "Gérard Depardieu"
+   ],
+   "source": "Dans la série des Gendarmes",
+   "pour": "ag"
+  },
+  {
+   "id": "rp54",
+   "replique": "Veni, vidi, vici.",
+   "question": "Qui a dit ça ?",
+   "reponse": "Jules César",
+   "leurres": [
+    "Néron",
+    "Cléopâtre",
+    "Vercingétorix"
+   ],
+   "source": "« Je suis venu, j'ai vu, j'ai vaincu »",
+   "pour": "ag"
+  },
+  {
+   "id": "rp55",
+   "replique": "Yes we can.",
+   "question": "De qui est-ce le slogan ?",
+   "reponse": "Barack Obama",
+   "leurres": [
+    "Bill Clinton",
+    "Nelson Mandela",
+    "Tony Blair"
+   ],
+   "source": "Campagne présidentielle de 2008",
+   "pour": "ag"
   }
  ],
  "emoji_stars": [
@@ -2801,7 +6516,8 @@
     "Kaamelott",
     "Les Bronzés",
     "La Grande Vadrouille"
-   ]
+   ],
+   "pour": "ag"
   },
   {
    "id": "es07",
@@ -2817,7 +6533,8 @@
     "Fast and Furious",
     "Cars",
     "Men in Black"
-   ]
+   ],
+   "pour": "ag"
   },
   {
    "id": "es08",
@@ -2913,7 +6630,8 @@
     "Casper",
     "Men in Black",
     "Beetlejuice"
-   ]
+   ],
+   "pour": "ag"
   },
   {
    "id": "es14",
@@ -2929,7 +6647,8 @@
     "Nanny McPhee",
     "Le Magicien d'Oz",
     "Matilda"
-   ]
+   ],
+   "pour": "ag"
   },
   {
    "id": "es15",
@@ -3009,7 +6728,8 @@
     "Le Dîner de cons",
     "Les Visiteurs",
     "Bienvenue chez les Ch'tis"
-   ]
+   ],
+   "pour": "ag"
   },
   {
    "id": "es20",
@@ -3057,7 +6777,8 @@
     "Simone Veil",
     "Louis Pasteur",
     "Coco Chanel"
-   ]
+   ],
+   "pour": "ag"
   },
   {
    "id": "es23",
@@ -3073,7 +6794,8 @@
     "Isaac Newton",
     "Stephen Hawking",
     "Galilée"
-   ]
+   ],
+   "pour": "ag"
   },
   {
    "id": "es24",
@@ -3089,7 +6811,8 @@
     "Kylian Mbappé",
     "Michel Platini",
     "Thierry Henry"
-   ]
+   ],
+   "pour": "ag"
   },
   {
    "id": "es25",
@@ -3105,7 +6828,8 @@
     "Beethoven",
     "Chopin",
     "Bach"
-   ]
+   ],
+   "pour": "ag"
   },
   {
    "id": "es26",
@@ -3121,7 +6845,8 @@
     "Michel-Ange",
     "Picasso",
     "Van Gogh"
-   ]
+   ],
+   "pour": "ag"
   },
   {
    "id": "es27",
@@ -3153,7 +6878,8 @@
     "Neil Armstrong",
     "Youri Gagarine",
     "Jean-Loup Chrétien"
-   ]
+   ],
+   "pour": "ag"
   },
   {
    "id": "es29",
@@ -3169,7 +6895,8 @@
     "Christian Dior",
     "Yves Saint Laurent",
     "Édith Piaf"
-   ]
+   ],
+   "pour": "ag"
   },
   {
    "id": "es30",
@@ -3185,7 +6912,8 @@
     "Émile Zola",
     "Molière",
     "Jules Verne"
-   ]
+   ],
+   "pour": "ag"
   },
   {
    "id": "es31",
@@ -3201,7 +6929,8 @@
     "Dalida",
     "Barbara",
     "Mylène Farmer"
-   ]
+   ],
+   "pour": "ag"
   },
   {
    "id": "es32",
@@ -3217,7 +6946,8 @@
     "Carl Lewis",
     "Mohamed Ali",
     "Michael Phelps"
-   ]
+   ],
+   "pour": "ag"
   },
   {
    "id": "es33",
@@ -3233,7 +6963,8 @@
     "Buster Keaton",
     "Laurel et Hardy",
     "Louis de Funès"
-   ]
+   ],
+   "pour": "ag"
   },
   {
    "id": "es34",
@@ -3249,7 +6980,8 @@
     "Elvis Presley",
     "Prince",
     "Freddie Mercury"
-   ]
+   ],
+   "pour": "ag"
   },
   {
    "id": "es35",
@@ -3265,7 +6997,8 @@
     "Racine",
     "Victor Hugo",
     "La Fontaine"
-   ]
+   ],
+   "pour": "ag"
   },
   {
    "id": "es36",
@@ -3281,7 +7014,8 @@
     "Marie Curie",
     "Albert Einstein",
     "Charles Darwin"
-   ]
+   ],
+   "pour": "ag"
   },
   {
    "id": "es37",
@@ -3313,6 +7047,2404 @@
     "Molière",
     "Charles Perrault",
     "Victor Hugo"
+   ]
+  }
+ ],
+ "quiz_musique": [
+  {
+   "id": "qm01",
+   "question": "Qui chante « Balance ton quoi » ?",
+   "reponse": "Angèle",
+   "leurres": [
+    "Louane",
+    "Clara Luciani",
+    "Aya Nakamura"
+   ]
+  },
+  {
+   "id": "qm02",
+   "question": "Qui chante « La Quête » ?",
+   "reponse": "Orelsan",
+   "leurres": [
+    "Stromae",
+    "Gims",
+    "Nekfeu"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qm03",
+   "question": "Qui chante « Espresso » ?",
+   "reponse": "Sabrina Carpenter",
+   "leurres": [
+    "Dua Lipa",
+    "Taylor Swift",
+    "Olivia Rodrigo"
+   ]
+  },
+  {
+   "id": "qm04",
+   "question": "Qui chante « Flowers » ?",
+   "reponse": "Miley Cyrus",
+   "leurres": [
+    "Selena Gomez",
+    "Katy Perry",
+    "Rihanna"
+   ]
+  },
+  {
+   "id": "qm05",
+   "question": "Qui chante « As It Was » ?",
+   "reponse": "Harry Styles",
+   "leurres": [
+    "Ed Sheeran",
+    "Justin Bieber",
+    "Shawn Mendes"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qm06",
+   "question": "Avec qui Bruno Mars chante-t-il « APT. » ?",
+   "reponse": "Rosé",
+   "leurres": [
+    "Lisa",
+    "Lady Gaga",
+    "Dua Lipa"
+   ]
+  },
+  {
+   "id": "qm07",
+   "question": "Avec qui Lady Gaga chante-t-elle « Die With a Smile » ?",
+   "reponse": "Bruno Mars",
+   "leurres": [
+    "Ed Sheeran",
+    "The Weeknd",
+    "Elton John"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qm08",
+   "question": "Qui a chanté « Dai Dai » avec Burna Boy ?",
+   "reponse": "Shakira",
+   "leurres": [
+    "Rihanna",
+    "Beyoncé",
+    "Karol G"
+   ]
+  },
+  {
+   "id": "qm09",
+   "question": "Avec qui Disiz chante-t-il « Melodrama » ?",
+   "reponse": "Theodora",
+   "leurres": [
+    "Aya Nakamura",
+    "Angèle",
+    "Santa"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qm10",
+   "question": "Qui chante « Sexy Nana » avec La Rvfleuze ?",
+   "reponse": "Aya Nakamura",
+   "leurres": [
+    "Theodora",
+    "Shay",
+    "Wejdene"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qm11",
+   "question": "Qui chante « Pocahontas », numéro un en 2026 ?",
+   "reponse": "PLK",
+   "leurres": [
+    "Ninho",
+    "Jul",
+    "SCH"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qm12",
+   "question": "Qui chante « Ceux qu'on était » ?",
+   "reponse": "Pierre Garnier",
+   "leurres": [
+    "Vianney",
+    "Amir",
+    "Slimane"
+   ]
+  },
+  {
+   "id": "qm13",
+   "question": "Quelle émission a révélé Pierre Garnier ?",
+   "reponse": "Star Academy",
+   "leurres": [
+    "The Voice",
+    "Nouvelle Star",
+    "X Factor"
+   ]
+  },
+  {
+   "id": "qm14",
+   "question": "Qui chante « La Symphonie des éclairs » ?",
+   "reponse": "Zaho de Sagazan",
+   "leurres": [
+    "Pomme",
+    "Clara Luciani",
+    "Angèle"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qm15",
+   "question": "Qui chante « Popcorn salé » ?",
+   "reponse": "Santa",
+   "leurres": [
+    "Louane",
+    "Zaz",
+    "Hoshi"
+   ]
+  },
+  {
+   "id": "qm16",
+   "question": "Qui chante « Beau-papa » ?",
+   "reponse": "Vianney",
+   "leurres": [
+    "Kendji Girac",
+    "Soprano",
+    "Claudio Capéo"
+   ]
+  },
+  {
+   "id": "qm17",
+   "question": "Qui chante « Sapés comme jamais » ?",
+   "reponse": "Gims",
+   "leurres": [
+    "Soprano",
+    "Black M",
+    "Dadju"
+   ]
+  },
+  {
+   "id": "qm18",
+   "question": "Qui chante « Dommage » ?",
+   "reponse": "Bigflo et Oli",
+   "leurres": [
+    "Orelsan",
+    "Lomepal",
+    "Soprano"
+   ]
+  },
+  {
+   "id": "qm19",
+   "question": "Qui chante « Libérée, délivrée » dans le film ?",
+   "reponse": "Elsa",
+   "leurres": [
+    "Anna",
+    "Raiponce",
+    "Vaiana"
+   ],
+   "pour": "e"
+  },
+  {
+   "id": "qm20",
+   "question": "Dans quel film entend-on « Hakuna Matata » ?",
+   "reponse": "Le Roi lion",
+   "leurres": [
+    "Tarzan",
+    "Aladdin",
+    "Le Livre de la jungle"
+   ],
+   "pour": "e"
+  },
+  {
+   "id": "qm21",
+   "question": "Dans quel film entend-on « Ne parlons pas de Bruno » ?",
+   "reponse": "Encanto",
+   "leurres": [
+    "Coco",
+    "Vaiana",
+    "Raiponce"
+   ],
+   "pour": "e"
+  },
+  {
+   "id": "qm22",
+   "question": "Dans quel film entend-on « Golden » ?",
+   "reponse": "KPop Demon Hunters",
+   "leurres": [
+    "Vice-versa 2",
+    "Wicked",
+    "Trolls"
+   ]
+  },
+  {
+   "id": "qm23",
+   "question": "Qui chante « Bad Guy » ?",
+   "reponse": "Billie Eilish",
+   "leurres": [
+    "Ariana Grande",
+    "Lorde",
+    "Doja Cat"
+   ]
+  },
+  {
+   "id": "qm24",
+   "question": "Qui chante « Anti-Hero » ?",
+   "reponse": "Taylor Swift",
+   "leurres": [
+    "Olivia Rodrigo",
+    "Adele",
+    "Katy Perry"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qm25",
+   "question": "Qui chante « Believer » ?",
+   "reponse": "Imagine Dragons",
+   "leurres": [
+    "Coldplay",
+    "Maroon 5",
+    "OneRepublic"
+   ]
+  },
+  {
+   "id": "qm26",
+   "question": "Quel groupe chante « Dynamite » ?",
+   "reponse": "BTS",
+   "leurres": [
+    "Blackpink",
+    "Stray Kids",
+    "One Direction"
+   ]
+  },
+  {
+   "id": "qm27",
+   "question": "De quel pays vient la K-pop ?",
+   "reponse": "Corée du Sud",
+   "leurres": [
+    "Japon",
+    "Chine",
+    "Thaïlande"
+   ]
+  },
+  {
+   "id": "qm28",
+   "question": "De quel pays vient le groupe ABBA ?",
+   "reponse": "La Suède",
+   "leurres": [
+    "La Norvège",
+    "L'Allemagne",
+    "Les Pays-Bas"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qm29",
+   "question": "De quel pays vient Stromae ?",
+   "reponse": "La Belgique",
+   "leurres": [
+    "La Suisse",
+    "La France",
+    "Le Canada"
+   ]
+  },
+  {
+   "id": "qm30",
+   "question": "Combien de cordes a un violon ?",
+   "reponse": "4",
+   "leurres": [
+    "6",
+    "5",
+    "8"
+   ]
+  },
+  {
+   "id": "qm31",
+   "question": "Combien de touches a un piano classique ?",
+   "reponse": "88",
+   "leurres": [
+    "66",
+    "72",
+    "100"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qm32",
+   "question": "De quelle famille est la trompette ?",
+   "reponse": "Les cuivres",
+   "leurres": [
+    "Les cordes",
+    "Les percussions",
+    "Les claviers"
+   ]
+  },
+  {
+   "id": "qm33",
+   "question": "Quel instrument a des touches noires et blanches ?",
+   "reponse": "Le piano",
+   "leurres": [
+    "La flûte",
+    "Le violon",
+    "Le tambour"
+   ],
+   "pour": "e"
+  },
+  {
+   "id": "qm34",
+   "question": "Avec quoi frotte-t-on les cordes d'un violon ?",
+   "reponse": "Un archet",
+   "leurres": [
+    "Une baguette",
+    "Un médiator",
+    "Une brosse"
+   ]
+  },
+  {
+   "id": "qm35",
+   "question": "Que joue-t-on avec deux baguettes ?",
+   "reponse": "La batterie",
+   "leurres": [
+    "Le piano",
+    "La harpe",
+    "La flûte"
+   ],
+   "pour": "e"
+  },
+  {
+   "id": "qm36",
+   "question": "De quel instrument jouait Louis Armstrong ?",
+   "reponse": "La trompette",
+   "leurres": [
+    "Le piano",
+    "La batterie",
+    "Le violon"
+   ],
+   "pour": "g"
+  },
+  {
+   "id": "qm37",
+   "question": "Qui a composé « La Lettre à Élise » ?",
+   "reponse": "Beethoven",
+   "leurres": [
+    "Mozart",
+    "Chopin",
+    "Bach"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qm38",
+   "question": "Qui a composé « Les Quatre Saisons » ?",
+   "reponse": "Vivaldi",
+   "leurres": [
+    "Verdi",
+    "Mozart",
+    "Ravel"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qm39",
+   "question": "Qui a composé le « Boléro » ?",
+   "reponse": "Maurice Ravel",
+   "leurres": [
+    "Claude Debussy",
+    "Georges Bizet",
+    "Erik Satie"
+   ],
+   "pour": "g"
+  },
+  {
+   "id": "qm40",
+   "question": "Quel compositeur est devenu sourd ?",
+   "reponse": "Beethoven",
+   "leurres": [
+    "Mozart",
+    "Vivaldi",
+    "Haydn"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qm41",
+   "question": "Combien de notes y a-t-il de do à si ?",
+   "reponse": "7",
+   "leurres": [
+    "5",
+    "8",
+    "12"
+   ]
+  },
+  {
+   "id": "qm42",
+   "question": "Quel concours de chansons réunit les pays d'Europe chaque année ?",
+   "reponse": "L'Eurovision",
+   "leurres": [
+    "Les Grammy Awards",
+    "Les Victoires",
+    "Coachella"
+   ]
+  },
+  {
+   "id": "qm43",
+   "question": "Quelle chanteuse a gagné l'Eurovision 1977 pour la France ?",
+   "reponse": "Marie Myriam",
+   "leurres": [
+    "France Gall",
+    "Barbara Pravi",
+    "Frida Boccara"
+   ],
+   "pour": "g"
+  },
+  {
+   "id": "qm44",
+   "question": "Quel groupe a gagné l'Eurovision 2021 pour l'Italie ?",
+   "reponse": "Måneskin",
+   "leurres": [
+    "Kalush Orchestra",
+    "Mahmood",
+    "Il Volo"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qm45",
+   "question": "Avec quelle chanson Barbara Pravi a-t-elle fini 2e de l'Eurovision ?",
+   "reponse": "Voilà",
+   "leurres": [
+    "Mon amour",
+    "J'ai cherché",
+    "Requiem"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qm46",
+   "question": "Quel jour a lieu la Fête de la musique en France ?",
+   "reponse": "Le 21 juin",
+   "leurres": [
+    "Le 14 juillet",
+    "Le 1er mai",
+    "Le 21 mars"
+   ]
+  },
+  {
+   "id": "qm47",
+   "question": "Qui chante « Mistral gagnant » ?",
+   "reponse": "Renaud",
+   "leurres": [
+    "Alain Souchon",
+    "Francis Cabrel",
+    "Jacques Dutronc"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qm48",
+   "question": "Qui chante « Foule sentimentale » ?",
+   "reponse": "Alain Souchon",
+   "leurres": [
+    "Laurent Voulzy",
+    "Michel Berger",
+    "Renaud"
+   ],
+   "pour": "g"
+  },
+  {
+   "id": "qm49",
+   "question": "Qui chante « Il est cinq heures, Paris s'éveille » ?",
+   "reponse": "Jacques Dutronc",
+   "leurres": [
+    "Serge Gainsbourg",
+    "Joe Dassin",
+    "Yves Montand"
+   ],
+   "pour": "g"
+  },
+  {
+   "id": "qm50",
+   "question": "Qui chante « Désenchantée » ?",
+   "reponse": "Mylène Farmer",
+   "leurres": [
+    "Vanessa Paradis",
+    "Jeanne Mas",
+    "Patricia Kaas"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qm51",
+   "question": "Quel groupe chante « Un autre monde » ?",
+   "reponse": "Téléphone",
+   "leurres": [
+    "Indochine",
+    "Noir Désir",
+    "Trust"
+   ],
+   "pour": "g"
+  },
+  {
+   "id": "qm52",
+   "question": "Quelle comédie musicale chante « Le Temps des cathédrales » ?",
+   "reponse": "Notre-Dame de Paris",
+   "leurres": [
+    "Les Misérables",
+    "Starmania",
+    "Roméo et Juliette"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qm53",
+   "question": "Quelle comédie musicale chante « Aimer » et « Les Rois du monde » ?",
+   "reponse": "Roméo et Juliette",
+   "leurres": [
+    "Le Roi Soleil",
+    "Mozart, l'opéra rock",
+    "Starmania"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qm54",
+   "question": "Qui était le chanteur du groupe Nirvana ?",
+   "reponse": "Kurt Cobain",
+   "leurres": [
+    "Dave Grohl",
+    "Eddie Vedder",
+    "Bono"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qm55",
+   "question": "Qui était surnommé le « King » ?",
+   "reponse": "Elvis Presley",
+   "leurres": [
+    "Frank Sinatra",
+    "Bob Marley",
+    "Ray Charles"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "qm56",
+   "question": "Quel groupe chante « Smoke on the Water » ?",
+   "reponse": "Deep Purple",
+   "leurres": [
+    "Led Zeppelin",
+    "AC/DC",
+    "Pink Floyd"
+   ],
+   "pour": "g"
+  },
+  {
+   "id": "qm57",
+   "question": "Dans la comptine, que porte Petit escargot sur son dos ?",
+   "reponse": "Sa maisonnette",
+   "leurres": [
+    "Un sac",
+    "Un chapeau",
+    "Un bébé"
+   ],
+   "pour": "e"
+  },
+  {
+   "id": "qm58",
+   "question": "Dans la chanson, que fait-on sur le pont d'Avignon ?",
+   "reponse": "On y danse",
+   "leurres": [
+    "On y mange",
+    "On y dort",
+    "On y nage"
+   ],
+   "pour": "e"
+  },
+  {
+   "id": "qm59",
+   "question": "Dans la chanson, que perd Alouette ?",
+   "reponse": "Ses plumes",
+   "leurres": [
+    "Ses clés",
+    "Ses dents",
+    "Ses œufs"
+   ],
+   "pour": "e"
+  },
+  {
+   "id": "qm60",
+   "question": "Dans la chanson, qui dort pendant que son moulin va trop vite ?",
+   "reponse": "Le meunier",
+   "leurres": [
+    "Le boulanger",
+    "Le fermier",
+    "Le pêcheur"
+   ],
+   "pour": "e"
+  }
+ ],
+ "chanteurs": [
+  {
+   "id": "ct01",
+   "reponse": "Stromae",
+   "categorie": "Chanteur",
+   "groupe": "fr",
+   "indices": [
+    "Il est né à Bruxelles",
+    "Son père venait du Rwanda",
+    "Il porte souvent un nœud papillon",
+    "Son nom, c'est « maestro » en verlan",
+    "Il a chanté « Alors on danse »",
+    "« Papaoutai », c'est lui"
+   ]
+  },
+  {
+   "id": "ct02",
+   "reponse": "Angèle",
+   "categorie": "Chanteuse",
+   "groupe": "fr",
+   "indices": [
+    "Elle est belge",
+    "Son frère est rappeur",
+    "Elle s'est fait connaître avec des vidéos Instagram",
+    "Elle a chanté « Fever » avec Dua Lipa",
+    "Elle a chanté « Tout oublier »",
+    "« Balance ton quoi », c'est elle"
+   ]
+  },
+  {
+   "id": "ct03",
+   "reponse": "Aya Nakamura",
+   "categorie": "Chanteuse",
+   "groupe": "fr",
+   "indices": [
+    "Elle est née à Bamako, au Mali",
+    "Son nom de scène vient de la série Heroes",
+    "Elle a grandi à Aulnay-sous-Bois",
+    "Elle a chanté avec la Garde républicaine aux JO 2024",
+    "Elle a chanté « Pookie »",
+    "« Djadja », c'est elle"
+   ]
+  },
+  {
+   "id": "ct04",
+   "reponse": "Gims",
+   "categorie": "Chanteur",
+   "groupe": "fr",
+   "indices": [
+    "Il est né à Kinshasa",
+    "Son père était chanteur lui aussi",
+    "Il était dans le groupe Sexion d'Assaut",
+    "On le voit rarement sans lunettes noires",
+    "Il a chanté « Sapés comme jamais »",
+    "« Bella », c'est lui"
+   ]
+  },
+  {
+   "id": "ct05",
+   "reponse": "Soprano",
+   "categorie": "Chanteur",
+   "groupe": "fr",
+   "indices": [
+    "Il vient de Marseille",
+    "Sa famille est originaire des Comores",
+    "Il a débuté avec les Psy 4 de la Rime",
+    "Il a été coach dans The Voice",
+    "Il a chanté « En feu »",
+    "Son nom est aussi une voix très aiguë"
+   ]
+  },
+  {
+   "id": "ct06",
+   "reponse": "Jul",
+   "categorie": "Chanteur",
+   "groupe": "fr",
+   "indices": [
+    "Il sort souvent plusieurs albums par an",
+    "Son nom de scène a trois lettres",
+    "Il a allumé le chaudron olympique à Marseille",
+    "Il est derrière le tube collectif « Bande organisée »",
+    "Ses fans font un signe avec les mains",
+    "Le rappeur marseillais de « Tchikita »"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "ct07",
+   "reponse": "Orelsan",
+   "categorie": "Chanteur",
+   "groupe": "fr",
+   "indices": [
+    "Il est né à Alençon",
+    "Il a grandi en Normandie",
+    "Son frère l'a filmé pendant des années",
+    "Avec Gringe, il forme les Casseurs Flowters",
+    "Il a chanté « La Quête »",
+    "« Basique », c'est lui"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "ct08",
+   "reponse": "Vianney",
+   "categorie": "Chanteur",
+   "groupe": "fr",
+   "indices": [
+    "Il est né à Pau",
+    "Il a étudié la mode à Paris",
+    "Sur scène, il est souvent seul avec sa guitare",
+    "Il a été coach dans The Voice",
+    "Il a chanté « Beau-papa »",
+    "« Je m'en vais », c'est lui"
+   ]
+  },
+  {
+   "id": "ct09",
+   "reponse": "Louane",
+   "categorie": "Chanteuse",
+   "groupe": "fr",
+   "indices": [
+    "Elle vient du Nord de la France",
+    "Elle a gagné un César pour son premier film",
+    "Elle est passée par The Voice",
+    "Elle a représenté la France à l'Eurovision 2025",
+    "Elle a chanté « Avenir » et « Jour 1 »",
+    "L'héroïne du film La Famille Bélier"
+   ]
+  },
+  {
+   "id": "ct10",
+   "reponse": "Clara Luciani",
+   "categorie": "Chanteuse",
+   "groupe": "fr",
+   "indices": [
+    "Elle vient du sud, près de Marseille",
+    "Elle a débuté avec le groupe La Femme",
+    "Elle mesure plus d'1 m 80",
+    "Elle a une voix grave et une longue frange",
+    "Elle a chanté « Respire encore »",
+    "« La Grenade », c'est elle"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "ct11",
+   "reponse": "Zaho de Sagazan",
+   "categorie": "Chanteuse",
+   "groupe": "fr",
+   "indices": [
+    "Elle est née à Saint-Nazaire",
+    "Elle a travaillé dans une maison de retraite",
+    "Elle a une jumelle",
+    "Elle a chanté du David Bowie au Festival de Cannes",
+    "Elle a gagné quatre Victoires de la musique en 2024",
+    "« La Symphonie des éclairs », c'est elle"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "ct12",
+   "reponse": "Pierre Garnier",
+   "categorie": "Chanteur",
+   "groupe": "fr",
+   "indices": [
+    "Il est né à Caen",
+    "Il a grandi dans la Manche",
+    "Il a vendu son disque d'or pour une bonne cause",
+    "Son premier album s'appelle « Chaque seconde »",
+    "Il a gagné la Star Academy",
+    "« Ceux qu'on était », c'est lui"
+   ]
+  },
+  {
+   "id": "ct13",
+   "reponse": "Santa",
+   "categorie": "Chanteuse",
+   "groupe": "fr",
+   "indices": [
+    "Elle est née à Nice",
+    "Sa mère est américaine",
+    "Elle chantait en anglais dans Hyphen Hyphen",
+    "Elle a chanté à la clôture des Jeux paralympiques 2024",
+    "Elle a chanté « Popcorn salé »",
+    "Son nom fait penser au père Noël"
+   ]
+  },
+  {
+   "id": "ct14",
+   "reponse": "Kendji Girac",
+   "categorie": "Chanteur",
+   "groupe": "fr",
+   "indices": [
+    "Il est né à Périgueux",
+    "Il a appris la guitare avec son grand-père",
+    "Il vient d'une famille de gens du voyage",
+    "Il a gagné The Voice en 2014",
+    "Il a chanté « Color Gitano »",
+    "« Andalouse », c'est lui"
+   ]
+  },
+  {
+   "id": "ct15",
+   "reponse": "Amir",
+   "categorie": "Chanteur",
+   "groupe": "fr",
+   "indices": [
+    "Il est né à Paris",
+    "Il a fait des études de dentiste",
+    "Il a participé à The Voice",
+    "Il a fini 6e de l'Eurovision en 2016",
+    "Il a chanté « On dirait »",
+    "« J'ai cherché », c'est lui"
+   ]
+  },
+  {
+   "id": "ct16",
+   "reponse": "Céline Dion",
+   "categorie": "Chanteuse",
+   "groupe": "fr",
+   "indices": [
+    "Elle est la plus jeune de 14 enfants",
+    "Elle a gagné l'Eurovision pour la Suisse",
+    "Elle a longtemps chanté à Las Vegas",
+    "Elle est québécoise",
+    "Elle a chanté sur la tour Eiffel aux JO 2024",
+    "Elle chante la chanson du film Titanic"
+   ]
+  },
+  {
+   "id": "ct17",
+   "reponse": "Johnny Hallyday",
+   "categorie": "Chanteur",
+   "groupe": "fr",
+   "indices": [
+    "Son père était belge",
+    "Son vrai prénom était Jean-Philippe",
+    "Il adorait les motos",
+    "On le surnommait l'idole des jeunes",
+    "Il a chanté « Que je t'aime »",
+    "« Allumer le feu », c'est lui"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "ct18",
+   "reponse": "Édith Piaf",
+   "categorie": "Chanteuse",
+   "groupe": "fr",
+   "indices": [
+    "Elle est née à Paris en 1915",
+    "Elle a chanté dans la rue très jeune",
+    "Elle portait toujours une petite robe noire",
+    "Marion Cotillard l'a jouée au cinéma",
+    "On la surnommait la Môme",
+    "« La Vie en rose », c'est elle"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "ct19",
+   "reponse": "Charles Aznavour",
+   "categorie": "Chanteur",
+   "groupe": "fr",
+   "indices": [
+    "Il a joué dans beaucoup de films",
+    "Tahar Rahim l'a joué au cinéma",
+    "Ses parents étaient arméniens",
+    "Il a chanté jusqu'à 94 ans",
+    "Il a chanté « Emmenez-moi »",
+    "« La Bohème », c'est lui"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "ct20",
+   "reponse": "Claude François",
+   "categorie": "Chanteur",
+   "groupe": "fr",
+   "indices": [
+    "Il est né en Égypte",
+    "Il a coécrit l'original de « My Way »",
+    "Il portait des costumes à paillettes",
+    "Ses danseuses étaient célèbres",
+    "On le surnommait Cloclo",
+    "« Alexandrie Alexandra », c'est lui"
+   ],
+   "pour": "g"
+  },
+  {
+   "id": "ct21",
+   "reponse": "Jean-Jacques Goldman",
+   "categorie": "Chanteur",
+   "groupe": "fr",
+   "indices": [
+    "Il a fait une école de commerce",
+    "Il n'a plus sorti d'album depuis 2001",
+    "Il a écrit des tubes pour Céline Dion",
+    "Il a écrit la chanson des Restos du cœur",
+    "Il a chanté « Je te donne »",
+    "« Envole-moi », c'est lui"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "ct22",
+   "reponse": "Mylène Farmer",
+   "categorie": "Chanteuse",
+   "groupe": "fr",
+   "indices": [
+    "Elle est née au Canada",
+    "Elle donne très peu d'interviews",
+    "Ses clips ressemblent à des films",
+    "Elle est célèbre pour ses cheveux roux",
+    "Elle a chanté « Libertine »",
+    "« Désenchantée », c'est elle"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "ct23",
+   "reponse": "Renaud",
+   "categorie": "Chanteur",
+   "groupe": "fr",
+   "indices": [
+    "Il est né à Paris",
+    "Il a joué dans le film Germinal",
+    "Il portait un bandana rouge",
+    "Il a chanté « Laisse béton »",
+    "Sa fille s'appelle Lolita",
+    "« Mistral gagnant », c'est lui"
+   ],
+   "pour": "g"
+  },
+  {
+   "id": "ct24",
+   "reponse": "Florent Pagny",
+   "categorie": "Chanteur",
+   "groupe": "fr",
+   "indices": [
+    "Il a commencé comme acteur",
+    "Il a une maison en Patagonie",
+    "Il a longtemps été coach dans The Voice",
+    "Il a une très grande voix",
+    "Il a chanté « Ma liberté de penser »",
+    "« Savoir aimer », c'est lui"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "ct25",
+   "reponse": "Vanessa Paradis",
+   "categorie": "Chanteuse",
+   "groupe": "fr",
+   "indices": [
+    "Elle est aussi actrice",
+    "Elle a été l'image de Chanel",
+    "Elle a partagé la vie de Johnny Depp",
+    "Lenny Kravitz a produit un de ses albums",
+    "Elle a eu son premier tube à 14 ans",
+    "« Joe le taxi », c'est elle"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "ct26",
+   "reponse": "France Gall",
+   "categorie": "Chanteuse",
+   "groupe": "fr",
+   "indices": [
+    "Son père écrivait des chansons",
+    "Elle a gagné l'Eurovision en 1965",
+    "Serge Gainsbourg a écrit pour elle",
+    "Elle était mariée à Michel Berger",
+    "Elle a chanté « Résiste »",
+    "« Ella, elle l'a », c'est elle"
+   ],
+   "pour": "g"
+  },
+  {
+   "id": "ct27",
+   "reponse": "Francis Cabrel",
+   "categorie": "Chanteur",
+   "groupe": "fr",
+   "indices": [
+    "Il vit dans le Lot-et-Garonne",
+    "Il a longtemps porté la moustache",
+    "Il a l'accent du Sud-Ouest",
+    "Il a chanté « La Corrida »",
+    "Il a chanté « Petite Marie »",
+    "« Je l'aime à mourir », c'est lui"
+   ],
+   "pour": "g"
+  },
+  {
+   "id": "ct28",
+   "reponse": "Taylor Swift",
+   "categorie": "Chanteuse",
+   "groupe": "int",
+   "indices": [
+    "Elle a grandi dans une ferme de sapins de Noël",
+    "Son chiffre porte-bonheur est le 13",
+    "Elle adore les chats",
+    "Elle a débuté dans la country",
+    "Elle a fait le « Eras Tour »",
+    "« Shake It Off », c'est elle"
+   ]
+  },
+  {
+   "id": "ct29",
+   "reponse": "Beyoncé",
+   "categorie": "Chanteuse",
+   "groupe": "int",
+   "indices": [
+    "Elle vient de Houston, au Texas",
+    "Son mari est un célèbre rappeur",
+    "Elle double Nala dans Le Roi lion de 2019",
+    "Elle était dans Destiny's Child",
+    "Elle a chanté « Single Ladies »",
+    "« Crazy in Love », c'est elle"
+   ]
+  },
+  {
+   "id": "ct30",
+   "reponse": "Rihanna",
+   "categorie": "Chanteuse",
+   "groupe": "int",
+   "indices": [
+    "Elle est née à la Barbade",
+    "Son vrai prénom est Robyn",
+    "Elle a créé une marque de maquillage",
+    "Elle a chanté enceinte au Super Bowl",
+    "Elle a chanté « Diamonds »",
+    "« Umbrella », c'est elle"
+   ]
+  },
+  {
+   "id": "ct31",
+   "reponse": "Billie Eilish",
+   "categorie": "Chanteuse",
+   "groupe": "int",
+   "indices": [
+    "Elle est née à Los Angeles",
+    "Elle écrit ses chansons avec son frère",
+    "Elle a eu les cheveux verts et noirs",
+    "Elle a gagné deux Oscars avant 25 ans",
+    "Elle a chanté « Birds of a Feather »",
+    "« Bad Guy », c'est elle"
+   ]
+  },
+  {
+   "id": "ct32",
+   "reponse": "Ed Sheeran",
+   "categorie": "Chanteur",
+   "groupe": "int",
+   "indices": [
+    "Il est anglais",
+    "Il a des bras couverts de tatouages",
+    "Il a joué dans la rue à ses débuts",
+    "Il est roux et joue de la guitare",
+    "Il a chanté « Perfect »",
+    "« Shape of You », c'est lui"
+   ]
+  },
+  {
+   "id": "ct33",
+   "reponse": "Adele",
+   "categorie": "Chanteuse",
+   "groupe": "int",
+   "indices": [
+    "Elle est née à Londres",
+    "Ses albums portent le nom d'un âge",
+    "Elle a chanté pour James Bond",
+    "Elle a une voix très puissante",
+    "Elle a chanté « Hello »",
+    "« Rolling in the Deep », c'est elle"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "ct34",
+   "reponse": "Bruno Mars",
+   "categorie": "Chanteur",
+   "groupe": "int",
+   "indices": [
+    "Il est né à Hawaï",
+    "Enfant, il imitait Elvis Presley",
+    "Son nom de scène est aussi une planète",
+    "Il a chanté avec Lady Gaga",
+    "Il a chanté « APT. » avec Rosé",
+    "On l'entend sur « Uptown Funk »"
+   ]
+  },
+  {
+   "id": "ct35",
+   "reponse": "Lady Gaga",
+   "categorie": "Chanteuse",
+   "groupe": "int",
+   "indices": [
+    "Son nom vient d'une chanson de Queen",
+    "Elle a porté une robe en viande",
+    "Elle a chanté aux JO de Paris avec des plumes",
+    "Elle joue dans le film A Star Is Born",
+    "Elle a chanté « Poker Face »",
+    "« Bad Romance », c'est elle"
+   ]
+  },
+  {
+   "id": "ct36",
+   "reponse": "Dua Lipa",
+   "categorie": "Chanteuse",
+   "groupe": "int",
+   "indices": [
+    "Elle est née à Londres",
+    "Ses parents viennent du Kosovo",
+    "Elle joue une sirène dans le film Barbie",
+    "Elle a chanté « Fever » avec Angèle",
+    "Elle a chanté « New Rules »",
+    "« Levitating », c'est elle"
+   ]
+  },
+  {
+   "id": "ct37",
+   "reponse": "The Weeknd",
+   "categorie": "Chanteur",
+   "groupe": "int",
+   "indices": [
+    "Il est né à Toronto, au Canada",
+    "Sa famille vient d'Éthiopie",
+    "Il portait une veste rouge et des pansements",
+    "Il manque une lettre à son nom de scène",
+    "Il a chanté « Starboy » avec Daft Punk",
+    "« Blinding Lights », c'est lui"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "ct38",
+   "reponse": "Shakira",
+   "categorie": "Chanteuse",
+   "groupe": "int",
+   "indices": [
+    "Elle vient de Barranquilla",
+    "Elle est colombienne",
+    "Elle danse avec les hanches",
+    "Elle a deux fils avec un footballeur",
+    "Elle a chanté « Hips Don't Lie »",
+    "« Waka Waka », c'est elle"
+   ]
+  },
+  {
+   "id": "ct39",
+   "reponse": "Justin Bieber",
+   "categorie": "Chanteur",
+   "groupe": "int",
+   "indices": [
+    "Il est né au Canada",
+    "Il a été découvert sur YouTube, enfant",
+    "Sa mèche a été très copiée",
+    "Il a chanté « Love Yourself »",
+    "Il a chanté « Sorry »",
+    "« Baby », c'est lui"
+   ]
+  },
+  {
+   "id": "ct40",
+   "reponse": "Sabrina Carpenter",
+   "categorie": "Chanteuse",
+   "groupe": "int",
+   "indices": [
+    "Elle a joué dans une série Disney Channel",
+    "Elle mesure à peine plus d'1 m 50",
+    "Elle a chanté en première partie de Taylor Swift",
+    "Elle est blonde avec une frange rideau",
+    "Elle a chanté « Please Please Please »",
+    "« Espresso », c'est elle"
+   ]
+  },
+  {
+   "id": "ct41",
+   "reponse": "Olivia Rodrigo",
+   "categorie": "Chanteuse",
+   "groupe": "int",
+   "indices": [
+    "Son père a des origines philippines",
+    "Elle a joué dans la série High School Musical",
+    "Son premier album s'appelle « Sour »",
+    "Elle a chanté « Good 4 U »",
+    "Elle a chanté « Vampire »",
+    "« Drivers License », c'est elle"
+   ]
+  },
+  {
+   "id": "ct42",
+   "reponse": "Bad Bunny",
+   "categorie": "Chanteur",
+   "groupe": "int",
+   "indices": [
+    "Il a travaillé dans un supermarché",
+    "Il a débuté sur SoundCloud",
+    "Il vient de Porto Rico",
+    "Il chante en espagnol",
+    "Il a chanté au Super Bowl en 2026",
+    "Son nom veut dire « méchant lapin »"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "ct43",
+   "reponse": "Katy Perry",
+   "categorie": "Chanteuse",
+   "groupe": "int",
+   "indices": [
+    "Ses parents sont pasteurs",
+    "Elle a été jurée d'American Idol",
+    "Elle a fait un petit tour dans l'espace en 2025",
+    "Elle a doublé la Schtroumpfette en anglais",
+    "Elle a chanté « Firework »",
+    "« Roar », c'est elle"
+   ]
+  },
+  {
+   "id": "ct44",
+   "reponse": "Miley Cyrus",
+   "categorie": "Chanteuse",
+   "groupe": "int",
+   "indices": [
+    "Son père chante de la country",
+    "Sa marraine est Dolly Parton",
+    "Elle a été Hannah Montana",
+    "Elle a chanté sur une boule de démolition",
+    "Elle a chanté « Party in the U.S.A. »",
+    "« Flowers », c'est elle"
+   ]
+  },
+  {
+   "id": "ct45",
+   "reponse": "Ariana Grande",
+   "categorie": "Chanteuse",
+   "groupe": "int",
+   "indices": [
+    "Elle a débuté dans une série Nickelodeon",
+    "Elle peut chanter extrêmement aigu",
+    "Elle a une très longue queue-de-cheval",
+    "Elle joue Glinda dans Wicked",
+    "Elle a chanté « 7 rings »",
+    "« Thank U, Next », c'est elle"
+   ]
+  },
+  {
+   "id": "ct46",
+   "reponse": "Elton John",
+   "categorie": "Chanteur",
+   "groupe": "int",
+   "indices": [
+    "Il est anglais et joue du piano",
+    "Il a une énorme collection de lunettes",
+    "Il a écrit les chansons du Roi lion",
+    "Le film Rocketman raconte sa vie",
+    "Il a chanté « Your Song »",
+    "« I'm Still Standing », c'est lui"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "ct47",
+   "reponse": "Madonna",
+   "categorie": "Chanteuse",
+   "groupe": "int",
+   "indices": [
+    "Elle vient du Michigan",
+    "Elle est arrivée à New York avec 35 dollars",
+    "Elle a joué Evita au cinéma",
+    "On la surnomme la reine de la pop",
+    "Elle a chanté « Vogue »",
+    "« Like a Virgin », c'est elle"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "ct48",
+   "reponse": "Bob Marley",
+   "categorie": "Chanteur",
+   "groupe": "int",
+   "indices": [
+    "Il adorait le football",
+    "Il est né sur une île",
+    "Son groupe s'appelait The Wailers",
+    "Il portait de longues dreadlocks",
+    "Il a rendu le reggae célèbre",
+    "« No Woman, No Cry », c'est lui"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "ct49",
+   "reponse": "Elvis Presley",
+   "categorie": "Chanteur",
+   "groupe": "int",
+   "indices": [
+    "Il est né dans le Mississippi",
+    "Il a fait son service militaire en Allemagne",
+    "Sa maison s'appelle Graceland",
+    "Il se déhanchait en chantant",
+    "On le surnomme le King",
+    "« Jailhouse Rock », c'est lui"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "ct50",
+   "reponse": "Harry Styles",
+   "categorie": "Chanteur",
+   "groupe": "int",
+   "indices": [
+    "Il est anglais",
+    "Il a travaillé dans une boulangerie",
+    "Il a joué dans le film Dunkerque",
+    "Il était dans One Direction",
+    "Il a chanté « Watermelon Sugar »",
+    "« As It Was », c'est lui"
+   ]
+  },
+  {
+   "id": "ct51",
+   "reponse": "Daft Punk",
+   "categorie": "Groupe",
+   "groupe": "fr",
+   "indices": [
+    "Ils sont deux, et français",
+    "Ils ont fait la musique de Tron : L'Héritage",
+    "Ils se sont séparés en 2021",
+    "On ne voyait jamais leur visage",
+    "Ils portaient des casques de robot",
+    "« Get Lucky », c'est eux"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "ct52",
+   "reponse": "Indochine",
+   "categorie": "Groupe",
+   "groupe": "fr",
+   "indices": [
+    "Le groupe est né en 1981",
+    "Des jumeaux en ont fait partie",
+    "Leur chanteur s'appelle Nicola",
+    "Ils remplissent des stades",
+    "Ils ont chanté « J'ai demandé à la lune »",
+    "« L'Aventurier », c'est eux"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "ct53",
+   "reponse": "Kids United",
+   "categorie": "Groupe",
+   "groupe": "fr",
+   "indices": [
+    "Le groupe est né en 2015",
+    "Il a soutenu l'UNICEF",
+    "Ses membres étaient très jeunes",
+    "Ils reprennent des chansons connues",
+    "Erza et Gabriel en ont fait partie",
+    "« On écrit sur les murs », c'est eux"
+   ]
+  },
+  {
+   "id": "ct54",
+   "reponse": "Bigflo et Oli",
+   "categorie": "Groupe",
+   "groupe": "fr",
+   "indices": [
+    "Leur père est argentin",
+    "Ils viennent de Toulouse",
+    "Ils sont deux frères",
+    "Ils ont appris la musique au conservatoire",
+    "Ils font du rap",
+    "« Dommage », c'est eux"
+   ]
+  },
+  {
+   "id": "ct55",
+   "reponse": "Téléphone",
+   "categorie": "Groupe",
+   "groupe": "fr",
+   "indices": [
+    "Le groupe est né dans les années 70",
+    "Il s'est séparé en 1986",
+    "Jean-Louis Aubert chantait",
+    "C'est du rock français",
+    "Ils ont chanté « Cendrillon »",
+    "« Un autre monde », c'est eux"
+   ],
+   "pour": "g"
+  },
+  {
+   "id": "ct56",
+   "reponse": "ABBA",
+   "categorie": "Groupe",
+   "groupe": "int",
+   "indices": [
+    "Ils sont quatre : deux femmes, deux hommes",
+    "Ils sont suédois",
+    "Ils ont gagné l'Eurovision en 1974",
+    "Leur nom est fait de leurs initiales",
+    "Le film Mamma Mia ! reprend leurs chansons",
+    "« Dancing Queen », c'est eux"
+   ]
+  },
+  {
+   "id": "ct57",
+   "reponse": "Queen",
+   "categorie": "Groupe",
+   "groupe": "int",
+   "indices": [
+    "Leur guitariste est aussi astrophysicien",
+    "Ils sont anglais",
+    "Leur chanteur portait une moustache",
+    "Leur nom veut dire « reine »",
+    "Freddie Mercury était leur chanteur",
+    "« We Will Rock You », c'est eux"
+   ]
+  },
+  {
+   "id": "ct58",
+   "reponse": "The Beatles",
+   "categorie": "Groupe",
+   "groupe": "int",
+   "indices": [
+    "Ils viennent de Liverpool",
+    "Ils étaient quatre",
+    "Ils avaient tous la même coupe au bol",
+    "Une pochette les montre sur un passage piéton",
+    "John, Paul, George et Ringo",
+    "« Yellow Submarine », c'est eux"
+   ]
+  },
+  {
+   "id": "ct59",
+   "reponse": "Coldplay",
+   "categorie": "Groupe",
+   "groupe": "int",
+   "indices": [
+    "Ils se sont rencontrés à l'université à Londres",
+    "Leur public porte des bracelets lumineux",
+    "Leur chanteur s'appelle Chris",
+    "Ils ont chanté « Yellow »",
+    "Ils ont chanté « Paradise »",
+    "« Viva la Vida », c'est eux"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "ct60",
+   "reponse": "BTS",
+   "categorie": "Groupe",
+   "groupe": "int",
+   "indices": [
+    "Ils sont sept",
+    "Leurs fans s'appellent l'ARMY",
+    "Ils ont fait une pause pour le service militaire",
+    "Ils viennent de Corée du Sud",
+    "Ils ont chanté « Butter »",
+    "« Dynamite », c'est eux"
+   ]
+  },
+  {
+   "id": "ct61",
+   "reponse": "Blackpink",
+   "categorie": "Groupe",
+   "groupe": "int",
+   "indices": [
+    "Elles sont quatre",
+    "Leur label est à Séoul",
+    "Elles font de la K-pop",
+    "L'une d'elles s'appelle Lisa",
+    "Rosé et Jennie en font partie",
+    "Leur nom mélange deux couleurs"
+   ]
+  },
+  {
+   "id": "ct62",
+   "reponse": "Imagine Dragons",
+   "categorie": "Groupe",
+   "groupe": "int",
+   "indices": [
+    "Ils viennent de Las Vegas",
+    "Ils ont chanté pour la série Arcane",
+    "Leur chanteur s'appelle Dan",
+    "Leur nom cache une créature qui crache du feu",
+    "Ils ont chanté « Radioactive »",
+    "« Believer », c'est eux"
+   ]
+  }
+ ],
+ "films_series": [
+  {
+   "id": "fs01",
+   "reponse": "Avatar",
+   "categorie": "Film",
+   "groupe": "int",
+   "indices": [
+    "Il est réalisé par James Cameron",
+    "Il est sorti en 2009",
+    "C'est un des plus gros succès de tous les temps",
+    "Un soldat en fauteuil roulant y change de corps",
+    "Ça se passe sur la planète Pandora",
+    "Les habitants sont grands et bleus"
+   ]
+  },
+  {
+   "id": "fs02",
+   "reponse": "Titanic",
+   "categorie": "Film",
+   "groupe": "int",
+   "indices": [
+    "Il a gagné 11 Oscars",
+    "Le film dure plus de trois heures",
+    "Une vieille dame raconte son histoire",
+    "Jack gagne son billet au poker",
+    "Avec Leonardo DiCaprio et Kate Winslet",
+    "Un paquebot heurte un iceberg"
+   ]
+  },
+  {
+   "id": "fs03",
+   "reponse": "Harry Potter à l'école des sorciers",
+   "categorie": "Film",
+   "groupe": "int",
+   "indices": [
+    "L'histoire commence dans un placard",
+    "Un géant apporte un gâteau d'anniversaire",
+    "On y prend le train au quai 9 ¾",
+    "On y joue au Quidditch",
+    "Une école s'appelle Poudlard",
+    "Le héros a une cicatrice en forme d'éclair"
+   ]
+  },
+  {
+   "id": "fs04",
+   "reponse": "Jurassic Park",
+   "categorie": "Film",
+   "groupe": "int",
+   "indices": [
+    "Il est réalisé par Steven Spielberg",
+    "Tout commence avec un moustique dans l'ambre",
+    "Ça se passe sur une île",
+    "Une tempête coupe le courant",
+    "Des enfants se cachent dans une cuisine",
+    "Le T-Rex s'échappe"
+   ]
+  },
+  {
+   "id": "fs05",
+   "reponse": "Barbie",
+   "categorie": "Film",
+   "groupe": "int",
+   "indices": [
+    "Il est sorti en 2023",
+    "Il est réalisé par Greta Gerwig",
+    "Ryan Gosling y chante",
+    "Billie Eilish a fait une chanson pour ce film",
+    "Tout est rose au début",
+    "L'héroïne est une poupée"
+   ]
+  },
+  {
+   "id": "fs06",
+   "reponse": "Matrix",
+   "categorie": "Film",
+   "groupe": "int",
+   "indices": [
+    "Il est sorti en 1999",
+    "Le héros travaille dans l'informatique",
+    "Il porte un long manteau noir",
+    "Il doit choisir entre deux pilules",
+    "Il évite les balles au ralenti",
+    "Le héros s'appelle Neo"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "fs07",
+   "reponse": "Gladiator",
+   "categorie": "Film",
+   "groupe": "int",
+   "indices": [
+    "Il est réalisé par Ridley Scott",
+    "Le héros est général, puis esclave",
+    "Il veut venger sa famille",
+    "Russell Crowe a eu l'Oscar",
+    "Ça se passe dans la Rome antique",
+    "On se bat au Colisée"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "fs08",
+   "reponse": "Black Panther",
+   "categorie": "Film",
+   "groupe": "int",
+   "indices": [
+    "C'est un film Marvel",
+    "Le héros devient roi",
+    "Sa petite sœur est un génie des sciences",
+    "Son costume est en vibranium",
+    "Ça se passe au Wakanda",
+    "Le héros est une panthère noire"
+   ]
+  },
+  {
+   "id": "fs09",
+   "reponse": "Spider-Man : No Way Home",
+   "categorie": "Film",
+   "groupe": "int",
+   "indices": [
+    "C'est un film Marvel",
+    "Tout le monde découvre l'identité du héros",
+    "Le Docteur Strange rate un sort",
+    "Des méchants d'autres univers arrivent",
+    "Trois versions du héros se rencontrent",
+    "Le héros lance des toiles"
+   ]
+  },
+  {
+   "id": "fs10",
+   "reponse": "Forrest Gump",
+   "categorie": "Film",
+   "groupe": "int",
+   "indices": [
+    "Tom Hanks a eu l'Oscar",
+    "Une plume vole au début",
+    "Le héros raconte sa vie sur un banc",
+    "Il devient champion de ping-pong",
+    "Il court à travers les États-Unis",
+    "La vie, c'est comme une boîte de chocolats"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "fs11",
+   "reponse": "Retour vers le futur",
+   "categorie": "Film",
+   "groupe": "int",
+   "indices": [
+    "Il est sorti en 1985",
+    "Un chien s'appelle Einstein",
+    "Le héros joue de la guitare au bal",
+    "Il rencontre ses parents jeunes",
+    "La foudre tombe sur une horloge",
+    "Une voiture DeLorean voyage dans le temps"
+   ]
+  },
+  {
+   "id": "fs12",
+   "reponse": "Maman, j'ai raté l'avion",
+   "categorie": "Film",
+   "groupe": "int",
+   "indices": [
+    "Ça se passe à Noël",
+    "Une famille part à Paris",
+    "Il y a deux cambrioleurs",
+    "La maison est pleine de pièges",
+    "Le héros s'appelle Kevin",
+    "Un garçon est oublié chez lui"
+   ]
+  },
+  {
+   "id": "fs13",
+   "reponse": "E.T. l'extra-terrestre",
+   "categorie": "Film",
+   "groupe": "int",
+   "indices": [
+    "Il est réalisé par Steven Spielberg",
+    "Un garçon s'appelle Elliott",
+    "Le héros adore les bonbons",
+    "Un vélo vole devant la lune",
+    "Son doigt s'allume",
+    "Il veut téléphoner maison"
+   ]
+  },
+  {
+   "id": "fs14",
+   "reponse": "Pirates des Caraïbes",
+   "categorie": "Film",
+   "groupe": "int",
+   "indices": [
+    "C'est inspiré d'une attraction Disney",
+    "Orlando Bloom y joue un forgeron",
+    "Il y a une malédiction et de l'or aztèque",
+    "Le bateau s'appelle le Black Pearl",
+    "Johnny Depp joue le rôle principal",
+    "Le héros est le capitaine Jack Sparrow"
+   ]
+  },
+  {
+   "id": "fs15",
+   "reponse": "Dune",
+   "categorie": "Film",
+   "groupe": "int",
+   "indices": [
+    "C'est d'abord un roman",
+    "Il est réalisé par Denis Villeneuve",
+    "Timothée Chalamet joue Paul",
+    "Zendaya y a les yeux très bleus",
+    "Tout se passe sur une planète de sable",
+    "Des vers géants vivent sous le désert"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "fs16",
+   "reponse": "Wicked",
+   "categorie": "Film",
+   "groupe": "int",
+   "indices": [
+    "C'est d'abord une comédie musicale",
+    "Ariana Grande joue dedans",
+    "Deux étudiantes deviennent amies",
+    "Ça se passe au pays d'Oz",
+    "L'une est rose, l'autre verte",
+    "On y découvre la jeunesse d'une sorcière"
+   ]
+  },
+  {
+   "id": "fs17",
+   "reponse": "Intouchables",
+   "categorie": "Film",
+   "groupe": "fr",
+   "indices": [
+    "Il est sorti en 2011",
+    "C'est tiré d'une histoire vraie",
+    "Il a fait plus de 19 millions d'entrées",
+    "Omar Sy a eu le César",
+    "François Cluzet est en fauteuil roulant",
+    "Un aide à domicile pas comme les autres"
+   ]
+  },
+  {
+   "id": "fs18",
+   "reponse": "Bienvenue chez les Ch'tis",
+   "categorie": "Film",
+   "groupe": "fr",
+   "indices": [
+    "Il est sorti en 2008",
+    "C'est le film français le plus vu en France",
+    "Un directeur de la Poste est muté",
+    "Avec Dany Boon et Kad Merad",
+    "On y mange du maroilles",
+    "Ça se passe à Bergues, dans le Nord"
+   ]
+  },
+  {
+   "id": "fs19",
+   "reponse": "Astérix et Obélix : Mission Cléopâtre",
+   "categorie": "Film",
+   "groupe": "fr",
+   "indices": [
+    "Il est sorti en 2002",
+    "Il est réalisé par Alain Chabat",
+    "Jamel Debbouze joue un architecte",
+    "Il faut bâtir un palais en trois mois",
+    "Monica Bellucci joue une reine",
+    "Des Gaulois partent en Égypte"
+   ]
+  },
+  {
+   "id": "fs20",
+   "reponse": "Les Visiteurs",
+   "categorie": "Film",
+   "groupe": "fr",
+   "indices": [
+    "Il est sorti en 1993",
+    "Un magicien se trompe de potion",
+    "Avec Christian Clavier et Jean Reno",
+    "Les héros attaquent une voiture de la Poste",
+    "Ils viennent du Moyen Âge",
+    "Jacquouille crie « Okaaay ! »"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "fs21",
+   "reponse": "La Grande Vadrouille",
+   "categorie": "Film",
+   "groupe": "fr",
+   "indices": [
+    "Il est sorti en 1966",
+    "Ça se passe pendant la guerre",
+    "Un chef d'orchestre aide des aviateurs",
+    "Des citrouilles servent de projectiles",
+    "Avec Bourvil et Louis de Funès",
+    "Un mot de passe : « Tea for Two »"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "fs22",
+   "reponse": "Le Fabuleux Destin d'Amélie Poulain",
+   "categorie": "Film",
+   "groupe": "fr",
+   "indices": [
+    "Il est sorti en 2001",
+    "La musique est de Yann Tiersen",
+    "Un nain de jardin voyage",
+    "L'héroïne aime casser la croûte des crèmes brûlées",
+    "Audrey Tautou joue le rôle principal",
+    "Une serveuse de Montmartre fait le bien"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "fs23",
+   "reponse": "Les Choristes",
+   "categorie": "Film",
+   "groupe": "fr",
+   "indices": [
+    "Il est sorti en 2004",
+    "Ça se passe en 1949",
+    "Le directeur est très sévère",
+    "Gérard Jugnot est surveillant",
+    "Ça se passe dans un internat de garçons",
+    "Il crée une chorale"
+   ]
+  },
+  {
+   "id": "fs24",
+   "reponse": "La Famille Bélier",
+   "categorie": "Film",
+   "groupe": "fr",
+   "indices": [
+    "Il est sorti en 2014",
+    "La famille a une ferme",
+    "Un remake américain a eu l'Oscar",
+    "L'héroïne chante du Michel Sardou",
+    "Louane joue le rôle principal",
+    "Les parents sont sourds"
+   ]
+  },
+  {
+   "id": "fs25",
+   "reponse": "Qu'est-ce qu'on a fait au Bon Dieu ?",
+   "categorie": "Film",
+   "groupe": "fr",
+   "indices": [
+    "Il est sorti en 2014",
+    "Les parents habitent à Chinon",
+    "Avec Christian Clavier et Chantal Lauby",
+    "La famille a quatre filles",
+    "Les gendres viennent de partout",
+    "Le titre est une question"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "fs26",
+   "reponse": "Le Comte de Monte-Cristo",
+   "categorie": "Film",
+   "groupe": "fr",
+   "indices": [
+    "Il est sorti en 2024",
+    "C'est tiré d'un roman d'Alexandre Dumas",
+    "Pierre Niney joue le rôle principal",
+    "Le héros est arrêté le jour de son mariage",
+    "Il s'évade d'une île près de Marseille",
+    "Edmond Dantès veut se venger"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "fs27",
+   "reponse": "Un p'tit truc en plus",
+   "categorie": "Film",
+   "groupe": "fr",
+   "indices": [
+    "Il est sorti en 2024",
+    "Il est réalisé par Artus",
+    "Il a fait plus de 10 millions d'entrées",
+    "Deux voleurs, un père et son fils, se cachent",
+    "Ça se passe dans une colonie de vacances",
+    "Beaucoup d'acteurs sont en situation de handicap"
+   ]
+  },
+  {
+   "id": "fs28",
+   "reponse": "La Reine des neiges",
+   "categorie": "Dessin animé",
+   "groupe": "int",
+   "indices": [
+    "C'est inspiré d'un conte d'Andersen",
+    "Un renne s'appelle Sven",
+    "Une princesse tombe trop vite amoureuse",
+    "Un royaume est gelé en plein été",
+    "Un bonhomme de neige adore la chaleur",
+    "« Libérée, délivrée »"
+   ]
+  },
+  {
+   "id": "fs29",
+   "reponse": "Le Roi lion",
+   "categorie": "Dessin animé",
+   "groupe": "int",
+   "indices": [
+    "Il est sorti en 1994",
+    "Elton John a fait les chansons",
+    "L'histoire ressemble à Hamlet",
+    "Un oncle jaloux veut le trône",
+    "Timon et Pumbaa sont dedans",
+    "Le héros s'appelle Simba"
+   ]
+  },
+  {
+   "id": "fs30",
+   "reponse": "Vaiana",
+   "categorie": "Dessin animé",
+   "groupe": "int",
+   "indices": [
+    "Un poulet est du voyage",
+    "L'océan est un personnage",
+    "Il y a un crabe qui aime ce qui brille",
+    "Un demi-dieu a des tatouages qui bougent",
+    "Ça se passe dans le Pacifique",
+    "La fille du chef prend la mer avec Maui"
+   ]
+  },
+  {
+   "id": "fs31",
+   "reponse": "Ratatouille",
+   "categorie": "Dessin animé",
+   "groupe": "int",
+   "indices": [
+    "C'est un film Pixar",
+    "Ça se passe à Paris",
+    "Un critique s'appelle Anton Ego",
+    "Le commis s'appelle Linguini",
+    "Le héros se cache sous une toque",
+    "Un rat rêve d'être chef cuisinier"
+   ]
+  },
+  {
+   "id": "fs32",
+   "reponse": "Le Monde de Nemo",
+   "categorie": "Dessin animé",
+   "groupe": "int",
+   "indices": [
+    "C'est un film Pixar",
+    "Il faut aller à Sydney",
+    "Une amie oublie tout",
+    "Des requins veulent arrêter le poisson",
+    "Un père traverse l'océan",
+    "Un petit poisson-clown a disparu"
+   ]
+  },
+  {
+   "id": "fs33",
+   "reponse": "Toy Story",
+   "categorie": "Dessin animé",
+   "groupe": "int",
+   "indices": [
+    "C'est le premier film Pixar",
+    "Un voisin s'appelle Sid",
+    "Il y a un déménagement",
+    "Un cow-boy est jaloux",
+    "Buzz se croit dans l'espace",
+    "Les jouets sont vivants"
+   ]
+  },
+  {
+   "id": "fs34",
+   "reponse": "Vice-versa",
+   "categorie": "Dessin animé",
+   "groupe": "int",
+   "indices": [
+    "C'est un film Pixar",
+    "L'héroïne joue au hockey",
+    "Elle déménage à San Francisco",
+    "On y voit des îles de la personnalité",
+    "Bing Bong est un ami imaginaire",
+    "Joie et Tristesse sont dans sa tête"
+   ]
+  },
+  {
+   "id": "fs35",
+   "reponse": "Shrek",
+   "categorie": "Dessin animé",
+   "groupe": "int",
+   "indices": [
+    "Un miroir magique donne des conseils",
+    "Le méchant est tout petit",
+    "Un dragon tombe amoureux",
+    "L'âne parle beaucoup",
+    "La princesse s'appelle Fiona",
+    "Un ogre vert vit dans un marais"
+   ]
+  },
+  {
+   "id": "fs36",
+   "reponse": "Moi, moche et méchant",
+   "categorie": "Dessin animé",
+   "groupe": "int",
+   "indices": [
+    "Le héros veut voler la lune",
+    "Le chien est énorme et mord",
+    "Trois orphelines arrivent",
+    "Il y a une licorne en peluche",
+    "Le héros s'appelle Gru",
+    "Les Minions travaillent pour lui"
+   ]
+  },
+  {
+   "id": "fs37",
+   "reponse": "Encanto",
+   "categorie": "Dessin animé",
+   "groupe": "int",
+   "indices": [
+    "C'est un film Disney de 2021",
+    "Ça se passe en Colombie",
+    "La maison est vivante",
+    "Chacun a un don, sauf l'héroïne",
+    "L'héroïne s'appelle Mirabel",
+    "« Ne parlons pas de Bruno »"
+   ]
+  },
+  {
+   "id": "fs38",
+   "reponse": "Coco",
+   "categorie": "Dessin animé",
+   "groupe": "int",
+   "indices": [
+    "C'est un film Pixar",
+    "Une famille fabrique des chaussures",
+    "La musique y est interdite",
+    "Le chien s'appelle Dante",
+    "Ça se passe pendant le jour des morts",
+    "Miguel arrive au pays des morts"
+   ]
+  },
+  {
+   "id": "fs39",
+   "reponse": "Kirikou et la Sorcière",
+   "categorie": "Dessin animé",
+   "groupe": "fr",
+   "indices": [
+    "Il est sorti en 1998",
+    "La musique est de Youssou N'Dour",
+    "La source du village est à sec",
+    "La sorcière s'appelle Karaba",
+    "Ça se passe en Afrique",
+    "Le héros est minuscule mais vaillant"
+   ]
+  },
+  {
+   "id": "fs40",
+   "reponse": "Super Mario Bros. le film",
+   "categorie": "Dessin animé",
+   "groupe": "int",
+   "indices": [
+    "Il est sorti en 2023",
+    "Le méchant chante au piano",
+    "Une princesse dirige des champignons",
+    "On y fait une course de karts",
+    "Le méchant est une tortue géante",
+    "Le héros est un plombier à moustache"
+   ]
+  },
+  {
+   "id": "fs41",
+   "reponse": "KPop Demon Hunters",
+   "categorie": "Dessin animé",
+   "groupe": "int",
+   "indices": [
+    "Il est sorti sur Netflix en 2025",
+    "Un tigre bleu apparaît partout",
+    "Le boys band s'appelle les Saja Boys",
+    "L'héroïne s'appelle Rumi",
+    "La chanson « Golden » vient de là",
+    "Des chanteuses chassent les démons"
+   ]
+  },
+  {
+   "id": "fs42",
+   "reponse": "Stranger Things",
+   "categorie": "Série",
+   "groupe": "int",
+   "indices": [
+    "Ça se passe dans les années 80",
+    "C'est dans la ville de Hawkins",
+    "Les héros jouent à Donjons et Dragons",
+    "Des guirlandes servent à parler",
+    "L'héroïne aime les gaufres",
+    "Onze affronte le Monde à l'envers"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "fs43",
+   "reponse": "Squid Game",
+   "categorie": "Série",
+   "groupe": "int",
+   "indices": [
+    "Elle est sortie en 2021",
+    "Elle est coréenne",
+    "Les joueurs sont très endettés",
+    "Ils portent des survêtements verts",
+    "Il y a une poupée géante",
+    "Des jeux d'enfants deviennent mortels"
+   ],
+   "pour": "g"
+  },
+  {
+   "id": "fs44",
+   "reponse": "Mercredi",
+   "categorie": "Série",
+   "groupe": "int",
+   "indices": [
+    "Tim Burton a réalisé des épisodes",
+    "L'héroïne joue du violoncelle",
+    "Elle va à l'école Nevermore",
+    "Sa danse a fait le tour de TikTok",
+    "Une main se balade toute seule",
+    "C'est la fille de la famille Addams"
+   ]
+  },
+  {
+   "id": "fs45",
+   "reponse": "La Casa de papel",
+   "categorie": "Série",
+   "groupe": "int",
+   "indices": [
+    "Elle est espagnole",
+    "Les personnages ont des noms de villes",
+    "Le chef s'appelle le Professeur",
+    "On y chante « Bella ciao »",
+    "Ils portent des masques de Dalí",
+    "Ils braquent la fabrique de billets"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "fs46",
+   "reponse": "Game of Thrones",
+   "categorie": "Série",
+   "groupe": "int",
+   "indices": [
+    "C'est tiré de romans",
+    "Il y a un grand mur de glace",
+    "L'hiver vient",
+    "Des dragons crachent du feu",
+    "Jon Snow est dedans",
+    "Tout le monde veut le trône de fer"
+   ],
+   "pour": "g"
+  },
+  {
+   "id": "fs47",
+   "reponse": "Friends",
+   "categorie": "Série",
+   "groupe": "int",
+   "indices": [
+    "Elle a duré dix saisons",
+    "Ils ont un canapé orange dans un café",
+    "Un singe s'appelle Marcel",
+    "Ils vivent à New York",
+    "Ross aime Rachel",
+    "Six amis inséparables"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "fs48",
+   "reponse": "Lupin",
+   "categorie": "Série",
+   "groupe": "fr",
+   "indices": [
+    "Elle est sortie sur Netflix en 2021",
+    "Elle est inspirée de livres français",
+    "Ça commence au Louvre",
+    "Le héros veut venger son père",
+    "Il s'appelle Assane Diop",
+    "Omar Sy joue un voleur élégant"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "fs49",
+   "reponse": "HPI",
+   "categorie": "Série",
+   "groupe": "fr",
+   "indices": [
+    "C'est une série de TF1",
+    "Ça se passe à Lille",
+    "L'héroïne porte des jupes très courtes",
+    "Audrey Fleurot joue le rôle principal",
+    "Une femme de ménage aide la police",
+    "Morgane a 160 de QI"
+   ]
+  },
+  {
+   "id": "fs50",
+   "reponse": "Kaamelott",
+   "categorie": "Série",
+   "groupe": "fr",
+   "indices": [
+    "Elle passait sur M6",
+    "Alexandre Astier l'a créée",
+    "Les épisodes sont très courts",
+    "Perceval répond « C'est pas faux »",
+    "On y cherche le Graal",
+    "Le roi Arthur n'en peut plus"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "fs51",
+   "reponse": "Scènes de ménages",
+   "categorie": "Série",
+   "groupe": "fr",
+   "indices": [
+    "Elle passe sur M6",
+    "Elle existe depuis 2009",
+    "Raymond et Huguette en font partie",
+    "Les épisodes sont de petites scènes",
+    "Tout se passe surtout à la maison",
+    "On y suit plusieurs couples"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "fs52",
+   "reponse": "Miraculous",
+   "categorie": "Série",
+   "groupe": "fr",
+   "indices": [
+    "C'est un dessin animé français",
+    "L'héroïne veut être styliste",
+    "Le méchant s'appelle le Papillon",
+    "Ça se passe à Paris",
+    "Les héros ont des petites créatures magiques",
+    "Ladybug et Chat Noir"
+   ]
+  },
+  {
+   "id": "fs53",
+   "reponse": "Les Simpson",
+   "categorie": "Série",
+   "groupe": "int",
+   "indices": [
+    "Elle existe depuis 1989",
+    "Ça se passe à Springfield",
+    "Le père travaille dans une centrale",
+    "Il adore les donuts",
+    "Le fils fait du skateboard",
+    "Les personnages sont jaunes"
+   ]
+  },
+  {
+   "id": "fs54",
+   "reponse": "Bref",
+   "categorie": "Série",
+   "groupe": "fr",
+   "indices": [
+    "Elle a commencé sur Canal+",
+    "Une saison 2 est sortie en 2025",
+    "Le héros n'a pas de prénom",
+    "Kyan Khojandi joue le rôle principal",
+    "Il raconte sa vie à toute vitesse",
+    "Tout commence toujours par le même petit mot"
+   ],
+   "pour": "ag"
+  },
+  {
+   "id": "fs55",
+   "reponse": "Breaking Bad",
+   "categorie": "Série",
+   "groupe": "int",
+   "indices": [
+    "Ça se passe au Nouveau-Mexique",
+    "Le héros a une moustache et un chapeau",
+    "Son associé s'appelle Jesse",
+    "Il a un camping-car",
+    "Il est professeur de chimie",
+    "Walter White devient Heisenberg"
+   ],
+   "pour": "g"
+  },
+  {
+   "id": "fs56",
+   "reponse": "The Mandalorian",
+   "categorie": "Série",
+   "groupe": "int",
+   "indices": [
+    "Elle est sortie sur Disney+",
+    "Le héros est chasseur de primes",
+    "Il n'enlève presque jamais son casque",
+    "Il protège un petit être vert",
+    "Ça se passe dans l'univers Star Wars",
+    "Le petit s'appelle Grogu"
+   ]
+  },
+  {
+   "id": "fs57",
+   "reponse": "Bob l'éponge",
+   "categorie": "Série",
+   "groupe": "int",
+   "indices": [
+    "Son meilleur ami est une étoile de mer",
+    "Son voisin joue de la clarinette",
+    "Son escargot fait « miaou »",
+    "Il cuisine des pâtés de crabe",
+    "Il vit dans un ananas",
+    "Il est jaune et carré"
+   ]
+  },
+  {
+   "id": "fs58",
+   "reponse": "Pat' Patrouille",
+   "categorie": "Série",
+   "groupe": "int",
+   "indices": [
+    "Elle vient du Canada",
+    "Un garçon s'appelle Ryder",
+    "L'équipe a une grande tour",
+    "Chacun a son véhicule",
+    "L'un est pompier, l'autre policier",
+    "Les héros sont des chiots"
+   ],
+   "pour": "e"
+  },
+  {
+   "id": "fs59",
+   "reponse": "Bluey",
+   "categorie": "Série",
+   "groupe": "int",
+   "indices": [
+    "Elle vient d'Australie",
+    "Le papa joue tout le temps",
+    "La petite sœur s'appelle Bingo",
+    "La maman s'appelle Chilli",
+    "Toute la famille est une famille de chiens",
+    "L'héroïne est un petit chien bleu"
+   ],
+   "pour": "e"
+  },
+  {
+   "id": "fs60",
+   "reponse": "Pokémon",
+   "categorie": "Série",
+   "groupe": "int",
+   "indices": [
+    "Elle vient du Japon",
+    "Le héros veut être le meilleur dresseur",
+    "Il a une casquette",
+    "La Team Rocket rate toujours",
+    "Son ami est une souris électrique",
+    "Il faut tous les attraper"
    ]
   }
  ]

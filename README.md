@@ -26,3 +26,13 @@ Mes jeux préférés : chaque joueur règle ses goûts sur son téléphone (bout
 - **Chacun son tour** : une mission 🚫 ne tombe jamais sur ce joueur ; une mission 😍 sort 3 fois plus souvent pour lui. Un joueur qui refuse toutes les missions solo passe son tour (une mission tous ensemble à la place).
 - **Tous ensemble** : une mission refusée par plus de la moitié des joueurs est retirée ; une mission adorée par au moins la moitié sort deux fois plus.
 - **Partie seul** : les missions 🚫 sont remplacées, de préférence par des missions 😍.
+
+Réglages de la partie (l'organisateur, dans la salle) :
+- **Choisir les jeux** : chaque jeu se retire ou se remet pour toute la salle. Le choix est gardé sur son téléphone (`localStorage` `ofq-exclus`) et passe avant « Mes jeux préférés ».
+- **Âge des joueurs** : En famille, Enfants, Ados ou Adultes (`ofq-age`, vaut aussi pour « Jouer seul »). Dans `cartes.json`, le champ `pour` d'une carte dit à qui elle convient : `e` enfants, `a` ados, `g` adultes, par exemple `"ag"` ; absent = tout le monde ; `"G"` = adultes seulement, jamais en famille.
+
+Jeux à indices (`chanteurs` et `films_series` dans `cartes.json`) : 6 indices, du plus dur au plus facile, un toutes les 3 secondes (5 pour les enfants). 3 points avec 1 ou 2 indices, 2 avec 3 ou 4, 1 ensuite. Les mauvaises réponses sont tirées parmi les cartes de même `categorie` et de même `groupe` (`fr` ou `int`).
+
+Mime et Fredonne : le joueur dont c'est le tour peut toucher « Je préfère le faire deviner avec des mots » (ou « raconter la chanson »). Il garde sa carte et le chrono repart à 60 s.
+
+Petit bac : l'écran de résultat montre les réponses de chacun, catégorie par catégorie, et reste affiché jusqu'à ce que l'organisateur lance la suite.
