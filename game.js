@@ -717,6 +717,13 @@
       const add = (id, n) => { gains[id] = (gains[id] || 0) + n; };
       const r = { type: m.type, card: m.card, gains, lignes: [] };
       const nom = (id) => (this.byId(id) || {}).name || '?';
+      const liste = (ids) => ids.map(nom).join(', ').replace(/, ([^,]*)$/, ' et $1');
+      // 3, 2 et 1 points aux trois premiers rangs ; à égalité, même rang et mêmes points. Renvoie les premiers.
+      const podium = (ok, mesure) => {
+        const rang = ([, a]) => 1 + ok.filter(([, b]) => mesure(b) < mesure(a)).length;
+        ok.forEach((x) => { if (rang(x) <= 3) add(x[0], 4 - rang(x)); });
+        return ok.filter((x) => rang(x) === 1).map(([id]) => id);
+      };
 
       if (m.solo) {
         const actif = m.active;
@@ -746,8 +753,8 @@
           });
           r.titre = ok.length ? (m.mini === 'chrono' ? 'Ton temps : ' : 'Ton score : ') + mesure(ok[0][1]) : 'Raté !';
         } else {
-          ok.slice(0, 3).forEach(([id], i) => add(id, 3 - i));
-          r.titre = ok.length ? nom(ok[0][0]) + ' gagne !' : 'Personne n\'a réussi';
+          const premiers = podium(ok, (a) => (m.mini === 'chrono' ? a.v.ms : -a.v.score));
+          r.titre = premiers.length ? liste(premiers) + (premiers.length > 1 ? ' gagnent ex aequo !' : ' gagne !') : 'Personne n\'a réussi';
           r.lignes = ok.map(([id, a]) => nom(id) + ' : ' + mesure(a));
         }
         if (m.type === 'compte') r.lignes.unshift('Il y avait ' + m.data.n + ' ' + m.data.cible + '.');
@@ -824,9 +831,9 @@
       } else if (m.type === 'reflexe') {
         const ok = Object.entries(m.answers).filter(([, a]) => !a.v.faux).sort((x, y) => x[1].v.ms - y[1].v.ms);
         if (this.seul) ok.forEach(([id, a]) => add(id, a.v.ms < 300 ? 3 : a.v.ms < 450 ? 2 : 1));
-        else ok.slice(0, 3).forEach(([id], i) => add(id, 3 - i));
+        const premiers = this.seul ? [] : podium(ok, (a) => a.v.ms);
         r.titre = this.seul ? (ok.length ? 'Ton temps : ' + ok[0][1].v.ms + ' ms' : 'Trop tôt !')
-          : ok.length ? nom(ok[0][0]) + ' est le plus rapide !' : 'Personne n\'a été assez rapide';
+          : ok.length ? (premiers.length > 1 ? liste(premiers) + ' ex aequo !' : nom(ok[0][0]) + ' est le plus rapide !') : 'Personne n\'a été assez rapide';
         if (this.seul) { r.lignes = []; }
         else {
         r.lignes = ok.map(([id, a]) => nom(id) + ' : ' + a.v.ms + ' ms');
