@@ -37,6 +37,8 @@ Mime et Fredonne : le joueur dont c'est le tour peut toucher « Je préfère le 
 
 Petit bac : l'écran de résultat montre les réponses de chacun, catégorie par catégorie, et reste affiché jusqu'à ce que l'organisateur lance la suite.
 
+Réponses : elles restent affichées au moins 5 secondes sur tous les téléphones. Pendant ce temps, le bouton « Mission suivante » de l'organisateur est bloqué, même s'il touche l'écran plusieurs fois à Réflexe.
+
 Classement : à égalité de points, les joueurs ont le même rang (« 1er ex aequo ») et la même marche du podium ; le rang suivant saute d'autant (1er, 1er, 3e). Dans les mini-jeux, même résultat = mêmes points.
 
 Annotations (`humour.js`) : à la fin, chaque joueur a un titre (selon les jeux où il a le plus marqué) et une phrase selon son rang ; pendant la partie, un commentaire apparaît quand la tête change, quand quelqu'un remonte ou quand personne ne marque. Règles d'écriture : taquin mais jamais moqueur sur le score ou la personne, et sans accord en genre.
