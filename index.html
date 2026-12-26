@@ -164,7 +164,7 @@ setTimeout(function () {
 </script>
 <script src="mqtt.min.js?v=1"></script>
 <script src="humour.js?v=1"></script>
-<script src="game.js?v=19"></script>
+<script src="game.js?v=20"></script>
 <script src="minis.js?v=3"></script>
 <script src="sons.js?v=6"></script>
 <script>
@@ -621,7 +621,7 @@ function result() {
     ${r.commentaire ? `<p class="commentaire">${esc(r.commentaire)}</p>` : ''}
     ${S.seul ? `<p class="gain" style="font-size:22px">Score : ${me.score} pt</p>` : `<ul class="players">${classement.map((p) => `<li class="${p.online ? '' : 'off'}">${ligneRang(p)}<span class="tag ${r.gains[p.id] > 0 ? 'ok' : ''}">${p.score} pt${r.gains[p.id] ? ' (' + (r.gains[p.id] > 0 ? '+' : '') + r.gains[p.id] + ')' : ''}</span></li>`).join('')}</ul>`}
     ${r.bac && !S.seul ? `<p class="muted" style="text-align:center">Prenez le temps de comparer. ${S.host ? 'La partie reprend quand tu touches le bouton.' : esc((S.players.find((p) => p.host) || {}).name || 'L\'organisateur') + ' lancera la suite.'}</p>` : ''}
-    ${S.host ? '<button class="go" data-act="suivant">Mission suivante</button>' : r.bac ? '' : '<p class="muted" style="text-align:center">La mission suivante arrive…</p>'}`;
+    ${S.host ? '<button class="go" data-act="suivant" id="suivant">Mission suivante</button>' : r.bac ? '' : '<p class="muted" style="text-align:center">La mission suivante arrive…</p>'}`;
 }
 
 function end() {
@@ -714,7 +714,17 @@ function bind() {
   $app.querySelectorAll('[data-muet]').forEach((b) => b.onclick = () => { window.SONS.setMuet(!window.SONS.estMuet()); render(); });
 }
 
+// Le bouton « Mission suivante » attend que tout le monde ait eu le temps de lire les réponses.
+function majSuivant() {
+  const b = document.getElementById('suivant');
+  if (!b || !S || S.seul) return;
+  const s = Math.ceil((S.suiteAt - (Date.now() + offset)) / 1000);
+  b.disabled = s > 0;
+  b.textContent = s > 0 ? 'Tout le monde lit les réponses… ' + s : 'Mission suivante';
+}
+
 function tick() {
+  majSuivant();
   const t = document.getElementById('timer');
   if (!t || !S || !S.mission) return;
   if (S.phase !== 'play' || !S.mission.endsAt || S.mission.type === 'reflexe') { t.textContent = ''; return; }

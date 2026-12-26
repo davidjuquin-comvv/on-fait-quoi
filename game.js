@@ -125,6 +125,9 @@
     ados:    (pour) => pour.includes('a'),
     adultes: (pour) => /g/i.test(pour),
   };
+  // Temps minimum d'affichage des réponses : l'organisateur ne peut pas passer à la suite avant, pour que
+  // tous les téléphones les montrent. Seul, on ignore juste un toucher en trop (écran vert de Réflexe).
+  const LECTURE = 5000, LECTURE_SEUL = 700;
   const PAS_ENFANTS = 5000; // les plus jeunes ont 5 s pour lire chaque indice
   // Missions à choix de réponses, pour remplacer un blind test sans extrait.
   const QCM = ['quiz', 'musique', 'chanteur', 'film', 'emoji', 'replique', 'express', 'stars', 'vf'];
@@ -593,7 +596,7 @@
         case 'start': if (host && this.phase === 'lobby') this.start(); return;
         case 'gouts': p.gouts = nettoyerGouts(a.value); this.broadcast(); return;
         case 'rejouer': if (host && this.phase === 'end') { this.phase = 'lobby'; this.mission = null; this.broadcast(); } return;
-        case 'suivant': if (host && this.phase === 'result') this.nextMission(); return;
+        case 'suivant': if (host && this.phase === 'result' && this.now() >= this.suiteAt) this.nextMission(); return;
       }
       const m = this.mission;
       if (!m || this.phase !== 'play') return;
@@ -849,6 +852,7 @@
       if (!this.seul) r.commentaire = this.humour.mission(m.type, gains, this.players);
       this.result = r;
       this.phase = 'result';
+      this.suiteAt = this.now() + (this.seul ? LECTURE_SEUL : LECTURE);
       this.broadcast();
       // Petit bac : on prend le temps de lire, c'est l'organisateur qui lance la suite.
       if (m.type !== 'bac') this.timer = this.later(() => this.nextMission(), 9000);
@@ -879,7 +883,7 @@
         players: this.players.map((x) => ({ id: x.id, name: x.name, score: x.score, online: x.online, host: x.host,
           aime: Object.values(x.gouts || {}).filter((g) => g === 1).length, evite: Object.values(x.gouts || {}).filter((g) => g === -1).length,
           answered: !!(m && m.answers[x.id] !== undefined) })),
-        result: this.result, mots: this.phase === 'end' ? this.mots : undefined,
+        result: this.result, suiteAt: this.phase === 'result' ? this.suiteAt : undefined, mots: this.phase === 'end' ? this.mots : undefined,
       };
       if (m) {
         const mv = { type: m.type, nom: m.nom, consigne: m.consigne, solo: m.solo, temps: m.temps, mini: m.mini, data: m.data,
